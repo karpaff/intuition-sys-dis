@@ -1,0 +1,370 @@
+{
+  "selection": {
+    "configuration": {
+      "provider": "yandex_openai",
+      "model": "deepseek-v4.1-flash",
+      "gold_sha256": "e06535e458a557172415c29aca8d90b5d1863f3fa9a5054425b857c2e61673de",
+      "implementation_sha256": "ba62f6f7538aa65e0f498056cc464356cc3a00a87a93786d498a3c1ec62b579f",
+      "context_budget": 6144,
+      "max_output_tokens": 3000
+    },
+    "selected": "epub_6000",
+    "response_model": "gpt://deepseek-v4.1-flash/latest"
+  },
+  "prices_rub_per_1000_tokens": {
+    "input": 0.3,
+    "cached_input": 0.075,
+    "output": 0.5
+  },
+  "splits": {
+    "dev": {
+      "split": "dev",
+      "book": "ionych",
+      "chapters": [
+        1
+      ],
+      "configuration": {
+        "provider": "yandex_openai",
+        "model": "deepseek-v4.1-flash",
+        "gold_sha256": "e06535e458a557172415c29aca8d90b5d1863f3fa9a5054425b857c2e61673de",
+        "implementation_sha256": "ba62f6f7538aa65e0f498056cc464356cc3a00a87a93786d498a3c1ec62b579f",
+        "context_budget": 6144,
+        "max_output_tokens": 3000
+      },
+      "response_model": "gpt://deepseek-v4.1-flash/latest",
+      "results": {
+        "website": {
+          "metrics": {
+            "characters": {
+              "tp": 4,
+              "predicted": 4,
+              "expected": 6,
+              "precision": 1.0,
+              "recall": 0.6666666666666666,
+              "f1": 0.8
+            },
+            "fact": {
+              "tp": 5,
+              "predicted": 5,
+              "expected": 7,
+              "precision": 1.0,
+              "recall": 0.7142857142857143,
+              "f1": 0.8333333333333334
+            },
+            "relation": {
+              "tp": 3,
+              "predicted": 4,
+              "expected": 4,
+              "precision": 0.75,
+              "recall": 0.75,
+              "f1": 0.75
+            },
+            "citation": {
+              "supported": 8,
+              "matched": 8,
+              "fraction_of_matched": 1.0,
+              "fraction_of_all_claims": 0.8888888888888888
+            },
+            "alias_pairs": {
+              "tp": 1,
+              "predicted": 10,
+              "expected": 5,
+              "precision": 0.1,
+              "recall": 0.2,
+              "f1": 0.13333333333333333
+            },
+            "reveal_paragraph": {
+              "early": 0,
+              "exact": 5,
+              "one_paragraph_late": 0,
+              "late": 0,
+              "missing": 2
+            }
+          },
+          "usage": {
+            "calls": 4,
+            "retries": 0,
+            "inference_seconds": 32.487,
+            "cached_input_tokens": 0,
+            "reasoning_tokens": 0,
+            "prompt_tokens": 5780,
+            "completion_tokens": 651,
+            "max_prompt_tokens": 2148,
+            "rejected": 0
+          },
+          "wall_seconds": 32.53,
+          "cost_rub_estimated": 2.0595
+        },
+        "epub_3000": {
+          "metrics": {
+            "characters": {
+              "tp": 6,
+              "predicted": 8,
+              "expected": 6,
+              "precision": 0.75,
+              "recall": 1.0,
+              "f1": 0.8571428571428571
+            },
+            "fact": {
+              "tp": 5,
+              "predicted": 6,
+              "expected": 7,
+              "precision": 0.8333333333333334,
+              "recall": 0.7142857142857143,
+              "f1": 0.7692307692307693
+            },
+            "relation": {
+              "tp": 4,
+              "predicted": 8,
+              "expected": 4,
+              "precision": 0.5,
+              "recall": 1.0,
+              "f1": 0.6666666666666666
+            },
+            "citation": {
+              "supported": 8,
+              "matched": 9,
+              "fraction_of_matched": 0.8888888888888888,
+              "fraction_of_all_claims": 0.5714285714285714
+            },
+            "alias_pairs": {
+              "tp": 4,
+              "predicted": 11,
+              "expected": 5,
+              "precision": 0.36363636363636365,
+              "recall": 0.8,
+              "f1": 0.5
+            },
+            "reveal_paragraph": {
+              "early": 0,
+              "exact": 5,
+              "one_paragraph_late": 0,
+              "late": 0,
+              "missing": 2
+            }
+          },
+          "usage": {
+            "calls": 4,
+            "retries": 0,
+            "inference_seconds": 31.74,
+            "cached_input_tokens": 2048,
+            "reasoning_tokens": 0,
+            "prompt_tokens": 6082,
+            "completion_tokens": 998,
+            "max_prompt_tokens": 1808,
+            "rejected": 0
+          },
+          "wall_seconds": 31.75,
+          "cost_rub_estimated": 1.8628
+        },
+        "epub_6000": {
+          "metrics": {
+            "characters": {
+              "tp": 6,
+              "predicted": 6,
+              "expected": 6,
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0
+            },
+            "fact": {
+              "tp": 3,
+              "predicted": 3,
+              "expected": 7,
+              "precision": 1.0,
+              "recall": 0.42857142857142855,
+              "f1": 0.6
+            },
+            "relation": {
+              "tp": 3,
+              "predicted": 3,
+              "expected": 4,
+              "precision": 1.0,
+              "recall": 0.75,
+              "f1": 0.8571428571428571
+            },
+            "citation": {
+              "supported": 3,
+              "matched": 6,
+              "fraction_of_matched": 0.5,
+              "fraction_of_all_claims": 0.5
+            },
+            "alias_pairs": {
+              "tp": 2,
+              "predicted": 3,
+              "expected": 5,
+              "precision": 0.6666666666666666,
+              "recall": 0.4,
+              "f1": 0.5
+            },
+            "reveal_paragraph": {
+              "early": 0,
+              "exact": 2,
+              "one_paragraph_late": 0,
+              "late": 1,
+              "missing": 4
+            }
+          },
+          "usage": {
+            "calls": 2,
+            "retries": 0,
+            "inference_seconds": 58.232,
+            "cached_input_tokens": 3328,
+            "reasoning_tokens": 0,
+            "prompt_tokens": 4572,
+            "completion_tokens": 3336,
+            "max_prompt_tokens": 2600,
+            "length": 1,
+            "rejected": 1
+          },
+          "wall_seconds": 58.24,
+          "cost_rub_estimated": 2.2908
+        }
+      }
+    },
+    "test": {
+      "split": "test",
+      "book": "crime",
+      "chapters": [
+        1,
+        2
+      ],
+      "configuration": {
+        "provider": "yandex_openai",
+        "model": "deepseek-v4.1-flash",
+        "gold_sha256": "e06535e458a557172415c29aca8d90b5d1863f3fa9a5054425b857c2e61673de",
+        "implementation_sha256": "ba62f6f7538aa65e0f498056cc464356cc3a00a87a93786d498a3c1ec62b579f",
+        "context_budget": 6144,
+        "max_output_tokens": 3000
+      },
+      "response_model": "gpt://deepseek-v4.1-flash/latest",
+      "results": {
+        "website": {
+          "metrics": {
+            "characters": {
+              "tp": 9,
+              "predicted": 18,
+              "expected": 11,
+              "precision": 0.5,
+              "recall": 0.8181818181818182,
+              "f1": 0.6206896551724138
+            },
+            "fact": {
+              "tp": 3,
+              "predicted": 6,
+              "expected": 8,
+              "precision": 0.5,
+              "recall": 0.375,
+              "f1": 0.42857142857142855
+            },
+            "relation": {
+              "tp": 2,
+              "predicted": 12,
+              "expected": 4,
+              "precision": 0.16666666666666666,
+              "recall": 0.5,
+              "f1": 0.25
+            },
+            "citation": {
+              "supported": 4,
+              "matched": 5,
+              "fraction_of_matched": 0.8,
+              "fraction_of_all_claims": 0.2222222222222222
+            },
+            "alias_pairs": {
+              "tp": 4,
+              "predicted": 24,
+              "expected": 5,
+              "precision": 0.16666666666666666,
+              "recall": 0.8,
+              "f1": 0.27586206896551724
+            },
+            "reveal_paragraph": {
+              "early": 1,
+              "exact": 2,
+              "one_paragraph_late": 0,
+              "late": 0,
+              "missing": 5
+            }
+          },
+          "usage": {
+            "calls": 13,
+            "retries": 0,
+            "inference_seconds": 67.03399999999999,
+            "cached_input_tokens": 6656,
+            "reasoning_tokens": 0,
+            "prompt_tokens": 19566,
+            "completion_tokens": 2110,
+            "max_prompt_tokens": 2134,
+            "rejected": 0
+          },
+          "wall_seconds": 67.14,
+          "cost_rub_estimated": 5.4272
+        },
+        "epub_6000": {
+          "metrics": {
+            "characters": {
+              "tp": 10,
+              "predicted": 18,
+              "expected": 11,
+              "precision": 0.5555555555555556,
+              "recall": 0.9090909090909091,
+              "f1": 0.6896551724137931
+            },
+            "fact": {
+              "tp": 4,
+              "predicted": 6,
+              "expected": 8,
+              "precision": 0.6666666666666666,
+              "recall": 0.5,
+              "f1": 0.5714285714285714
+            },
+            "relation": {
+              "tp": 2,
+              "predicted": 11,
+              "expected": 4,
+              "precision": 0.18181818181818182,
+              "recall": 0.5,
+              "f1": 0.26666666666666666
+            },
+            "citation": {
+              "supported": 6,
+              "matched": 6,
+              "fraction_of_matched": 1.0,
+              "fraction_of_all_claims": 0.35294117647058826
+            },
+            "alias_pairs": {
+              "tp": 4,
+              "predicted": 10,
+              "expected": 5,
+              "precision": 0.4,
+              "recall": 0.8,
+              "f1": 0.5333333333333333
+            },
+            "reveal_paragraph": {
+              "early": 0,
+              "exact": 4,
+              "one_paragraph_late": 0,
+              "late": 0,
+              "missing": 4
+            }
+          },
+          "usage": {
+            "calls": 12,
+            "retries": 0,
+            "inference_seconds": 156.41299999999998,
+            "cached_input_tokens": 6144,
+            "reasoning_tokens": 0,
+            "prompt_tokens": 28795,
+            "completion_tokens": 8319,
+            "max_prompt_tokens": 2878,
+            "rejected": 0,
+            "length": 2
+          },
+          "wall_seconds": 156.44,
+          "cost_rub_estimated": 11.4156
+        }
+      }
+    }
+  }
+}
