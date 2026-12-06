@@ -1,0 +1,118 @@
+{"split":"dev","setup":"website","kind":"character","name":"Старцев, Дмитрий Ионыч","aliases":["Дмитрий Ионыч","доктор Старцев"],"evidence_options":[[[1,3,1411,1445],[1,3,1447,1538]]]}
+{"split":"dev","setup":"website","kind":"claim","subject":"Старцев, Дмитрий Ионыч","predicate":"profession","object":"doctor","evidence_options":[[[1,3,1411,1445],[1,3,1447,1538]]]}
+{"split":"dev","setup":"website","kind":"character","name":"Екатерина Ивановна Туркина","aliases":["Екатерина Ивановна","Котик"],"evidence_options":[[[1,2,921,979],[1,10,3097,3143],[1,28,6880,7100],[1,30,7174,7238]],[[1,2,921,979],[1,10,3097,3346],[1,20,5164,5232]]]}
+{"split":"dev","setup":"website","kind":"claim","subject":"Екатерина Ивановна Туркина","predicate":"age","object":"18","evidence_options":[[[1,10,3097,3143]],[[1,2,921,979],[1,10,3097,3346]]]}
+{"split":"dev","setup":"website","kind":"claim","subject":"Екатерина Ивановна Туркина","predicate":"skill","object":"plays_piano","evidence_options":[[[1,2,921,979]]]}
+{"split":"dev","setup":"website","kind":"character","name":"Иван Петрович Туркин","aliases":["Иван Петрович","Туркин"],"evidence_options":[[[1,1,0,27],[1,2,450,790]],[[1,8,2777,2856],[1,20,5164,5232]]]}
+{"split":"dev","setup":"website","kind":"character","name":"Вера Иосифовна","aliases":["Вера Иосифовна Туркина"],"evidence_options":[[[1,1,0,27],[1,2,792,919]],[[1,8,2777,2856]]]}
+{"split":"dev","setup":"website","kind":"claim","subject":"Иван Петрович Туркин","predicate":"spouse_of","object":"Вера Иосифовна","evidence_options":[[[1,2,450,790],[1,2,792,919]]]}
+{"split":"dev","setup":"website","kind":"claim","subject":"Вера Иосифовна","predicate":"spouse_of","object":"Иван Петрович Туркин","evidence_options":[[[1,2,450,790],[1,2,792,919]]]}
+{"split":"dev","setup":"website","kind":"claim","subject":"Вера Иосифовна","predicate":"skill","object":"writes_fiction","evidence_options":[[[1,2,792,919]]]}
+{"split":"dev","setup":"website","kind":"claim","subject":"Иван Петрович Туркин","predicate":"skill","object":"amateur_theatre","evidence_options":[[[1,2,450,790]]]}
+{"split":"dev","setup":"website","kind":"claim","subject":"Иван Петрович Туркин","predicate":"parent_of","object":"Екатерина Ивановна Туркина","evidence_options":[[[1,2,921,979],[1,20,5164,5232]]]}
+{"split":"dev","setup":"website","kind":"claim","subject":"Вера Иосифовна","predicate":"parent_of","object":"Екатерина Ивановна Туркина","evidence_options":[[[1,2,921,979],[1,10,3097,3346]]]}
+{"split":"dev","setup":"epub_3000","kind":"character","name":"Туркин, Иван Петрович","aliases":["Иван Петрович","Туркин"],"evidence_options":[[[1,2,378,1409],[1,6,2197,2579]]]}
+{"split":"dev","setup":"epub_3000","kind":"character","name":"Вера Иосифовна","aliases":["Верочка"],"evidence_options":[[[1,2,378,1409],[1,6,2197,2579]],[[1,8,2775,2996],[1,9,2998,3074],[1,12,3603,4483]],[[1,28,6878,7101]]]}
+{"split":"dev","setup":"epub_3000","kind":"character","name":"Екатерина Ивановна","aliases":["Котик"],"evidence_options":[[[1,2,378,1409]],[[1,10,3076,3573],[1,20,5162,5233]],[[1,20,5162,5233],[1,21,5235,6249],[1,22,6251,6406],[1,25,6607,6747]]]}
+{"split":"dev","setup":"epub_3000","kind":"character","name":"Старцев, Дмитрий Ионыч","aliases":["Дмитрий Ионыч","доктор Старцев"],"evidence_options":[[[1,3,1411,1982]]]}
+{"split":"dev","setup":"epub_3000","kind":"claim","subject":"Туркин, Иван Петрович","predicate":"spouse_of","object":"Вера Иосифовна","evidence_options":[[[1,2,378,1409]]]}
+{"split":"dev","setup":"epub_3000","kind":"claim","subject":"Вера Иосифовна","predicate":"spouse_of","object":"Туркин, Иван Петрович","evidence_options":[[[1,2,378,1409]]]}
+{"split":"dev","setup":"epub_3000","kind":"claim","subject":"Туркин, Иван Петрович","predicate":"parent_of","object":"Екатерина Ивановна","evidence_options":[[[1,2,378,1409]]]}
+{"split":"dev","setup":"epub_3000","kind":"claim","subject":"Вера Иосифовна","predicate":"parent_of","object":"Екатерина Ивановна","evidence_options":[[[1,2,378,1409]],[[1,10,3076,3573]],[[1,28,6878,7101],[1,30,7172,7239]]]}
+{"split":"dev","setup":"epub_3000","kind":"claim","subject":"Вера Иосифовна","predicate":"skill","object":"writes_fiction","evidence_options":[[[1,2,378,1409]],[[1,8,2775,2996],[1,12,3603,4483]]]}
+{"split":"dev","setup":"epub_3000","kind":"claim","subject":"Екатерина Ивановна","predicate":"skill","object":"plays_piano","evidence_options":[[[1,2,378,1409]],[[1,20,5162,5233]],[[1,20,5162,5233],[1,21,5235,6249]]]}
+{"split":"dev","setup":"epub_3000","kind":"claim","subject":"Туркин, Иван Петрович","predicate":"skill","object":"amateur_theatre","evidence_options":[[[1,2,378,1409]]]}
+{"split":"dev","setup":"epub_3000","kind":"claim","subject":"Старцев, Дмитрий Ионыч","predicate":"profession","object":"doctor","evidence_options":[[[1,3,1411,1982]]]}
+{"split":"dev","setup":"epub_3000","kind":"character","name":"Иван Петрович","aliases":["Жанчик"],"evidence_options":[[[1,8,2775,2996],[1,9,2998,3074]],[[1,20,5162,5233],[1,22,6251,6406],[1,32,7331,7692],[1,34,7921,7975]]]}
+{"split":"dev","setup":"epub_3000","kind":"character","name":"Старцев","aliases":[],"evidence_options":[[[1,10,3076,3573],[1,17,4913,4993]],[[1,21,5235,6249],[1,25,6607,6747]],[[1,38,8086,8239]]]}
+{"split":"dev","setup":"epub_3000","kind":"claim","subject":"Вера Иосифовна","predicate":"spouse_of","object":"Иван Петрович","evidence_options":[[[1,8,2775,2996],[1,9,2998,3074]]]}
+{"split":"dev","setup":"epub_3000","kind":"claim","subject":"Иван Петрович","predicate":"spouse_of","object":"Вера Иосифовна","evidence_options":[[[1,8,2775,2996],[1,9,2998,3074]]]}
+{"split":"dev","setup":"epub_3000","kind":"claim","subject":"Иван Петрович","predicate":"parent_of","object":"Екатерина Ивановна","evidence_options":[[[1,10,3076,3573],[1,20,5162,5233]],[[1,20,5162,5233],[1,22,6251,6406]]]}
+{"split":"dev","setup":"epub_3000","kind":"claim","subject":"Екатерина Ивановна","predicate":"age","object":"18","evidence_options":[[[1,10,3076,3573]]]}
+{"split":"dev","setup":"epub_3000","kind":"character","name":"Завловская","aliases":["мадам Завловская"],"evidence_options":[[[1,26,6749,6837]]]}
+{"split":"dev","setup":"epub_3000","kind":"character","name":"Павлуша","aliases":["Пава"],"evidence_options":[[[1,33,7694,7919],[1,34,7921,7975]]]}
+{"split":"dev","setup":"epub_3000","kind":"claim","subject":"Екатерина Ивановна","predicate":"age","object":"14","evidence_options":[[[1,33,7694,7919]]]}
+{"split":"dev","setup":"epub_3000","kind":"claim","subject":"Завловская","predicate":"teacher_of","object":"Екатерина Ивановна","evidence_options":[[[1,26,6749,6837]]]}
+{"split":"dev","setup":"epub_6000","kind":"character","name":"Иван Петрович","aliases":[],"evidence_options":[[[1,20,5162,5233],[1,22,6251,6406],[1,32,7331,7692]]]}
+{"split":"dev","setup":"epub_6000","kind":"character","name":"Екатерина Ивановна","aliases":["Котик"],"evidence_options":[[[1,21,5235,6249],[1,22,6251,6406],[1,26,6749,6837],[1,29,7103,7170]]]}
+{"split":"dev","setup":"epub_6000","kind":"character","name":"Старцев","aliases":[],"evidence_options":[[[1,21,5235,6249],[1,25,6607,6747],[1,38,8086,8239]]]}
+{"split":"dev","setup":"epub_6000","kind":"character","name":"Вера Иосифовна","aliases":[],"evidence_options":[[[1,28,6878,7101]]]}
+{"split":"dev","setup":"epub_6000","kind":"character","name":"Завловская","aliases":["мадам Завловская"],"evidence_options":[[[1,26,6749,6837]]]}
+{"split":"dev","setup":"epub_6000","kind":"character","name":"Павлуша","aliases":["Пава"],"evidence_options":[[[1,33,7694,7919],[1,34,7921,7975]]]}
+{"split":"dev","setup":"epub_6000","kind":"claim","subject":"Екатерина Ивановна","predicate":"skill","object":"plays_piano","evidence_options":[[[1,20,5162,5233],[1,21,5235,6249]]]}
+{"split":"dev","setup":"epub_6000","kind":"claim","subject":"Иван Петрович","predicate":"parent_of","object":"Екатерина Ивановна","evidence_options":[[[1,20,5162,5233],[1,22,6251,6406]]]}
+{"split":"dev","setup":"epub_6000","kind":"claim","subject":"Вера Иосифовна","predicate":"parent_of","object":"Екатерина Ивановна","evidence_options":[[[1,28,6878,7101],[1,30,7172,7239]]]}
+{"split":"dev","setup":"epub_6000","kind":"claim","subject":"Завловская","predicate":"teacher_of","object":"Екатерина Ивановна","evidence_options":[[[1,26,6749,6837]]]}
+{"split":"dev","setup":"epub_6000","kind":"claim","subject":"Павлуша","predicate":"profession","object":"valet","evidence_options":[[[1,33,7694,7919]]]}
+{"split":"dev","setup":"epub_6000","kind":"claim","subject":"Павлуша","predicate":"age","object":"14","evidence_options":[[[1,33,7694,7919]]]}
+{"split":"test","setup":"website","kind":"character","name":"Лебезятников","aliases":[],"evidence_options":[[[2,7,5041,5097],[2,15,7175,7224],[2,23,11462,11628],[2,25,17802,17831]],[[2,23,11344,11628]]]}
+{"split":"test","setup":"website","kind":"character","name":"Катерина Ивановна","aliases":["Катерина Ивановна Мармеладова"],"evidence_options":[[[2,7,5041,5097],[2,23,11462,11628]],[[2,19,8671,8757],[2,23,11684,11858],[2,23,12094,12345],[2,48,30167,30250]],[[2,19,8782,8853],[2,19,9031,9094],[2,23,11344,11628],[2,23,12347,12378]],[[2,19,8646,8853],[2,23,11630,12319],[2,23,12413,12541],[2,23,12608,12696]],[[2,23,12882,13120],[2,29,23165,23616]],[[2,45,27818,28459],[2,51,32342,32481]],[[2,23,12413,12480],[2,23,13645,13822]],[[2,33,24801,24890]],[[2,23,11087,11137],[2,54,33552,33796]],[[2,23,16177,16412],[2,25,17935,18043]]]}
+{"split":"test","setup":"website","kind":"character","name":"Раскольников","aliases":[],"evidence_options":[[[2,25,17802,17831]],[[1,6,3015,3048],[1,6,3058,3169],[1,7,3585,3703],[1,7,4685,4856]],[[2,48,30167,30250]],[[2,25,18674,18860],[2,33,24031,24273]],[[2,55,34558,34722]],[[1,2,273,520],[1,2,522,855]]]}
+{"split":"test","setup":"website","kind":"character","name":"Мармеладов","aliases":["Господин Мармеладов"],"evidence_options":[[[2,7,5041,5097]],[[2,19,8671,8757],[2,23,12094,12345],[2,23,12413,12754]],[[2,19,8782,8853],[2,19,9031,9094],[2,22,9707,9913],[2,27,20401,20448]],[[2,3,2040,2076],[2,3,2040,2312],[2,3,2750,2911],[2,4,3415,3492]],[[2,23,12882,13120],[2,23,13124,13390],[2,25,18674,18860],[2,25,18967,19072]],[[2,19,9124,9195],[2,28,22320,22357],[2,37,25313,25570],[2,45,27818,28459]],[[2,17,7696,7822],[2,23,12413,12480]],[[2,33,24801,24890]],[[2,23,13417,13484],[2,23,13417,13586]]]}
+{"split":"test","setup":"website","kind":"character","name":"Лужин","aliases":[],"evidence_options":[[[2,7,5041,5097]]]}
+{"split":"test","setup":"website","kind":"character","name":"Поленька","aliases":[],"evidence_options":[[[2,23,12094,12345]]]}
+{"split":"test","setup":"website","kind":"character","name":"Лидочка","aliases":["Ленечка"],"evidence_options":[[[2,23,12094,12345]]]}
+{"split":"test","setup":"website","kind":"character","name":"Коленька","aliases":[],"evidence_options":[[[2,23,12094,12345]]]}
+{"split":"test","setup":"website","kind":"claim","subject":"Катерина Ивановна","predicate":"age","object":"30","evidence_options":[[[2,48,30167,30250]]]}
+{"split":"test","setup":"website","kind":"claim","subject":"Катерина Ивановна","predicate":"spouse_of","object":"Мармеладов","evidence_options":[[[2,19,8671,8757],[2,23,12413,12754]],[[2,19,8782,8853],[2,19,9031,9094]]]}
+{"split":"test","setup":"website","kind":"claim","subject":"Катерина Ивановна","predicate":"parent_of","object":"Поленька","evidence_options":[[[2,23,12094,12345]]]}
+{"split":"test","setup":"website","kind":"claim","subject":"Катерина Ивановна","predicate":"parent_of","object":"Лидочка","evidence_options":[[[2,23,12094,12345]]]}
+{"split":"test","setup":"website","kind":"claim","subject":"Катерина Ивановна","predicate":"parent_of","object":"Коленька","evidence_options":[[[2,23,12094,12345]]]}
+{"split":"test","setup":"website","kind":"claim","subject":"Мармеладов","predicate":"spouse_of","object":"Катерина Ивановна","evidence_options":[[[2,19,8671,8757],[2,23,12413,12754]],[[2,23,11630,12319],[2,23,12413,12541]],[[2,23,12882,13120]],[[2,28,22320,22357],[2,45,27818,28459]],[[2,23,12413,12480]]]}
+{"split":"test","setup":"website","kind":"character","name":"Соня Мармеладова","aliases":["Сонечка","Соня","Софья Семеновна"],"evidence_options":[[[2,23,12413,12541],[2,23,13603,13641]],[[2,23,13873,13927],[2,23,14596,14800],[2,23,15465,15511],[2,23,15513,15564]],[[2,33,24801,24890],[2,55,34558,34722]]]}
+{"split":"test","setup":"website","kind":"claim","subject":"Мармеладов","predicate":"profession","object":"official","evidence_options":[[[2,4,3415,3492]],[[2,23,12882,13120],[2,23,13124,13390]],[[2,17,7696,7822]]]}
+{"split":"test","setup":"website","kind":"claim","subject":"Мармеладов","predicate":"age","object":"50","evidence_options":[[[2,3,2040,2076]]]}
+{"split":"test","setup":"website","kind":"claim","subject":"Мармеладов","predicate":"parent_of","object":"Соня Мармеладова","evidence_options":[[[2,23,12413,12541],[2,23,13603,13641]],[[2,23,12413,12480]]]}
+{"split":"test","setup":"website","kind":"character","name":"Соня","aliases":[],"evidence_options":[[[2,45,27818,28459]]]}
+{"split":"test","setup":"website","kind":"claim","subject":"Катерина Ивановна","predicate":"parent_of","object":"Соня","evidence_options":[[[2,45,27818,28459]]]}
+{"split":"test","setup":"website","kind":"character","name":"Иван Иванович Клопшток","aliases":["Клопшток"],"evidence_options":[[[2,23,14802,15077]]]}
+{"split":"test","setup":"website","kind":"character","name":"Амалия Федоровна","aliases":[],"evidence_options":[[[2,25,17394,17573]]]}
+{"split":"test","setup":"website","kind":"character","name":"Капернаумов","aliases":[],"evidence_options":[[[2,25,17935,18304]]]}
+{"split":"test","setup":"website","kind":"claim","subject":"Соня Мармеладова","predicate":"profession","object":"tailor","evidence_options":[[[2,23,14802,15077]]]}
+{"split":"test","setup":"website","kind":"claim","subject":"Катерина Ивановна","predicate":"parent_of","object":"Соня Мармеладова","evidence_options":[[[2,23,12413,12480],[2,23,13645,13822]]]}
+{"split":"test","setup":"website","kind":"claim","subject":"Иван Иванович Клопшток","predicate":"lends_to","object":"Соня Мармеладова","evidence_options":[[[2,23,14802,15077]]]}
+{"split":"test","setup":"website","kind":"claim","subject":"Соня Мармеладова","predicate":"parent_of","object":"Мармеладов","evidence_options":[[[2,33,24801,24890],[2,55,34558,34722]]]}
+{"split":"test","setup":"website","kind":"character","name":"Старуха-процентщица","aliases":["старушонка"],"evidence_options":[[[1,10,7778,7887],[1,10,8143,8332],[1,10,8168,8195]]]}
+{"split":"test","setup":"website","kind":"claim","subject":"Старуха-процентщица","predicate":"age","object":"60","evidence_options":[[[1,10,8143,8332],[1,10,8168,8195]]]}
+{"split":"test","setup":"website","kind":"character","name":"Амалия Ивановна Липпевехзель","aliases":["Амалия Ивановна","Амалия Липпевехзель","Амалия Федоровна","Амалия Федоровна Липпевехзель"],"evidence_options":[[[2,23,13417,13484],[2,23,13417,13586],[2,47,29391,29502],[2,54,33552,33796]]]}
+{"split":"test","setup":"website","kind":"claim","subject":"Амалия Ивановна Липпевехзель","predicate":"profession","object":"landlady","evidence_options":[[[2,23,13417,13586],[2,47,29391,29502]]]}
+{"split":"test","setup":"website","kind":"claim","subject":"Амалия Ивановна Липпевехзель","predicate":"spouse_of","object":"Мармеладов","evidence_options":[[[2,23,13417,13484],[2,23,13417,13586]]]}
+{"split":"test","setup":"website","kind":"character","name":"Дарья Францевна","aliases":[],"evidence_options":[[[2,23,16177,16412],[2,25,17935,18043]]]}
+{"split":"test","setup":"website","kind":"character","name":"Сонечка","aliases":["Соня Мармеладова"],"evidence_options":[[[2,23,16177,16412],[2,25,17935,18043]]]}
+{"split":"test","setup":"website","kind":"character","name":"Зарницына","aliases":["Госпожа Зарницына","хозяйка"],"evidence_options":[[[1,2,273,520],[1,2,522,855]]]}
+{"split":"test","setup":"website","kind":"claim","subject":"Раскольников","predicate":"lends_to","object":"Зарницына","evidence_options":[[[1,2,522,855]]]}
+{"split":"test","setup":"epub_6000","kind":"character","name":"молодой человек","aliases":[],"evidence_options":[[[1,1,0,208],[1,2,210,856],[1,3,858,1683],[1,4,1685,1783]]]}
+{"split":"test","setup":"epub_6000","kind":"character","name":"хозяйка","aliases":["квартирная хозяйка","кредиторша"],"evidence_options":[[[1,2,210,856],[1,3,858,1683],[1,4,1685,1783]]]}
+{"split":"test","setup":"epub_6000","kind":"claim","subject":"молодой человек","predicate":"lends_to","object":"хозяйка","evidence_options":[[[1,2,210,856]]]}
+{"split":"test","setup":"epub_6000","kind":"character","name":"Раскольников","aliases":[],"evidence_options":[[[1,11,8710,8852],[1,13,8998,9121],[1,17,9380,10618]],[[2,1,0,498],[2,5,3530,3971],[2,8,5258,5319]],[[2,26,19075,19640]],[[2,28,22134,22478],[2,29,22480,23617]],[[2,43,27377,27534],[2,44,27536,27814]],[[2,47,28735,29618],[2,48,29620,31883],[2,53,32844,33121],[2,54,33123,34029]]]}
+{"split":"test","setup":"epub_6000","kind":"character","name":"старуха","aliases":["старушонка"],"evidence_options":[[[1,10,6084,8708],[1,12,8854,8996],[1,18,10620,10754]]]}
+{"split":"test","setup":"epub_6000","kind":"character","name":"Лизавета","aliases":[],"evidence_options":[[[1,17,9380,10618]]]}
+{"split":"test","setup":"epub_6000","kind":"claim","subject":"Раскольников","predicate":"profession","object":"student","evidence_options":[[[1,11,8710,8852]],[[2,5,3530,3971],[2,6,3973,4530]]]}
+{"split":"test","setup":"epub_6000","kind":"claim","subject":"старуха","predicate":"age","object":"60","evidence_options":[[[1,10,6084,8708]]]}
+{"split":"test","setup":"epub_6000","kind":"claim","subject":"старуха","predicate":"sibling_of","object":"Лизавета","evidence_options":[[[1,17,9380,10618]]]}
+{"split":"test","setup":"epub_6000","kind":"character","name":"Мармеладов","aliases":["Семен Захарыч"],"evidence_options":[[[2,4,3128,3528]],[[2,23,10409,16409]],[[2,23,16409,17020],[2,24,17022,17120],[2,25,17122,19073],[2,26,19075,19640]],[[2,36,25174,25309],[2,37,25311,27074],[2,43,27377,27534]],[[2,47,28735,29618],[2,48,29620,31883],[2,50,32057,32218],[2,51,32220,32482]]]}
+{"split":"test","setup":"epub_6000","kind":"character","name":"Лебезятников","aliases":[],"evidence_options":[[[2,7,4532,5256]],[[2,23,10409,16409]],[[2,25,17122,19073]]]}
+{"split":"test","setup":"epub_6000","kind":"claim","subject":"Мармеладов","predicate":"profession","object":"official","evidence_options":[[[2,4,3128,3528]],[[2,23,10409,16409]],[[2,36,25174,25309],[2,37,25311,27074]]]}
+{"split":"test","setup":"epub_6000","kind":"claim","subject":"Мармеладов","predicate":"spouse_of","object":"супруга","evidence_options":[[[2,7,4532,5256]]]}
+{"split":"test","setup":"epub_6000","kind":"character","name":"Катерина Ивановна","aliases":[],"evidence_options":[[[2,22,9641,10407]],[[2,23,10409,16409]],[[2,23,16409,17020],[2,25,17122,19073],[2,27,19642,22132]],[[2,27,19642,22132],[2,29,22480,23617]],[[2,37,25311,27074],[2,43,27377,27534],[2,45,27816,28517]],[[2,48,29620,31883],[2,49,31885,32055],[2,51,32220,32482]]]}
+{"split":"test","setup":"epub_6000","kind":"claim","subject":"Катерина Ивановна","predicate":"parent_of","object":"Катерина Ивановна","evidence_options":[[[2,22,9641,10407]]]}
+{"split":"test","setup":"epub_6000","kind":"character","name":"Соня","aliases":["Сонечка","Софья Семеновна"],"evidence_options":[[[2,23,10409,16409]],[[2,23,16409,17020],[2,25,17122,19073],[2,27,19642,22132]],[[2,37,25311,27074],[2,45,27816,28517]],[[2,55,34031,34724]]]}
+{"split":"test","setup":"epub_6000","kind":"character","name":"Амалия Федоровна Липпевехзель","aliases":[],"evidence_options":[[[2,23,10409,16409]]]}
+{"split":"test","setup":"epub_6000","kind":"character","name":"Иван Иванович Клопшток","aliases":[],"evidence_options":[[[2,23,10409,16409]]]}
+{"split":"test","setup":"epub_6000","kind":"character","name":"Дарья Францовна","aliases":[],"evidence_options":[[[2,23,10409,16409]],[[2,25,17122,19073]]]}
+{"split":"test","setup":"epub_6000","kind":"claim","subject":"Мармеладов","predicate":"spouse_of","object":"Катерина Ивановна","evidence_options":[[[2,23,10409,16409]],[[2,23,16409,17020],[2,25,17122,19073],[2,27,19642,22132]],[[2,37,25311,27074],[2,43,27377,27534]]]}
+{"split":"test","setup":"epub_6000","kind":"claim","subject":"Мармеладов","predicate":"parent_of","object":"Соня","evidence_options":[[[2,23,10409,16409]],[[2,25,17122,19073],[2,27,19642,22132]],[[2,37,25311,27074]]]}
+{"split":"test","setup":"epub_6000","kind":"claim","subject":"Катерина Ивановна","predicate":"parent_of","object":"Соня","evidence_options":[[[2,23,10409,16409]],[[2,23,16409,17020],[2,25,17122,19073],[2,27,19642,22132]]]}
+{"split":"test","setup":"epub_6000","kind":"claim","subject":"Иван Иванович Клопшток","predicate":"profession","object":"official","evidence_options":[[[2,23,10409,16409]]]}
+{"split":"test","setup":"epub_6000","kind":"character","name":"Амалия Федоровна","aliases":[],"evidence_options":[[[2,25,17122,19073],[2,27,19642,22132]],[[2,27,19642,22132]]]}
+{"split":"test","setup":"epub_6000","kind":"character","name":"Капернаумов","aliases":[],"evidence_options":[[[2,25,17122,19073]]]}
+{"split":"test","setup":"epub_6000","kind":"character","name":"Иван Афанасьевич","aliases":[],"evidence_options":[[[2,25,17122,19073]]]}
+{"split":"test","setup":"epub_6000","kind":"character","name":"Семен Захарыч Мармеладов","aliases":["Мармеладов","Семен Захарыч"],"evidence_options":[[[2,27,19642,22132],[2,28,22134,22478],[2,29,22480,23617]]]}
+{"split":"test","setup":"epub_6000","kind":"character","name":"Сонечка","aliases":["Соня"],"evidence_options":[[[2,27,19642,22132],[2,31,23872,23934]]]}
+{"split":"test","setup":"epub_6000","kind":"claim","subject":"Семен Захарыч Мармеладов","predicate":"profession","object":"official","evidence_options":[[[2,27,19642,22132],[2,36,25174,25309]]]}
+{"split":"test","setup":"epub_6000","kind":"claim","subject":"Семен Захарыч Мармеладов","predicate":"spouse_of","object":"Катерина Ивановна","evidence_options":[[[2,27,19642,22132],[2,29,22480,23617]]]}
+{"split":"test","setup":"epub_6000","kind":"claim","subject":"Семен Захарыч Мармеладов","predicate":"parent_of","object":"Сонечка","evidence_options":[[[2,27,19642,22132],[2,33,24029,25034]]]}
+{"split":"test","setup":"epub_6000","kind":"claim","subject":"Катерина Ивановна","predicate":"parent_of","object":"Сонечка","evidence_options":[[[2,27,19642,22132]]]}
+{"split":"test","setup":"epub_6000","kind":"character","name":"Амалия Липпевехзель","aliases":[],"evidence_options":[[[2,47,28735,29618]],[[2,47,28735,29618],[2,54,33123,34029]]]}
+{"split":"test","setup":"epub_6000","kind":"claim","subject":"Катерина Ивановна","predicate":"spouse_of","object":"Мармеладов","evidence_options":[[[2,48,29620,31883]]]}
+{"split":"test","setup":"epub_6000","kind":"claim","subject":"Катерина Ивановна","predicate":"age","object":"30","evidence_options":[[[2,48,29620,31883]]]}

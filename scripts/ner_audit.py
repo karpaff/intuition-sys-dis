@@ -13,6 +13,13 @@ from eda import ROOT, load_chapters
 from natasha import Doc, NewsEmbedding, NewsNERTagger, Segmenter
 
 
+def person_spans(text, segmenter, tagger):
+    doc = Doc(text)
+    doc.segment(segmenter)
+    doc.tag_ner(tagger)
+    return [s for s in doc.spans if s.type == "PER" and len(s.text.strip()) >= 2]
+
+
 def main():
     segmenter = Segmenter()
     embedding = NewsEmbedding()
@@ -26,9 +33,7 @@ def main():
         first = {}
         for ch in load_chapters(book):
             chapter, text = ch["chapter_order"], ch["text"]
-            doc = Doc(text)
-            doc.segment(segmenter)
-            doc.tag_ner(tagger)
+            spans = person_spans(text, segmenter, tagger)
             manifest.append(
                 {
                     "book_id": book,
@@ -36,9 +41,7 @@ def main():
                     "sha256_text": hashlib.sha256(text.encode()).hexdigest(),
                 }
             )
-            for span in doc.spans:
-                if span.type != "PER" or len(span.text.strip()) < 2:
-                    continue
+            for span in spans:
                 assert text[span.start : span.stop] == span.text
                 # Morphology supplies comparison keys, not character identity decisions.
                 key = " ".join(
@@ -58,7 +61,7 @@ def main():
                 counter[key] += 1
                 first.setdefault(key, row)
             print(
-                f"{book} chapter {chapter}/{count}: {sum(s.type == 'PER' for s in doc.spans)} PER",
+                f"{book} chapter {chapter}/{count}: {len(spans)} PER",
                 flush=True,
             )
         for key, count in counter.most_common():

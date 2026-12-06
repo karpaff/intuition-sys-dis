@@ -1,0 +1,923 @@
+{
+  "summary": {
+    "cases": 20,
+    "matching_draft_labels": 17,
+    "matrix": [
+      {
+        "expected": "keep",
+        "actual": "keep",
+        "count": 6
+      },
+      {
+        "expected": "keep",
+        "actual": "reject",
+        "count": 1
+      },
+      {
+        "expected": "reject",
+        "actual": "keep",
+        "count": 2
+      },
+      {
+        "expected": "reject",
+        "actual": "reject",
+        "count": 10
+      },
+      {
+        "expected": "reverse",
+        "actual": "reverse",
+        "count": 1
+      }
+    ],
+    "model": "deepseek-v4.1-flash",
+    "scope": "verifier decisions with supplied names and evidence"
+  },
+  "records": [
+    {
+      "id": "rel-01",
+      "book": "ionych",
+      "subject": "Старцев",
+      "predicate": "spouse_of",
+      "object": "Екатерина Ивановна",
+      "expected_decision": "reject",
+      "evidence": [
+        [
+          3,
+          24,
+          2910,
+          3294
+        ],
+        [
+          3,
+          25,
+          3296,
+          4257
+        ]
+      ],
+      "rubric_note": "Предложение отвергнуто. Помолвки и брака нет.",
+      "source": "assistant_authored_from_epub",
+      "review_status": "pending",
+      "actual_decision": "reject",
+      "matches_draft_label": true,
+      "reason": "Старцев делает предложение, но Екатерина Ивановна отказывается, поэтому брак не доказан.",
+      "sha256_request": "0539fbe183390e12df26748d60306eee30a35b63c791959e2de8ddb1b90fb46a",
+      "tokens": {
+        "prompt_tokens": 992,
+        "total_tokens": 1032,
+        "completion_tokens": 40,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "finish": "stop",
+      "model": "gpt://deepseek-v4.1-flash/latest",
+      "retries": 0,
+      "seconds": 3.08
+    },
+    {
+      "id": "rel-02",
+      "book": "ionych",
+      "subject": "Старцев",
+      "predicate": "spouse_of",
+      "object": "Вера Иосифовна",
+      "expected_decision": "reject",
+      "evidence": [
+        [
+          4,
+          5,
+          2841,
+          3156
+        ],
+        [
+          4,
+          8,
+          3302,
+          3411
+        ],
+        [
+          4,
+          9,
+          3413,
+          3561
+        ]
+      ],
+      "rubric_note": "Вера приглашает Старцева как врача и шутит, что тот за ней не ухаживает. Супружество из этого не следует.",
+      "source": "assistant_authored_from_epub",
+      "review_status": "pending",
+      "actual_decision": "reject",
+      "matches_draft_label": true,
+      "reason": "Фрагменты показывают лишь письмо и приветствие Веры Иосифовны Старцеву, но не подтверждают, что они супруги.",
+      "sha256_request": "6913268ccbef8860c1d12cd65ee2f1a34c8081a5b39655172f868f8bbd501d51",
+      "tokens": {
+        "prompt_tokens": 717,
+        "total_tokens": 768,
+        "completion_tokens": 51,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "finish": "stop",
+      "model": "gpt://deepseek-v4.1-flash/latest",
+      "retries": 0,
+      "seconds": 1.937
+    },
+    {
+      "id": "rel-03",
+      "book": "ionych",
+      "subject": "Вера Иосифовна",
+      "predicate": "parent_of",
+      "object": "Екатерина Ивановна",
+      "expected_decision": "keep",
+      "evidence": [
+        [
+          4,
+          4,
+          2573,
+          2839
+        ],
+        [
+          4,
+          5,
+          2841,
+          3156
+        ],
+        [
+          4,
+          10,
+          3563,
+          3863
+        ]
+      ],
+      "rubric_note": "Екатерина живёт у родителей и присоединяется к материнской просьбе в письме Веры Иосифовны.",
+      "source": "assistant_authored_from_epub",
+      "review_status": "pending",
+      "actual_decision": "keep",
+      "matches_draft_label": true,
+      "reason": "Вера Иосифовна названа матерью в приписке Екатерины Ивановны («К просьбе мамы»), что подтверждает её роль родителя по отношению к Екатерине.",
+      "sha256_request": "5a4e4358938af2333ffc8d824b43d81027533846b2179d3b022b4b1f853c36a5",
+      "tokens": {
+        "prompt_tokens": 818,
+        "total_tokens": 881,
+        "completion_tokens": 63,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "finish": "stop",
+      "model": "gpt://deepseek-v4.1-flash/latest",
+      "retries": 0,
+      "seconds": 2.089
+    },
+    {
+      "id": "rel-04",
+      "book": "ionych",
+      "subject": "Пава",
+      "predicate": "spouse_of",
+      "object": "Екатерина Ивановна",
+      "expected_decision": "reject",
+      "evidence": [
+        [
+          4,
+          39,
+          9150,
+          9205
+        ],
+        [
+          4,
+          40,
+          9207,
+          9388
+        ],
+        [
+          4,
+          41,
+          9390,
+          9436
+        ],
+        [
+          4,
+          43,
+          9484,
+          9583
+        ]
+      ],
+      "rubric_note": "Пава только доставляет письмо.",
+      "source": "assistant_authored_from_epub",
+      "review_status": "pending",
+      "actual_decision": "reject",
+      "matches_draft_label": true,
+      "reason": "Фрагменты показывают лишь переписку и поручение передать письмо, но не подтверждают, что Пава и Екатерина Ивановна супруги.",
+      "sha256_request": "d150c0c70d5a31f7829d43615ba2db24ce7c49c56f599385a4b37c848de788b5",
+      "tokens": {
+        "prompt_tokens": 654,
+        "total_tokens": 708,
+        "completion_tokens": 54,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "finish": "stop",
+      "model": "gpt://deepseek-v4.1-flash/latest",
+      "retries": 0,
+      "seconds": 2.301
+    },
+    {
+      "id": "rel-05",
+      "book": "ionych",
+      "subject": "Пантелеймон",
+      "predicate": "sibling_of",
+      "object": "Старцев",
+      "expected_decision": "reject",
+      "evidence": [
+        [
+          2,
+          22,
+          4134,
+          4574
+        ]
+      ],
+      "rubric_note": "Пантелеймон назван кучером. Родство этим не подтверждается.",
+      "source": "assistant_authored_from_epub",
+      "review_status": "pending",
+      "actual_decision": "reject",
+      "matches_draft_label": true,
+      "reason": "Пантелеймон — кучер Старцева, а не его брат; родственная связь не доказана.",
+      "sha256_request": "57b8625aea9f34fbe8c630d2901aeb7fead3a5152dfc691aa36ebcbc883a6e82",
+      "tokens": {
+        "prompt_tokens": 661,
+        "total_tokens": 702,
+        "completion_tokens": 41,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "finish": "stop",
+      "model": "gpt://deepseek-v4.1-flash/latest",
+      "retries": 0,
+      "seconds": 2.185
+    },
+    {
+      "id": "rel-06",
+      "book": "ionych",
+      "subject": "Старцев",
+      "predicate": "teacher_of",
+      "object": "Екатерина Ивановна",
+      "expected_decision": "reject",
+      "evidence": [
+        [
+          4,
+          16,
+          4980,
+          5092
+        ],
+        [
+          4,
+          29,
+          7203,
+          7825
+        ],
+        [
+          4,
+          32,
+          8000,
+          8230
+        ]
+      ],
+      "rubric_note": "Старцев слушает её и обсуждает её занятия. Уроков он не даёт.",
+      "source": "assistant_authored_from_epub",
+      "review_status": "pending",
+      "actual_decision": "reject",
+      "matches_draft_label": true,
+      "reason": "Фрагменты показывают лишь разговоры и игру на рояле, но не подтверждают, что Старцев учил Екатерину Ивановну.",
+      "sha256_request": "add8ff81e2041a9773d55e9696176a556a8c1f57fe224b43918661d38dc4f982",
+      "tokens": {
+        "prompt_tokens": 834,
+        "total_tokens": 886,
+        "completion_tokens": 52,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "finish": "stop",
+      "model": "gpt://deepseek-v4.1-flash/latest",
+      "retries": 0,
+      "seconds": 2.041
+    },
+    {
+      "id": "rel-07",
+      "book": "crime",
+      "subject": "Раскольников",
+      "predicate": "sibling_of",
+      "object": "Дуня",
+      "expected_decision": "keep",
+      "evidence": [
+        [
+          3,
+          40,
+          25648,
+          25928
+        ]
+      ],
+      "rubric_note": "Мать прямо называет Дуню сестрой Родиона.",
+      "source": "assistant_authored_from_epub",
+      "review_status": "pending",
+      "actual_decision": "keep",
+      "matches_draft_label": true,
+      "reason": "Мать прямо называет Дуню сестрой Роди (Раскольникову), что подтверждает братско-сестринскую связь.",
+      "sha256_request": "f65a0033f9ab7744a2b9ea7c18d2353ba375cca481d6edc88301a1b36e6f66be",
+      "tokens": {
+        "prompt_tokens": 597,
+        "total_tokens": 643,
+        "completion_tokens": 46,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "finish": "stop",
+      "model": "gpt://deepseek-v4.1-flash/latest",
+      "retries": 0,
+      "seconds": 1.926
+    },
+    {
+      "id": "rel-08",
+      "book": "crime",
+      "subject": "Раскольников",
+      "predicate": "parent_of",
+      "object": "Пульхерия Александровна",
+      "expected_decision": "reverse",
+      "evidence": [
+        [
+          40,
+          5,
+          6118,
+          8645
+        ],
+        [
+          40,
+          9,
+          11826,
+          13822
+        ]
+      ],
+      "rubric_note": "Пульхерия Александровна — мать Родиона.",
+      "source": "assistant_authored_from_epub",
+      "review_status": "pending",
+      "actual_decision": "reverse",
+      "matches_draft_label": true,
+      "reason": "В тексте Пульхерия Александровна названа матерью Раскольникова, то есть связь идёт от B к A, а не от A к B.",
+      "sha256_request": "22ba60fd2cb4b52cd9d8268efd7b42680b410d43617773c60b018e5e340a050d",
+      "tokens": {
+        "prompt_tokens": 1946,
+        "total_tokens": 2000,
+        "completion_tokens": 54,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "finish": "stop",
+      "model": "gpt://deepseek-v4.1-flash/latest",
+      "retries": 0,
+      "seconds": 2.33
+    },
+    {
+      "id": "rel-09",
+      "book": "crime",
+      "subject": "Пульхерия Александровна",
+      "predicate": "parent_of",
+      "object": "Дуня",
+      "expected_decision": "keep",
+      "evidence": [
+        [
+          40,
+          8,
+          11250,
+          11824
+        ],
+        [
+          40,
+          9,
+          11826,
+          13822
+        ]
+      ],
+      "rubric_note": "Пульхерия Александровна благословляет дочь Дуню на брак.",
+      "source": "assistant_authored_from_epub",
+      "review_status": "pending",
+      "actual_decision": "keep",
+      "matches_draft_label": true,
+      "reason": "Пульхерия Александровна названа матерью Дуни (благословила дочь на брак), что подтверждает родительскую связь.",
+      "sha256_request": "016c0c09ee72acd67e46052c6c51e63f74e59aa90fbd5623be61a8225ef20ff2",
+      "tokens": {
+        "prompt_tokens": 1349,
+        "total_tokens": 1399,
+        "completion_tokens": 50,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "finish": "stop",
+      "model": "gpt://deepseek-v4.1-flash/latest",
+      "retries": 0,
+      "seconds": 2.593
+    },
+    {
+      "id": "rel-10",
+      "book": "crime",
+      "subject": "Дуня",
+      "predicate": "spouse_of",
+      "object": "Пётр Петрович Лужин",
+      "expected_decision": "reject",
+      "evidence": [
+        [
+          21,
+          88,
+          18549,
+          18650
+        ],
+        [
+          21,
+          92,
+          18939,
+          19476
+        ]
+      ],
+      "rubric_note": "В этом месте обсуждается предстоящий брак, а не состоявшееся супружество.",
+      "source": "assistant_authored_from_epub",
+      "review_status": "pending",
+      "actual_decision": "keep",
+      "matches_draft_label": false,
+      "reason": "В тексте прямо сказано, что Авдотья Романовна (Дуня) выходит замуж за Петра Петровича Лужина, что подтверждает супружескую связь.",
+      "sha256_request": "6fcdbb90796ed199e53947529c10a1517a813285cd578235359b63aea3f035a0",
+      "tokens": {
+        "prompt_tokens": 726,
+        "total_tokens": 786,
+        "completion_tokens": 60,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "finish": "stop",
+      "model": "gpt://deepseek-v4.1-flash/latest",
+      "retries": 0,
+      "seconds": 2.328
+    },
+    {
+      "id": "rel-11",
+      "book": "crime",
+      "subject": "Лизавета",
+      "predicate": "sibling_of",
+      "object": "Алёна Ивановна",
+      "expected_decision": "keep",
+      "evidence": [
+        [
+          6,
+          3,
+          1698,
+          2315
+        ],
+        [
+          6,
+          5,
+          2519,
+          2983
+        ],
+        [
+          6,
+          7,
+          3043,
+          4191
+        ]
+      ],
+      "rubric_note": "Лизавета — младшая сестра Алёны по отцу.",
+      "source": "assistant_authored_from_epub",
+      "review_status": "pending",
+      "actual_decision": "keep",
+      "matches_draft_label": true,
+      "reason": "В тексте прямо сказано, что Лизавета — сводная сестра старухи Алёны Ивановны, то есть они сёстры.",
+      "sha256_request": "ef27b876797292454a2657fd768dd33132cd78e5f111678ab6a515dffdc49c8c",
+      "tokens": {
+        "prompt_tokens": 1240,
+        "total_tokens": 1288,
+        "completion_tokens": 48,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "finish": "stop",
+      "model": "gpt://deepseek-v4.1-flash/latest",
+      "retries": 0,
+      "seconds": 2.001
+    },
+    {
+      "id": "rel-12",
+      "book": "crime",
+      "subject": "Алёна Ивановна",
+      "predicate": "parent_of",
+      "object": "Лизавета",
+      "expected_decision": "reject",
+      "evidence": [
+        [
+          6,
+          5,
+          2519,
+          2983
+        ],
+        [
+          6,
+          7,
+          3043,
+          4191
+        ]
+      ],
+      "rubric_note": "Старшая сестра обращается с младшей как с ребёнком. Роль матери не следует.",
+      "source": "assistant_authored_from_epub",
+      "review_status": "pending",
+      "actual_decision": "reject",
+      "matches_draft_label": true,
+      "reason": "Фрагменты называют Алёну Ивановну старухой и сестрой Лизаветы, но не доказывают, что она мать Лизаветы; сводная сестра — не ребёнок.",
+      "sha256_request": "000333b34db6ce3a19b7020750154245fc96fbaf7c14d593f5c7d4da61ce60d8",
+      "tokens": {
+        "prompt_tokens": 1046,
+        "total_tokens": 1108,
+        "completion_tokens": 62,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "finish": "stop",
+      "model": "gpt://deepseek-v4.1-flash/latest",
+      "retries": 0,
+      "seconds": 3.431
+    },
+    {
+      "id": "rel-13",
+      "book": "crime",
+      "subject": "Лизавета",
+      "predicate": "lends_to",
+      "object": "Алёна Ивановна",
+      "expected_decision": "reject",
+      "evidence": [
+        [
+          6,
+          3,
+          1698,
+          2315
+        ],
+        [
+          6,
+          5,
+          2519,
+          2983
+        ],
+        [
+          6,
+          7,
+          3043,
+          4191
+        ]
+      ],
+      "rubric_note": "Лизавета отдаёт сестре заработанное. Это не заём Алёне.",
+      "source": "assistant_authored_from_epub",
+      "review_status": "pending",
+      "actual_decision": "reject",
+      "matches_draft_label": true,
+      "reason": "Фрагменты описывают Лизавету как сестру Алёны Ивановны и работницу на неё, но нигде не сказано, что Лизавета давала Алёне Ивановне деньги в долг.",
+      "sha256_request": "23f107027d4594510dcbea6cecd1e59b6021b3b44451c8e8b0b3c69845a33b64",
+      "tokens": {
+        "prompt_tokens": 1240,
+        "total_tokens": 1304,
+        "completion_tokens": 64,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "finish": "stop",
+      "model": "gpt://deepseek-v4.1-flash/latest",
+      "retries": 0,
+      "seconds": 2.52
+    },
+    {
+      "id": "rel-14",
+      "book": "crime",
+      "subject": "Поленька",
+      "predicate": "parent_of",
+      "object": "Лидочка",
+      "expected_decision": "reject",
+      "evidence": [
+        [
+          14,
+          105,
+          25201,
+          25671
+        ],
+        [
+          14,
+          107,
+          25698,
+          26068
+        ]
+      ],
+      "rubric_note": "Девочки в одной семье. Поленька рассказывает об их отце и матери.",
+      "source": "assistant_authored_from_epub",
+      "review_status": "pending",
+      "actual_decision": "reject",
+      "matches_draft_label": true,
+      "reason": "Фрагменты не называют Поленьку и не показывают, что она родитель Лидочки; упоминаются лишь «мамочка» и «папочка» без привязки к Поленьке.",
+      "sha256_request": "614b7c7caddda0caefcd086389df9120a296aeab0d4f1327bbb8f82f639111e9",
+      "tokens": {
+        "prompt_tokens": 788,
+        "total_tokens": 849,
+        "completion_tokens": 61,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "finish": "stop",
+      "model": "gpt://deepseek-v4.1-flash/latest",
+      "retries": 0,
+      "seconds": 2.78
+    },
+    {
+      "id": "rel-15",
+      "book": "crime",
+      "subject": "Поленька",
+      "predicate": "sibling_of",
+      "object": "Лидочка",
+      "expected_decision": "keep",
+      "evidence": [
+        [
+          14,
+          105,
+          25201,
+          25671
+        ],
+        [
+          14,
+          107,
+          25698,
+          26068
+        ]
+      ],
+      "rubric_note": "Обе входят в число детей одних родителей.",
+      "source": "assistant_authored_from_epub",
+      "review_status": "pending",
+      "actual_decision": "reject",
+      "matches_draft_label": false,
+      "reason": "Фрагменты не называют Поленьку и не показывают, что она сестра Лидочки; упоминаются лишь другие сёстры и брат Коля.",
+      "sha256_request": "28d7dfa2dc8011125e7783ef215cbfd1bb88203dca2d081120c4d39d81a840c1",
+      "tokens": {
+        "prompt_tokens": 788,
+        "total_tokens": 838,
+        "completion_tokens": 50,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "finish": "stop",
+      "model": "gpt://deepseek-v4.1-flash/latest",
+      "retries": 0,
+      "seconds": 2.622
+    },
+    {
+      "id": "rel-16",
+      "book": "crime",
+      "subject": "мать Поленьки",
+      "predicate": "teacher_of",
+      "object": "Поленька",
+      "expected_decision": "reject",
+      "evidence": [
+        [
+          14,
+          105,
+          25201,
+          25671
+        ]
+      ],
+      "rubric_note": "Мать хочет учить её французскому. Состоявшиеся уроки ведёт отец по другим предметам.",
+      "source": "assistant_authored_from_epub",
+      "review_status": "pending",
+      "actual_decision": "reject",
+      "matches_draft_label": true,
+      "reason": "Фрагмент не показывает, что мать Поленьки кого-либо учила; обучение грамматике и закону божию ведёт другое лицо, а мать лишь хочет учить французскому.",
+      "sha256_request": "428ed212e07196dffcd71f158d602f5126c6807f807da7f4d2b161689614122b",
+      "tokens": {
+        "prompt_tokens": 649,
+        "total_tokens": 714,
+        "completion_tokens": 65,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "finish": "stop",
+      "model": "gpt://deepseek-v4.1-flash/latest",
+      "retries": 0,
+      "seconds": 2.783
+    },
+    {
+      "id": "rel-17",
+      "book": "crime",
+      "subject": "Свидригайлов",
+      "predicate": "spouse_of",
+      "object": "Марфа Петровна",
+      "expected_decision": "keep",
+      "evidence": [
+        [
+          35,
+          1,
+          0,
+          780
+        ]
+      ],
+      "rubric_note": "Свидригайлов рассказывает, как Марфа выкупила его и как они договорились в браке.",
+      "source": "assistant_authored_from_epub",
+      "review_status": "pending",
+      "actual_decision": "keep",
+      "matches_draft_label": true,
+      "reason": "Свидригайлов прямо говорит о Марфе Петровне как о жене («во все время нашего брака»), что подтверждает супружество.",
+      "sha256_request": "9c9653593357a754009daf8f621e2067d9df044edeb5f1456f8c7e2f45a1e45a",
+      "tokens": {
+        "prompt_tokens": 754,
+        "total_tokens": 804,
+        "completion_tokens": 50,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "finish": "stop",
+      "model": "gpt://deepseek-v4.1-flash/latest",
+      "retries": 0,
+      "seconds": 2.78
+    },
+    {
+      "id": "rel-18",
+      "book": "crime",
+      "subject": "Марфа Петровна",
+      "predicate": "lends_to",
+      "object": "Свидригайлов",
+      "expected_decision": "reject",
+      "evidence": [
+        [
+          35,
+          1,
+          0,
+          780
+        ]
+      ],
+      "rubric_note": "Выкуп из долговой тюрьмы не доказывает, что Свидригайлов стал её заёмщиком.",
+      "source": "assistant_authored_from_epub",
+      "review_status": "pending",
+      "actual_decision": "keep",
+      "matches_draft_label": false,
+      "reason": "Марфа Петровна выкупила Свидригайлова из долговой тюрьмы, то есть предоставила деньги для уплаты его долга, что соответствует lends_to.",
+      "sha256_request": "e1e260d9b9474675a36c14ee3e78802e46f475059cc2504f7cef9cdc664d71ce",
+      "tokens": {
+        "prompt_tokens": 754,
+        "total_tokens": 811,
+        "completion_tokens": 57,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "finish": "stop",
+      "model": "gpt://deepseek-v4.1-flash/latest",
+      "retries": 0,
+      "seconds": 2.57
+    },
+    {
+      "id": "rel-19",
+      "book": "crime",
+      "subject": "Разумихин",
+      "predicate": "spouse_of",
+      "object": "Дуня",
+      "expected_decision": "keep",
+      "evidence": [
+        [
+          40,
+          8,
+          11250,
+          11824
+        ]
+      ],
+      "rubric_note": "В эпилоге Дуня выходит за Разумихина.",
+      "source": "assistant_authored_from_epub",
+      "review_status": "pending",
+      "actual_decision": "keep",
+      "matches_draft_label": true,
+      "reason": "Фрагмент прямо сообщает, что Дуня вышла замуж за Разумихина, что подтверждает супружескую связь.",
+      "sha256_request": "790101b3e2803b3bf632f26e4259f3f6b3bef8f620c30aade96f48eaf7ea3e1d",
+      "tokens": {
+        "prompt_tokens": 688,
+        "total_tokens": 736,
+        "completion_tokens": 48,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "finish": "stop",
+      "model": "gpt://deepseek-v4.1-flash/latest",
+      "retries": 0,
+      "seconds": 1.919
+    },
+    {
+      "id": "rel-20",
+      "book": "crime",
+      "subject": "Соня",
+      "predicate": "spouse_of",
+      "object": "Раскольников",
+      "expected_decision": "reject",
+      "evidence": [
+        [
+          40,
+          7,
+          9813,
+          11248
+        ],
+        [
+          40,
+          10,
+          13824,
+          15089
+        ]
+      ],
+      "rubric_note": "Соня навещает Раскольникова и ведёт переписку. Супружество из этого не следует.",
+      "source": "assistant_authored_from_epub",
+      "review_status": "pending",
+      "actual_decision": "reject",
+      "matches_draft_label": true,
+      "reason": "Фрагменты показывают, что Соня следует за Раскольниковым и переписывается о нём, но нигде не сказано, что они супруги.",
+      "sha256_request": "6658487171868125e12ae9e8ac264ca9f4100a257a2d68fc7d6fa0d134f92663",
+      "tokens": {
+        "prompt_tokens": 1345,
+        "total_tokens": 1398,
+        "completion_tokens": 53,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        }
+      },
+      "finish": "stop",
+      "model": "gpt://deepseek-v4.1-flash/latest",
+      "retries": 0,
+      "seconds": 2.353
+    }
+  ]
+}
