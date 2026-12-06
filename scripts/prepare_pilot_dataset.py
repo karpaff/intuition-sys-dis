@@ -307,6 +307,7 @@ def main():
     if len(set(ids)) != len(ids):
         raise ValueError("Duplicate scenario ID")
     write_jsonl(args.out / "calibration.jsonl", map(assign_group, seeds))
+    write_jsonl(args.out / "calibration_inputs.jsonl", split_input(seeds))
     write_jsonl(args.out / "relation_challenge.jsonl", relations)
     write_jsonl(args.out / "stress_cases.jsonl", stress)
     write_jsonl(args.out / "extraction_probes.jsonl", extraction)
