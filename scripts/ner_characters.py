@@ -5,6 +5,7 @@ import json
 import os
 from bisect import bisect_right
 from collections import Counter, defaultdict
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from character_extract import MAX_OUTPUT, MODEL, ROOT, YandexChat, chapter_blocks, digest, read_json
@@ -184,11 +185,12 @@ def group_candidates(client, candidates, initial, cache):
     cache.mkdir(parents=True, exist_ok=True)
     groups, calls = {}, []
     items = list(initial.items())
-    for start in range(0, len(items), BATCH_SIZE):
-        chunk = dict(items[start : start + BATCH_SIZE])
-        links, stats = merge_batch(client, chunk, candidates, cache)
-        groups.update(flatten(chunk, links))
-        calls.extend(stats)
+    chunks = [dict(items[start : start + BATCH_SIZE]) for start in range(0, len(items), BATCH_SIZE)]
+    with ThreadPoolExecutor(max_workers=3) as pool:
+        results = pool.map(lambda chunk: merge_batch(client, chunk, candidates, cache), chunks)
+        for chunk, (links, stats) in zip(chunks, results, strict=True):
+            groups.update(flatten(chunk, links))
+            calls.extend(stats)
     if len(items) > BATCH_SIZE and len(groups) > 1:
         # A name and its diminutive may have landed in different alphabetical batches.
         links, stats = merge_batch(client, groups, candidates, cache)

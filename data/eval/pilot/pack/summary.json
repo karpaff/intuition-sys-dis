@@ -1,0 +1,148 @@
+{
+  "calibration": 20,
+  "relation_challenge": 20,
+  "stress_cases": 6,
+  "extraction_probes": 30,
+  "target_per_book": 150,
+  "draft_rows_rejected": 0,
+  "spot_review_exclusions": 17,
+  "books": {
+    "ionych": {
+      "drafted": 276,
+      "selected": 150,
+      "behaviors": {
+        "answer": 125,
+        "withhold": 25
+      },
+      "categories": {
+        "viewpoint": 37,
+        "relation": 14,
+        "trait": 38,
+        "identity": 6,
+        "alias": 14,
+        "action": 41
+      },
+      "reader_chapters": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "evidence_clusters": 31
+    },
+    "crime": {
+      "drafted": 502,
+      "selected": 150,
+      "behaviors": {
+        "answer": 125,
+        "withhold": 25
+      },
+      "categories": {
+        "trait": 28,
+        "identity": 26,
+        "action": 29,
+        "relation": 28,
+        "alias": 11,
+        "viewpoint": 28
+      },
+      "reader_chapters": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41
+      ],
+      "evidence_clusters": 97
+    }
+  },
+  "chapter_manifest_sha256": "46fbe4152cf276289a6319d189da18a667d3339bd6dcb76d0ed8d4db8a54f5fb",
+  "independent_human_review": "pending",
+  "full_ner_catalogues": {
+    "ionych": {
+      "candidates": 54,
+      "raw_mentions": 177,
+      "groups": 19,
+      "review_status": "pending"
+    },
+    "crime": {
+      "candidates": 686,
+      "raw_mentions": 4570,
+      "groups": 150,
+      "review_status": "pending"
+    }
+  },
+  "relation_challenge_model_agreement": {
+    "cases": 20,
+    "matching_draft_labels": 17,
+    "matrix": [
+      {
+        "expected": "keep",
+        "actual": "keep",
+        "count": 6
+      },
+      {
+        "expected": "keep",
+        "actual": "reject",
+        "count": 1
+      },
+      {
+        "expected": "reject",
+        "actual": "keep",
+        "count": 2
+      },
+      {
+        "expected": "reject",
+        "actual": "reject",
+        "count": 10
+      },
+      {
+        "expected": "reverse",
+        "actual": "reverse",
+        "count": 1
+      }
+    ],
+    "model": "deepseek-v4.1-flash",
+    "scope": "verifier decisions with supplied names and evidence"
+  },
+  "evaluation_status": {
+    "chat_pair_evaluation": "pending",
+    "user_pilot": "pending"
+  }
+}
