@@ -304,7 +304,7 @@ def infer(client, body):
     response, retries = client.request(body)
     (choice,) = response["choices"]
     usage = response["usage"]
-    if usage["prompt_tokens"] + MAX_OUTPUT > CONTEXT_BUDGET:
+    if usage["prompt_tokens"] + body["max_tokens"] > CONTEXT_BUDGET:
         raise ValueError("Window exceeded tokenizer budget")
     result = None
     finish = choice["finish_reason"]
