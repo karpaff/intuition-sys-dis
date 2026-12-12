@@ -1,0 +1,639 @@
+{
+  "schema_version": 1,
+  "books": {
+    "ionych": {
+      "title": "Ионыч",
+      "edition_sha256": "309cc3c14436b2b6c4ad6aeb7b7a8ea14373be32fdd56305ac631fae413d42d7",
+      "chapters": [
+        8498,
+        7437,
+        5192,
+        9793,
+        2780
+      ],
+      "sources": {
+        "ivan": {
+          "chapter": 1,
+          "paragraph": 2,
+          "start": 450,
+          "end": 475,
+          "reveal_offset": 1409,
+          "quote": "Сам Туркин, Иван Петрович"
+        },
+        "theatre": {
+          "chapter": 1,
+          "paragraph": 2,
+          "start": 513,
+          "end": 571,
+          "reveal_offset": 1409,
+          "quote": "устраивал любительские спектакли с благотворительною целью"
+        },
+        "vera": {
+          "chapter": 1,
+          "paragraph": 2,
+          "start": 792,
+          "end": 816,
+          "reveal_offset": 1409,
+          "quote": "Жена его, Вера Иосифовна"
+        },
+        "writer": {
+          "chapter": 1,
+          "paragraph": 2,
+          "start": 858,
+          "end": 881,
+          "reveal_offset": 1409,
+          "quote": "писала повести и романы"
+        },
+        "ekaterina": {
+          "chapter": 1,
+          "paragraph": 2,
+          "start": 921,
+          "end": 980,
+          "reveal_offset": 1409,
+          "quote": "Дочь, Екатерина Ивановна, молодая девушка, играла на рояле."
+        },
+        "doctor": {
+          "chapter": 1,
+          "paragraph": 3,
+          "start": 1411,
+          "end": 1494,
+          "reveal_offset": 1982,
+          "quote": "И доктору Старцеву, Дмитрию Ионычу, когда он был только что назначен земским врачом"
+        },
+        "visit": {
+          "chapter": 1,
+          "paragraph": 5,
+          "start": 2086,
+          "end": 2165,
+          "reveal_offset": 2195,
+          "quote": "пришло ему на память приглашение Ивана Петровича, и он решил сходить к Туркиным"
+        },
+        "guest": {
+          "chapter": 1,
+          "paragraph": 6,
+          "start": 2226,
+          "end": 2322,
+          "reveal_offset": 2579,
+          "quote": "сказал Иван Петрович, встречая его на крыльце. – Очень, очень рад видеть такого приятного гостя."
+        },
+        "verochka": {
+          "chapter": 1,
+          "paragraph": 6,
+          "start": 2369,
+          "end": 2432,
+          "reveal_offset": 2579,
+          "quote": "Я говорю ему, Верочка, – продолжал он, представляя доктора жене"
+        },
+        "jean": {
+          "chapter": 1,
+          "paragraph": 9,
+          "start": 2998,
+          "end": 3037,
+          "reveal_offset": 3074,
+          "quote": "– Жанчик, – сказала Вера Иосифовна мужу"
+        },
+        "ekaterina_age": {
+          "chapter": 1,
+          "paragraph": 10,
+          "start": 3097,
+          "end": 3143,
+          "reveal_offset": 3573,
+          "quote": "Екатерину Ивановну, восемнадцатилетнюю девушку"
+        },
+        "pava": {
+          "chapter": 1,
+          "paragraph": 33,
+          "start": 7818,
+          "end": 7889,
+          "reveal_offset": 7919,
+          "quote": "лакей Павлуша, или, как его звали здесь, Пава, мальчик лет четырнадцати"
+        },
+        "ionych": {
+          "chapter": 5,
+          "paragraph": 4,
+          "start": 1041,
+          "end": 1090,
+          "reveal_offset": 1158,
+          "quote": "В Дялиже и в городе его зовут уже просто Ионычем."
+        }
+      },
+      "people": {
+        "startsev": [
+          {
+            "text": "Старцев",
+            "forms": [
+              "Старцева",
+              "Старцеву",
+              "Дмитрий Ионыч Старцев",
+              "Дмитрий Ионыч"
+            ],
+            "source": "doctor"
+          },
+          {
+            "text": "Ионыч",
+            "forms": [
+              "Ионыча",
+              "Ионычу",
+              "Ионычем"
+            ],
+            "source": "ionych"
+          }
+        ],
+        "turkin": [
+          {
+            "text": "Иван Петрович Туркин",
+            "forms": [
+              "Туркин",
+              "Туркина",
+              "Туркину",
+              "Иван Петрович",
+              "Ивану Петровичу"
+            ],
+            "source": "ivan"
+          },
+          {
+            "text": "Жанчик",
+            "source": "jean"
+          }
+        ],
+        "vera": [
+          {
+            "text": "Вера Иосифовна",
+            "forms": [
+              "Веры Иосифовны",
+              "Вере Иосифовне"
+            ],
+            "source": "vera"
+          },
+          {
+            "text": "Верочка",
+            "source": "verochka"
+          }
+        ],
+        "ekaterina": [
+          {
+            "text": "Екатерина Ивановна",
+            "forms": [
+              "Екатерину Ивановну",
+              "Екатерине Ивановне",
+              "Екатерины Ивановны"
+            ],
+            "source": "ekaterina"
+          }
+        ],
+        "pava": [
+          {
+            "text": "Пава",
+            "forms": [
+              "Паву",
+              "Павы"
+            ],
+            "source": "pava"
+          },
+          {
+            "text": "Павлуша",
+            "source": "pava"
+          }
+        ]
+      },
+      "facts": [
+        {
+          "id": "doctor",
+          "kind": "occupation",
+          "subject": "startsev",
+          "text": "Старцев — земский врач.",
+          "evidence": [
+            [
+              "doctor"
+            ]
+          ]
+        },
+        {
+          "id": "stage",
+          "kind": "trait",
+          "subject": "turkin",
+          "text": "Иван Петрович Туркин устраивает любительские спектакли.",
+          "evidence": [
+            [
+              "ivan",
+              "theatre"
+            ]
+          ]
+        },
+        {
+          "id": "writing",
+          "kind": "trait",
+          "subject": "vera",
+          "text": "Вера Иосифовна пишет повести и романы.",
+          "evidence": [
+            [
+              "vera",
+              "writer"
+            ]
+          ]
+        },
+        {
+          "id": "piano",
+          "kind": "trait",
+          "subject": "ekaterina",
+          "text": "Екатерина Ивановна играет на рояле.",
+          "evidence": [
+            [
+              "ekaterina"
+            ]
+          ]
+        },
+        {
+          "id": "visit",
+          "kind": "relation",
+          "subject": "startsev",
+          "target": "turkin",
+          "text": "Старцев приходит к Ивану Петровичу Туркину в гости.",
+          "evidence": [
+            [
+              "doctor",
+              "visit",
+              "guest"
+            ]
+          ]
+        },
+        {
+          "id": "marriage",
+          "kind": "relation",
+          "subject": "turkin",
+          "target": "vera",
+          "text": "Иван Петрович и Вера Иосифовна — супруги.",
+          "evidence": [
+            [
+              "ivan",
+              "vera"
+            ],
+            [
+              "guest",
+              "jean"
+            ]
+          ]
+        },
+        {
+          "id": "turkin_daughter",
+          "kind": "relation",
+          "subject": "turkin",
+          "target": "ekaterina",
+          "text": "Екатерина Ивановна — дочь Ивана Петровича Туркина.",
+          "evidence": [
+            [
+              "ivan",
+              "vera",
+              "ekaterina"
+            ]
+          ]
+        },
+        {
+          "id": "ekaterina_age",
+          "kind": "age",
+          "subject": "ekaterina",
+          "text": "Екатерине Ивановне восемнадцать лет.",
+          "evidence": [
+            [
+              "ekaterina_age"
+            ]
+          ]
+        },
+        {
+          "id": "pava_role",
+          "kind": "occupation",
+          "subject": "pava",
+          "text": "Пава — лакей в доме Туркиных.",
+          "evidence": [
+            [
+              "pava"
+            ]
+          ]
+        },
+        {
+          "id": "pava_age",
+          "kind": "age",
+          "subject": "pava",
+          "text": "Паве примерно четырнадцать лет.",
+          "evidence": [
+            [
+              "pava"
+            ]
+          ]
+        },
+        {
+          "id": "called_ionych",
+          "kind": "event",
+          "subject": "startsev",
+          "text": "В Дялиже и в городе Старцева теперь зовут Ионычем.",
+          "evidence": [
+            [
+              "ionych"
+            ]
+          ]
+        }
+      ]
+    },
+    "crime": {
+      "title": "Преступление и наказание",
+      "edition_sha256": "5a78513f23e7c1d115678e6ac788083058d28cd53ffd43a0e3ff5c899cc0b740",
+      "chapters": [
+        16460,
+        35008,
+        27276,
+        25233,
+        20839,
+        25462,
+        23099,
+        34427,
+        21769,
+        27257,
+        21174,
+        22699,
+        38809,
+        36483,
+        26917,
+        23989,
+        26937,
+        22786,
+        39386,
+        22226,
+        26023,
+        24747,
+        16045,
+        31769,
+        41344,
+        14999,
+        36505,
+        29006,
+        30384,
+        33083,
+        26746,
+        19960,
+        28919,
+        20005,
+        23908,
+        29026,
+        29074,
+        18170,
+        20480,
+        18160,
+        17457
+      ],
+      "sources": {
+        "student": {
+          "chapter": 1,
+          "paragraph": 11,
+          "start": 8712,
+          "end": 8761,
+          "reveal_offset": 8852,
+          "quote": "Раскольников, студент, был у вас назад тому месяц"
+        },
+        "alyona": {
+          "chapter": 1,
+          "paragraph": 23,
+          "start": 11105,
+          "end": 11141,
+          "reveal_offset": 11141,
+          "quote": "Много ль за часы-то, Алена Ивановна?"
+        },
+        "pledge": {
+          "chapter": 1,
+          "paragraph": 32,
+          "start": 12506,
+          "end": 12619,
+          "reveal_offset": 12635,
+          "quote": "А всего, стало быть, тридцать пять. Приходится же вам теперь всего получить за часы ваши рубль пятнадцать копеек."
+        },
+        "marmeladov": {
+          "chapter": 2,
+          "paragraph": 4,
+          "start": 3445,
+          "end": 3493,
+          "reveal_offset": 3528,
+          "quote": "Мармеладов – такая фамилия; титулярный советник."
+        },
+        "katerina": {
+          "chapter": 2,
+          "paragraph": 19,
+          "start": 8671,
+          "end": 8701,
+          "reveal_offset": 9553,
+          "quote": "Катерина Ивановна, супруга моя"
+        },
+        "daughter": {
+          "chapter": 2,
+          "paragraph": 23,
+          "start": 13603,
+          "end": 13641,
+          "reveal_offset": 17020,
+          "quote": "возросла и дочка моя, от первого брака"
+        },
+        "sonya": {
+          "chapter": 2,
+          "paragraph": 23,
+          "start": 13873,
+          "end": 13928,
+          "reveal_offset": 17020,
+          "quote": "Воспитания, как и представить можете, Соня не получила."
+        },
+        "lessons": {
+          "chapter": 2,
+          "paragraph": 23,
+          "start": 13929,
+          "end": 14004,
+          "reveal_offset": 17020,
+          "quote": "Пробовал я с ней, года четыре тому, географию и всемирную историю проходить"
+        },
+        "sofia": {
+          "chapter": 2,
+          "paragraph": 25,
+          "start": 17394,
+          "end": 17419,
+          "reveal_offset": 19073,
+          "quote": "дочь моя, Софья Семеновна"
+        },
+        "katerina_age": {
+          "chapter": 2,
+          "paragraph": 48,
+          "start": 30167,
+          "end": 30208,
+          "reveal_offset": 31883,
+          "quote": "Раскольникову она показалась лет тридцати"
+        }
+      },
+      "people": {
+        "raskolnikov": [
+          {
+            "text": "Раскольников",
+            "forms": [
+              "Раскольникова",
+              "Раскольникову"
+            ],
+            "source": "student"
+          }
+        ],
+        "alyona": [
+          {
+            "text": "Алёна Ивановна",
+            "forms": [
+              "Алёне Ивановне",
+              "Алёну Ивановну",
+              "Алёны Ивановны"
+            ],
+            "source": "alyona"
+          }
+        ],
+        "marmeladov": [
+          {
+            "text": "Мармеладов",
+            "forms": [
+              "Мармеладова",
+              "Мармеладову",
+              "Мармеладовым"
+            ],
+            "source": "marmeladov"
+          }
+        ],
+        "katerina": [
+          {
+            "text": "Катерина Ивановна",
+            "forms": [
+              "Катерины Ивановны",
+              "Катерину Ивановну",
+              "Катерине Ивановне"
+            ],
+            "source": "katerina"
+          }
+        ],
+        "sonya": [
+          {
+            "text": "Соня",
+            "forms": [
+              "Соне",
+              "Сони",
+              "Соню",
+              "Соней"
+            ],
+            "source": "sonya"
+          },
+          {
+            "text": "Софья Семёновна",
+            "forms": [
+              "Софью Семёновну",
+              "Софьи Семёновны"
+            ],
+            "source": "sofia"
+          }
+        ]
+      },
+      "facts": [
+        {
+          "id": "raskolnikov_student",
+          "kind": "occupation",
+          "subject": "raskolnikov",
+          "text": "Раскольников представляется студентом.",
+          "evidence": [
+            [
+              "student"
+            ]
+          ]
+        },
+        {
+          "id": "alyona_occupation",
+          "kind": "occupation",
+          "subject": "alyona",
+          "text": "Алёна Ивановна выдаёт деньги под залог.",
+          "evidence": [
+            [
+              "alyona",
+              "pledge"
+            ]
+          ]
+        },
+        {
+          "id": "pledge",
+          "kind": "relation",
+          "subject": "alyona",
+          "target": "raskolnikov",
+          "text": "Алёна Ивановна даёт Раскольникову деньги под залог часов.",
+          "evidence": [
+            [
+              "student",
+              "alyona",
+              "pledge"
+            ]
+          ]
+        },
+        {
+          "id": "marmeladov_rank",
+          "kind": "occupation",
+          "subject": "marmeladov",
+          "text": "Мармеладов называет свой чин — титулярный советник.",
+          "evidence": [
+            [
+              "marmeladov"
+            ]
+          ]
+        },
+        {
+          "id": "marmeladov_marriage",
+          "kind": "relation",
+          "subject": "marmeladov",
+          "target": "katerina",
+          "text": "Катерина Ивановна — супруга Мармеладова.",
+          "evidence": [
+            [
+              "marmeladov",
+              "katerina"
+            ]
+          ]
+        },
+        {
+          "id": "sonya_parent",
+          "kind": "relation",
+          "subject": "marmeladov",
+          "target": "sonya",
+          "text": "Мармеладов — отец Сони.",
+          "evidence": [
+            [
+              "marmeladov",
+              "daughter",
+              "sonya"
+            ],
+            [
+              "marmeladov",
+              "sofia"
+            ]
+          ]
+        },
+        {
+          "id": "sonya_lessons",
+          "kind": "relation",
+          "subject": "marmeladov",
+          "target": "sonya",
+          "text": "Мармеладов занимался с Соней географией и всемирной историей.",
+          "evidence": [
+            [
+              "marmeladov",
+              "sonya",
+              "lessons"
+            ]
+          ]
+        },
+        {
+          "id": "katerina_age",
+          "kind": "age",
+          "subject": "katerina",
+          "text": "Раскольникову кажется, что Катерине Ивановне около тридцати лет.",
+          "evidence": [
+            [
+              "katerina",
+              "katerina_age"
+            ]
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,121 @@
+import unittest
+
+from fastapi.testclient import TestClient
+
+from intuition.api import app
+
+
+class InferenceTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.client = TestClient(app)
+        cls.client.__enter__()
+        cls.addClassCleanup(cls.client.__exit__, None, None, None)
+        cls.books = {book["id"]: book for book in cls.client.get("/v1/books").json()["books"]}
+
+    def scope(self, book, chapter, offset=None, **overrides):
+        entry = self.books[book]
+        return {
+            "book_id": book,
+            "edition_sha256": entry["edition_sha256"],
+            "position": {
+                "chapter": chapter,
+                "offset": entry["chapter_lengths"][chapter - 1] if offset is None else offset,
+            },
+            **overrides,
+        }
+
+    def ask(self, scope, question, dialog=()):
+        result = self.client.post(
+            "/v1/ask", json={**scope, "question": question, "dialog": list(dialog)}
+        )
+        self.assertEqual(result.status_code, 200, result.text)
+        return result.json()
+
+    def test_chat_card_and_graph_use_the_same_reveal_boundary(self):
+        full = self.scope("ionych", 1)
+        answer = self.ask(full, "Кем Старцев приходится Туркину?")
+        self.assertEqual(answer["status"], "answered")
+        (fact,) = answer["facts"]
+        boundary = max(item["reveal_offset"] for item in fact["sources"])
+        for offset, visible in [(boundary - 1, False), (boundary, True), (boundary + 1, True)]:
+            with self.subTest(offset=offset):
+                scope = self.scope("ionych", 1, offset)
+                chat = self.ask(scope, "Кем Старцев приходится Туркину?")
+                card = self.client.post("/v1/characters/startsev", json=scope).json()
+                graph = self.client.post("/v1/graph", json=scope).json()
+                self.assertEqual(any(f["id"] == "visit" for f in chat["facts"]), visible)
+                self.assertEqual(any(f["id"] == "visit" for f in card["facts"]), visible)
+                self.assertEqual(any(f["id"] == "visit" for f in graph["edges"]), visible)
+
+    def test_late_alias_is_hidden_after_returning_to_an_early_position(self):
+        early = self.scope("ionych", 1)
+        late = self.scope("ionych", 5)
+        self.assertEqual(self.ask(early, "Кто такой Ионыч?")["status"], "insufficient_context")
+        self.assertEqual(self.ask(late, "Кто такой Ионыч?")["status"], "answered")
+        self.assertEqual(
+            self.ask({**early, "antispoiler": False}, "Кто такой Ионыч?")["status"], "answered"
+        )
+        graph = self.client.post("/v1/graph", json=early).json()
+        self.assertNotIn("Ионыч", [node["name"] for node in graph["nodes"]])
+        card = self.client.post("/v1/characters/startsev", json=early).json()
+        self.assertNotIn("Ионыч", [name["name"] for name in card["names"]])
+        self.assertNotIn("called_ionych", [fact["id"] for fact in card["facts"]])
+
+    def test_future_card_is_indistinguishable_from_unknown_card(self):
+        scope = self.scope("crime", 1)
+        graph = self.client.post("/v1/graph", json=scope).json()
+        self.assertNotIn("sonya", {node["id"] for node in graph["nodes"]})
+        future = self.client.post("/v1/characters/sonya", json=scope)
+        unknown = self.client.post("/v1/characters/unknown", json=scope)
+        self.assertEqual((future.status_code, future.json()), (404, unknown.json()))
+
+    def test_history_resolves_visible_names_without_reusing_future_text(self):
+        scope = self.scope("ionych", 1)
+        turns = [
+            {"role": "user", "text": "Кто такой Туркин?"},
+            {"role": "assistant", "text": "Более позднее событие про Ионыча."},
+        ]
+        result = self.ask(scope, "А кем Старцев ему приходится?", turns)
+        self.assertEqual(result["status"], "answered")
+        self.assertEqual([f["id"] for f in result["facts"]], ["visit"])
+        self.assertNotIn("Более позднее", result["answer"])
+        hidden_history = [
+            {"role": "user", "text": "Кто такая Соня?"},
+            {"role": "assistant", "text": "Мармеладов — отец Сони."},
+        ]
+        result = self.ask(self.scope("crime", 1), "Кто она?", hidden_history)
+        self.assertEqual(result["facts"], [])
+
+    def test_unrelated_question_refuses_even_if_a_name_is_known(self):
+        scope = self.scope("crime", 1)
+        result = self.ask(scope, "Кто встретил Раскольникова в тот день?")
+        self.assertEqual(result["status"], "insufficient_context")
+        self.assertEqual(result["facts"], [])
+
+    def test_revision_position_and_payload_are_checked(self):
+        valid = self.scope("crime", 1)
+        for body, status in [
+            ({**valid, "edition_sha256": "0" * 64}, 409),
+            ({**valid, "book_id": "other"}, 404),
+            ({**valid, "position": {"chapter": 1, "offset": 1_000_000}}, 422),
+            ({**valid, "antispoiler": "false"}, 422),
+        ]:
+            with self.subTest(body=body):
+                response = self.client.post("/v1/graph", json=body)
+                self.assertEqual(response.status_code, status, response.text)
+        response = self.client.post("/v1/ask", json={**valid, "question": "!" * 501})
+        self.assertEqual(response.status_code, 422)
+        self.assertNotIn("!" * 501, response.text)
+
+    def test_citations_are_versioned_and_alternatives_do_not_leak(self):
+        scope = self.scope("crime", 2)
+        result = self.ask(scope, "Кем Соня приходится Мармеладову?")
+        fact = next(f for f in result["facts"] if f["id"] == "sonya_parent")
+        self.assertEqual(max(s["paragraph"] for s in fact["sources"]), 23)
+        self.assertTrue(
+            all(
+                s["end"] - s["start"] == len(s["quote"]) <= s["reveal_offset"]
+                for s in fact["sources"]
+            )
+        )
