@@ -146,7 +146,7 @@ def extract_window(client, blocks, catalogue, cache):
     if path.exists():
         answer = read_json(path)
     else:
-        answer = infer(client, body)
+        answer = infer(client, body, discard_over_budget=True)
         temporary = path.with_suffix(".tmp")
         write_json(temporary, answer)
         temporary.replace(path)
@@ -156,7 +156,7 @@ def extract_window(client, blocks, catalogue, cache):
         **{k: v for k, v in answer.items() if k != "result"},
     }
     print(f"{coordinates[0][:2]}: {answer['finish']} ({answer['seconds']} s)", flush=True)
-    if answer["finish"] == "length" and len(blocks) > 1:
+    if answer["finish"] in {"length", "context_budget"} and len(blocks) > 1:
         middle = len(blocks) // 2
         left = extract_window(client, blocks[:middle], catalogue, cache)
         right = extract_window(client, blocks[middle:], catalogue, cache)

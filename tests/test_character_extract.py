@@ -3,13 +3,28 @@
 import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
-from character_extract import Block, extract, windows
+from character_extract import Block, extract, infer, windows
 from eval_characters import score
 
 
 class EvidenceTests(unittest.TestCase):
+    def test_context_overflow_can_be_recorded_for_retry(self):
+        client = Mock(folder="test")
+        response = {
+            "model": "test-model",
+            "choices": [{"finish_reason": "stop", "message": {"content": "{}"}}],
+            "usage": {"prompt_tokens": 5000, "completion_tokens": 10},
+        }
+        client.request.return_value = (response, 0)
+        with self.assertRaisesRegex(ValueError, "tokenizer budget"):
+            infer(client, {"max_tokens": 1400})
+        result = infer(client, {"max_tokens": 1400}, discard_over_budget=True)
+        self.assertEqual(result["finish"], "context_budget")
+        self.assertEqual(result["tokens"], response["usage"])
+        self.assertIsNone(result["result"])
+
     def test_truncated_window_retries_once_and_keeps_call_cost_and_coordinates(self):
         tokens = {"prompt_tokens": 8, "completion_tokens": 5}
         success = {

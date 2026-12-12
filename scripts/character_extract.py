@@ -299,15 +299,16 @@ def make_request(blocks, source):
     }
 
 
-def infer(client, body):
+def infer(client, body, *, discard_over_budget=False):
     started = time.monotonic()
     response, retries = client.request(body)
     (choice,) = response["choices"]
     usage = response["usage"]
-    if usage["prompt_tokens"] + body["max_tokens"] > CONTEXT_BUDGET:
+    over_budget = usage["prompt_tokens"] + body["max_tokens"] > CONTEXT_BUDGET
+    if over_budget and not discard_over_budget:
         raise ValueError("Window exceeded tokenizer budget")
     result = None
-    finish = choice["finish_reason"]
+    finish = "context_budget" if over_budget else choice["finish_reason"]
     if finish == "stop":
         try:
             result = json.loads(choice["message"]["content"])
