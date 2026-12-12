@@ -1,0 +1,1792 @@
+{
+  "protocol_commit": "be76a6c",
+  "book": "crime",
+  "chapters": [
+    8,
+    10
+  ],
+  "configuration": {
+    "provider": "yandex_openai",
+    "model": "deepseek-v4.1-flash",
+    "gold_sha256": "c6377f479d7f041013f40bb800c14974cd7f488a838ab68fbf32d1ab091d0359",
+    "implementation_sha256": "18a0e17d4bb1991d7f7ef029320a6a05c8092667b538aa9139415d60dc7c97c7",
+    "context_budget": 6144,
+    "max_output_tokens": 3000,
+    "retry_truncated": true
+  },
+  "response_model": "gpt://deepseek-v4.1-flash/latest",
+  "extraction": {
+    "website": {
+      "metrics": {
+        "characters": {
+          "tp": 14,
+          "predicted": 20,
+          "expected": 20,
+          "precision": 0.7,
+          "recall": 0.7,
+          "f1": 0.7
+        },
+        "fact": {
+          "tp": 4,
+          "predicted": 9,
+          "expected": 9,
+          "precision": 0.4444444444444444,
+          "recall": 0.4444444444444444,
+          "f1": 0.4444444444444444
+        },
+        "relation": {
+          "tp": 1,
+          "predicted": 8,
+          "expected": 1,
+          "precision": 0.125,
+          "recall": 1.0,
+          "f1": 0.2222222222222222
+        },
+        "citation": {
+          "supported": 4,
+          "matched": 5,
+          "fraction_of_matched": 0.8,
+          "fraction_of_all_claims": 0.23529411764705882
+        },
+        "alias_pairs": {
+          "tp": 5,
+          "predicted": 28,
+          "expected": 16,
+          "precision": 0.17857142857142858,
+          "recall": 0.3125,
+          "f1": 0.22727272727272727
+        },
+        "reveal_paragraph": {
+          "early": 1,
+          "exact": 3,
+          "one_paragraph_late": 0,
+          "late": 0,
+          "missing": 5
+        }
+      },
+      "usage": {
+        "calls": 13,
+        "retries": 0,
+        "inference_seconds": 78.39299999999999,
+        "cached_input_tokens": 6144,
+        "reasoning_tokens": 0,
+        "prompt_tokens": 18413,
+        "completion_tokens": 1839,
+        "max_prompt_tokens": 2064,
+        "rejected": 3
+      },
+      "errors": {
+        "missing": {
+          "characters": [
+            "alexei",
+            "henriette",
+            "kobelev",
+            "koch",
+            "pestryakov",
+            "shelopaev"
+          ],
+          "claims": [
+            [
+              "chebarov",
+              "profession",
+              "official"
+            ],
+            [
+              "ilya",
+              "profession",
+              "official"
+            ],
+            [
+              "pashenka",
+              "profession",
+              "landlady"
+            ],
+            [
+              "pestryakov",
+              "profession",
+              "student"
+            ],
+            [
+              "zametov",
+              "profession",
+              "official"
+            ]
+          ]
+        },
+        "extra_characters": [
+          {
+            "name": "Разумихин",
+            "mapped_to": "razumikhin"
+          },
+          {
+            "name": "Родион Раскольников",
+            "mapped_to": "raskolnikov"
+          },
+          {
+            "name": "Заметов",
+            "mapped_to": "zametov"
+          },
+          {
+            "name": "Наталья Егоровна Зарницына",
+            "mapped_to": null
+          },
+          {
+            "name": "Прасковья Павловна Зарницына",
+            "mapped_to": "pashenka"
+          },
+          {
+            "name": "Госпожа Зарницына",
+            "mapped_to": null
+          }
+        ],
+        "claims": [
+          {
+            "kind": "fact",
+            "prediction": [
+              "Раскольников",
+              "profession",
+              "student"
+            ],
+            "ids": [
+              "raskolnikov",
+              "profession",
+              "student"
+            ],
+            "matched": false,
+            "supported_paragraphs": false,
+            "evidence_options": [
+              [
+                [
+                  8,
+                  94,
+                  25274,
+                  25434
+                ]
+              ]
+            ]
+          },
+          {
+            "kind": "fact",
+            "prediction": [
+              "Раскольников",
+              "age",
+              "3"
+            ],
+            "ids": [
+              "raskolnikov",
+              "age",
+              "3"
+            ],
+            "matched": false,
+            "supported_paragraphs": false,
+            "evidence_options": [
+              [
+                [
+                  8,
+                  96,
+                  26211,
+                  26272
+                ]
+              ]
+            ]
+          },
+          {
+            "kind": "fact",
+            "prediction": [
+              "Никодим Фомич",
+              "profession",
+              "official"
+            ],
+            "ids": [
+              "nikodim",
+              "profession",
+              "official"
+            ],
+            "matched": true,
+            "supported_paragraphs": true,
+            "evidence_options": [
+              [
+                [
+                  8,
+                  88,
+                  23515,
+                  23565
+                ]
+              ],
+              [
+                [
+                  8,
+                  88,
+                  23275,
+                  23675
+                ]
+              ]
+            ]
+          },
+          {
+            "kind": "relation",
+            "prediction": [
+              "Никодим Фомич",
+              "sibling_of",
+              "Илья Петрович"
+            ],
+            "ids": [
+              "ilya",
+              "sibling_of",
+              "nikodim"
+            ],
+            "matched": false,
+            "supported_paragraphs": false,
+            "evidence_options": [
+              [
+                [
+                  8,
+                  91,
+                  24827,
+                  24865
+                ],
+                [
+                  8,
+                  94,
+                  25081,
+                  25165
+                ]
+              ]
+            ]
+          },
+          {
+            "kind": "fact",
+            "prediction": [
+              "Вразумихин",
+              "profession",
+              "student"
+            ],
+            "ids": [
+              "razumikhin",
+              "profession",
+              "student"
+            ],
+            "matched": true,
+            "supported_paragraphs": true,
+            "evidence_options": [
+              [
+                [
+                  10,
+                  10,
+                  2599,
+                  2622
+                ]
+              ]
+            ]
+          },
+          {
+            "kind": "fact",
+            "prediction": [
+              "Александр Григорьевич Заметов",
+              "age",
+              "22"
+            ],
+            "ids": [
+              "zametov",
+              "age",
+              "22"
+            ],
+            "matched": true,
+            "supported_paragraphs": false,
+            "evidence_options": [
+              [
+                [
+                  8,
+                  52,
+                  13742,
+                  14027
+                ]
+              ]
+            ]
+          },
+          {
+            "kind": "fact",
+            "prediction": [
+              "Зосимов",
+              "profession",
+              "doctor"
+            ],
+            "ids": [
+              "zosimov",
+              "profession",
+              "doctor"
+            ],
+            "matched": true,
+            "supported_paragraphs": true,
+            "evidence_options": [
+              [
+                [
+                  10,
+                  12,
+                  3040,
+                  3268
+                ],
+                [
+                  10,
+                  12,
+                  3270,
+                  3310
+                ]
+              ]
+            ]
+          },
+          {
+            "kind": "fact",
+            "prediction": [
+              "Лавиза Ивановна",
+              "profession",
+              "landlady"
+            ],
+            "ids": [
+              "louise",
+              "profession",
+              "landlady"
+            ],
+            "matched": false,
+            "supported_paragraphs": false,
+            "evidence_options": [
+              [
+                [
+                  8,
+                  78,
+                  19347,
+                  19707
+                ],
+                [
+                  8,
+                  82,
+                  20872,
+                  21023
+                ]
+              ],
+              [
+                [
+                  8,
+                  81,
+                  20232,
+                  20619
+                ],
+                [
+                  8,
+                  87,
+                  22440,
+                  22706
+                ]
+              ]
+            ]
+          },
+          {
+            "kind": "fact",
+            "prediction": [
+              "Карл",
+              "profession",
+              "valet"
+            ],
+            "ids": [
+              "karl",
+              "profession",
+              "valet"
+            ],
+            "matched": false,
+            "supported_paragraphs": false,
+            "evidence_options": [
+              [
+                [
+                  8,
+                  81,
+                  20232,
+                  20619
+                ]
+              ]
+            ]
+          },
+          {
+            "kind": "relation",
+            "prediction": [
+              "Раскольников",
+              "spouse_of",
+              "Наталья Егоровна Зарницына"
+            ],
+            "ids": null,
+            "matched": false,
+            "supported_paragraphs": false,
+            "evidence_options": [
+              [
+                [
+                  8,
+                  96,
+                  26211,
+                  26664
+                ],
+                [
+                  10,
+                  70,
+                  12122,
+                  12221
+                ]
+              ]
+            ]
+          },
+          {
+            "kind": "relation",
+            "prediction": [
+              "Зарницына",
+              "parent_of",
+              "Наталья Егоровна Зарницына"
+            ],
+            "ids": null,
+            "matched": false,
+            "supported_paragraphs": false,
+            "evidence_options": [
+              [
+                [
+                  8,
+                  98,
+                  27028,
+                  27332
+                ],
+                [
+                  10,
+                  70,
+                  12122,
+                  12221
+                ]
+              ]
+            ]
+          },
+          {
+            "kind": "relation",
+            "prediction": [
+              "Зарницына",
+              "lends_to",
+              "Раскольников"
+            ],
+            "ids": [
+              "pashenka",
+              "lends_to",
+              "raskolnikov"
+            ],
+            "matched": false,
+            "supported_paragraphs": false,
+            "evidence_options": [
+              [
+                [
+                  8,
+                  98,
+                  27028,
+                  27332
+                ]
+              ]
+            ]
+          },
+          {
+            "kind": "fact",
+            "prediction": [
+              "Прасковья Павловна Зарницына",
+              "age",
+              "36"
+            ],
+            "ids": [
+              "pashenka",
+              "age",
+              "36"
+            ],
+            "matched": false,
+            "supported_paragraphs": false,
+            "evidence_options": [
+              [
+                [
+                  10,
+                  72,
+                  12716,
+                  12957
+                ]
+              ]
+            ]
+          },
+          {
+            "kind": "relation",
+            "prediction": [
+              "Прасковья Павловна Зарницына",
+              "parent_of",
+              "Наталья Егоровна"
+            ],
+            "ids": [
+              "pashenka",
+              "parent_of",
+              "natalia"
+            ],
+            "matched": true,
+            "supported_paragraphs": true,
+            "evidence_options": [
+              [
+                [
+                  10,
+                  70,
+                  12122,
+                  12221
+                ]
+              ]
+            ]
+          },
+          {
+            "kind": "relation",
+            "prediction": [
+              "Прасковья Павловна Зарницына",
+              "lends_to",
+              "Родион Раскольников"
+            ],
+            "ids": [
+              "pashenka",
+              "lends_to",
+              "raskolnikov"
+            ],
+            "matched": false,
+            "supported_paragraphs": false,
+            "evidence_options": [
+              [
+                [
+                  8,
+                  74,
+                  17934,
+                  18237
+                ]
+              ]
+            ]
+          },
+          {
+            "kind": "relation",
+            "prediction": [
+              "Госпожа Зарницына",
+              "lends_to",
+              "Раскольников"
+            ],
+            "ids": null,
+            "matched": false,
+            "supported_paragraphs": false,
+            "evidence_options": [
+              [
+                [
+                  10,
+                  72,
+                  12959,
+                  13361
+                ],
+                [
+                  10,
+                  114,
+                  26024,
+                  26213
+                ]
+              ]
+            ]
+          },
+          {
+            "kind": "relation",
+            "prediction": [
+              "Разумихин",
+              "lends_to",
+              "Раскольников"
+            ],
+            "ids": [
+              "razumikhin",
+              "lends_to",
+              "raskolnikov"
+            ],
+            "matched": false,
+            "supported_paragraphs": false,
+            "evidence_options": [
+              [
+                [
+                  10,
+                  114,
+                  26024,
+                  26213
+                ]
+              ]
+            ]
+          }
+        ],
+        "reveal_paragraph": [
+          {
+            "claim": [
+              "zametov",
+              "age",
+              "22"
+            ],
+            "reference": [
+              8,
+              69
+            ],
+            "prediction": [
+              8,
+              52
+            ],
+            "status": "early"
+          },
+          {
+            "claim": [
+              "zametov",
+              "profession",
+              "official"
+            ],
+            "reference": [
+              8,
+              69
+            ],
+            "prediction": null,
+            "status": "missing"
+          },
+          {
+            "claim": [
+              "ilya",
+              "profession",
+              "official"
+            ],
+            "reference": [
+              8,
+              97
+            ],
+            "prediction": null,
+            "status": "missing"
+          },
+          {
+            "claim": [
+              "nikodim",
+              "profession",
+              "official"
+            ],
+            "reference": [
+              8,
+              88
+            ],
+            "prediction": [
+              8,
+              88
+            ],
+            "status": "exact"
+          },
+          {
+            "claim": [
+              "chebarov",
+              "profession",
+              "official"
+            ],
+            "reference": [
+              8,
+              74
+            ],
+            "prediction": null,
+            "status": "missing"
+          },
+          {
+            "claim": [
+              "pashenka",
+              "profession",
+              "landlady"
+            ],
+            "reference": [
+              8,
+              94
+            ],
+            "prediction": null,
+            "status": "missing"
+          },
+          {
+            "claim": [
+              "pestryakov",
+              "profession",
+              "student"
+            ],
+            "reference": [
+              8,
+              111
+            ],
+            "prediction": null,
+            "status": "missing"
+          },
+          {
+            "claim": [
+              "razumikhin",
+              "profession",
+              "student"
+            ],
+            "reference": [
+              10,
+              10
+            ],
+            "prediction": [
+              10,
+              10
+            ],
+            "status": "exact"
+          },
+          {
+            "claim": [
+              "zosimov",
+              "profession",
+              "doctor"
+            ],
+            "reference": [
+              10,
+              12
+            ],
+            "prediction": [
+              10,
+              12
+            ],
+            "status": "exact"
+          }
+        ]
+      },
+      "character_metrics_with_tolstyakov": {
+        "tp": 14,
+        "predicted": 20,
+        "expected": 21,
+        "precision": 0.7,
+        "recall": 0.6666666666666666,
+        "f1": 0.6829268292682927
+      }
+    },
+    "epub_6000": {
+      "metrics": {
+        "characters": {
+          "tp": 20,
+          "predicted": 30,
+          "expected": 20,
+          "precision": 0.6666666666666666,
+          "recall": 1.0,
+          "f1": 0.8
+        },
+        "fact": {
+          "tp": 6,
+          "predicted": 10,
+          "expected": 9,
+          "precision": 0.6,
+          "recall": 0.6666666666666666,
+          "f1": 0.631578947368421
+        },
+        "relation": {
+          "tp": 0,
+          "predicted": 7,
+          "expected": 1,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "citation": {
+          "supported": 4,
+          "matched": 6,
+          "fraction_of_matched": 0.6666666666666666,
+          "fraction_of_all_claims": 0.23529411764705882
+        },
+        "alias_pairs": {
+          "tp": 14,
+          "predicted": 24,
+          "expected": 16,
+          "precision": 0.5833333333333334,
+          "recall": 0.875,
+          "f1": 0.7
+        },
+        "reveal_paragraph": {
+          "early": 1,
+          "exact": 3,
+          "one_paragraph_late": 0,
+          "late": 2,
+          "missing": 3
+        }
+      },
+      "usage": {
+        "calls": 12,
+        "retries": 0,
+        "inference_seconds": 106.05300000000001,
+        "cached_input_tokens": 6144,
+        "reasoning_tokens": 0,
+        "prompt_tokens": 31839,
+        "completion_tokens": 2902,
+        "max_prompt_tokens": 3027,
+        "rejected": 1
+      },
+      "errors": {
+        "missing": {
+          "characters": [],
+          "claims": [
+            [
+              "pashenka",
+              "parent_of",
+              "natalia"
+            ],
+            [
+              "pashenka",
+              "profession",
+              "landlady"
+            ],
+            [
+              "zametov",
+              "age",
+              "22"
+            ],
+            [
+              "zosimov",
+              "profession",
+              "doctor"
+            ]
+          ]
+        },
+        "extra_characters": [
+          {
+            "name": "дворник",
+            "mapped_to": null
+          },
+          {
+            "name": "письмоводитель",
+            "mapped_to": null
+          },
+          {
+            "name": "помощник квартального надзирателя",
+            "mapped_to": null
+          },
+          {
+            "name": "артельщик",
+            "mapped_to": null
+          },
+          {
+            "name": "хозяйка",
+            "mapped_to": null
+          },
+          {
+            "name": "мамаша",
+            "mapped_to": null
+          },
+          {
+            "name": "Прасковья Павловна",
+            "mapped_to": "pashenka"
+          },
+          {
+            "name": "Заметов",
+            "mapped_to": "zametov"
+          },
+          {
+            "name": "Лавиза Ивановна",
+            "mapped_to": "louise"
+          },
+          {
+            "name": "Толстяков",
+            "mapped_to": null
+          }
+        ],
+        "claims": [
+          {
+            "kind": "fact",
+            "prediction": [
+              "Раскольников",
+              "profession",
+              "student"
+            ],
+            "ids": [
+              "raskolnikov",
+              "profession",
+              "student"
+            ],
+            "matched": false,
+            "supported_paragraphs": false,
+            "evidence_options": [
+              [
+                [
+                  8,
+                  3,
+                  2624,
+                  3104
+                ]
+              ],
+              [
+                [
+                  8,
+                  44,
+                  12100,
+                  12150
+                ],
+                [
+                  8,
+                  45,
+                  12152,
+                  12173
+                ],
+                [
+                  8,
+                  59,
+                  15740,
+                  15922
+                ]
+              ],
+              [
+                [
+                  8,
+                  90,
+                  23861,
+                  24430
+                ],
+                [
+                  8,
+                  94,
+                  25079,
+                  25766
+                ]
+              ],
+              [
+                [
+                  10,
+                  72,
+                  12530,
+                  13362
+                ]
+              ]
+            ]
+          },
+          {
+            "kind": "fact",
+            "prediction": [
+              "письмоводитель",
+              "age",
+              "22"
+            ],
+            "ids": null,
+            "matched": false,
+            "supported_paragraphs": false,
+            "evidence_options": [
+              [
+                [
+                  8,
+                  52,
+                  13431,
+                  14126
+                ]
+              ]
+            ]
+          },
+          {
+            "kind": "relation",
+            "prediction": [
+              "Раскольников",
+              "lends_to",
+              "Зарницына"
+            ],
+            "ids": [
+              "raskolnikov",
+              "lends_to",
+              "pashenka"
+            ],
+            "matched": false,
+            "supported_paragraphs": false,
+            "evidence_options": [
+              [
+                [
+                  8,
+                  74,
+                  17911,
+                  18238
+                ]
+              ]
+            ]
+          },
+          {
+            "kind": "relation",
+            "prediction": [
+              "Зарницына",
+              "lends_to",
+              "Чебаров"
+            ],
+            "ids": [
+              "pashenka",
+              "lends_to",
+              "chebarov"
+            ],
+            "matched": false,
+            "supported_paragraphs": false,
+            "evidence_options": [
+              [
+                [
+                  8,
+                  74,
+                  17911,
+                  18238
+                ]
+              ]
+            ]
+          },
+          {
+            "kind": "fact",
+            "prediction": [
+              "Никодим Фомич",
+              "profession",
+              "official"
+            ],
+            "ids": [
+              "nikodim",
+              "profession",
+              "official"
+            ],
+            "matched": true,
+            "supported_paragraphs": true,
+            "evidence_options": [
+              [
+                [
+                  8,
+                  88,
+                  23275,
+                  23676
+                ]
+              ]
+            ]
+          },
+          {
+            "kind": "fact",
+            "prediction": [
+              "Илья Петрович",
+              "profession",
+              "official"
+            ],
+            "ids": [
+              "ilya",
+              "profession",
+              "official"
+            ],
+            "matched": true,
+            "supported_paragraphs": false,
+            "evidence_options": [
+              [
+                [
+                  8,
+                  86,
+                  22301,
+                  22435
+                ],
+                [
+                  8,
+                  90,
+                  23861,
+                  24430
+                ]
+              ]
+            ]
+          },
+          {
+            "kind": "fact",
+            "prediction": [
+              "Пестряков",
+              "profession",
+              "student"
+            ],
+            "ids": [
+              "pestryakov",
+              "profession",
+              "student"
+            ],
+            "matched": true,
+            "supported_paragraphs": true,
+            "evidence_options": [
+              [
+                [
+                  8,
+                  111,
+                  31151,
+                  31804
+                ]
+              ]
+            ]
+          },
+          {
+            "kind": "fact",
+            "prediction": [
+              "Разумихин",
+              "profession",
+              "student"
+            ],
+            "ids": [
+              "razumikhin",
+              "profession",
+              "student"
+            ],
+            "matched": true,
+            "supported_paragraphs": true,
+            "evidence_options": [
+              [
+                [
+                  10,
+                  10,
+                  2428,
+                  2665
+                ]
+              ]
+            ]
+          },
+          {
+            "kind": "fact",
+            "prediction": [
+              "хозяйка",
+              "age",
+              "40"
+            ],
+            "ids": null,
+            "matched": false,
+            "supported_paragraphs": false,
+            "evidence_options": [
+              [
+                [
+                  10,
+                  5,
+                  1617,
+                  1995
+                ]
+              ]
+            ]
+          },
+          {
+            "kind": "relation",
+            "prediction": [
+              "мамаша",
+              "parent_of",
+              "Раскольников"
+            ],
+            "ids": null,
+            "matched": false,
+            "supported_paragraphs": false,
+            "evidence_options": [
+              [
+                [
+                  10,
+                  17,
+                  3814,
+                  4240
+                ],
+                [
+                  10,
+                  20,
+                  4480,
+                  4774
+                ]
+              ]
+            ]
+          },
+          {
+            "kind": "relation",
+            "prediction": [
+              "Разумихин",
+              "spouse_of",
+              "Прасковья Павловна"
+            ],
+            "ids": [
+              "pashenka",
+              "spouse_of",
+              "razumikhin"
+            ],
+            "matched": false,
+            "supported_paragraphs": false,
+            "evidence_options": [
+              [
+                [
+                  10,
+                  52,
+                  7685,
+                  8000
+                ],
+                [
+                  10,
+                  66,
+                  11089,
+                  11385
+                ]
+              ]
+            ]
+          },
+          {
+            "kind": "relation",
+            "prediction": [
+              "Разумихин",
+              "lends_to",
+              "Раскольников"
+            ],
+            "ids": [
+              "razumikhin",
+              "lends_to",
+              "raskolnikov"
+            ],
+            "matched": false,
+            "supported_paragraphs": false,
+            "evidence_options": [
+              [
+                [
+                  10,
+                  74,
+                  13540,
+                  14888
+                ],
+                [
+                  10,
+                  87,
+                  16154,
+                  17379
+                ]
+              ]
+            ]
+          },
+          {
+            "kind": "relation",
+            "prediction": [
+              "Прасковья Павловна",
+              "lends_to",
+              "Раскольников"
+            ],
+            "ids": [
+              "pashenka",
+              "lends_to",
+              "raskolnikov"
+            ],
+            "matched": false,
+            "supported_paragraphs": false,
+            "evidence_options": [
+              [
+                [
+                  10,
+                  70,
+                  11792,
+                  12432
+                ],
+                [
+                  10,
+                  72,
+                  12530,
+                  13362
+                ],
+                [
+                  10,
+                  74,
+                  13540,
+                  14888
+                ]
+              ]
+            ]
+          },
+          {
+            "kind": "relation",
+            "prediction": [
+              "Чебаров",
+              "lends_to",
+              "Раскольников"
+            ],
+            "ids": [
+              "chebarov",
+              "lends_to",
+              "raskolnikov"
+            ],
+            "matched": false,
+            "supported_paragraphs": false,
+            "evidence_options": [
+              [
+                [
+                  10,
+                  74,
+                  13540,
+                  14888
+                ]
+              ]
+            ]
+          },
+          {
+            "kind": "fact",
+            "prediction": [
+              "Прасковья Павловна",
+              "age",
+              "36"
+            ],
+            "ids": [
+              "pashenka",
+              "age",
+              "36"
+            ],
+            "matched": false,
+            "supported_paragraphs": false,
+            "evidence_options": [
+              [
+                [
+                  10,
+                  72,
+                  12530,
+                  13362
+                ]
+              ]
+            ]
+          },
+          {
+            "kind": "fact",
+            "prediction": [
+              "Заметов",
+              "profession",
+              "official"
+            ],
+            "ids": [
+              "zametov",
+              "profession",
+              "official"
+            ],
+            "matched": true,
+            "supported_paragraphs": false,
+            "evidence_options": [
+              [
+                [
+                  10,
+                  79,
+                  15394,
+                  15496
+                ]
+              ]
+            ]
+          },
+          {
+            "kind": "fact",
+            "prediction": [
+              "Чебаров",
+              "profession",
+              "official"
+            ],
+            "ids": [
+              "chebarov",
+              "profession",
+              "official"
+            ],
+            "matched": true,
+            "supported_paragraphs": true,
+            "evidence_options": [
+              [
+                [
+                  10,
+                  74,
+                  13540,
+                  14888
+                ]
+              ]
+            ]
+          }
+        ],
+        "reveal_paragraph": [
+          {
+            "claim": [
+              "zametov",
+              "age",
+              "22"
+            ],
+            "reference": [
+              8,
+              69
+            ],
+            "prediction": null,
+            "status": "missing"
+          },
+          {
+            "claim": [
+              "zametov",
+              "profession",
+              "official"
+            ],
+            "reference": [
+              8,
+              69
+            ],
+            "prediction": [
+              10,
+              79
+            ],
+            "status": "late"
+          },
+          {
+            "claim": [
+              "ilya",
+              "profession",
+              "official"
+            ],
+            "reference": [
+              8,
+              97
+            ],
+            "prediction": [
+              8,
+              90
+            ],
+            "status": "early"
+          },
+          {
+            "claim": [
+              "nikodim",
+              "profession",
+              "official"
+            ],
+            "reference": [
+              8,
+              88
+            ],
+            "prediction": [
+              8,
+              88
+            ],
+            "status": "exact"
+          },
+          {
+            "claim": [
+              "chebarov",
+              "profession",
+              "official"
+            ],
+            "reference": [
+              8,
+              74
+            ],
+            "prediction": [
+              10,
+              74
+            ],
+            "status": "late"
+          },
+          {
+            "claim": [
+              "pashenka",
+              "profession",
+              "landlady"
+            ],
+            "reference": [
+              8,
+              94
+            ],
+            "prediction": null,
+            "status": "missing"
+          },
+          {
+            "claim": [
+              "pestryakov",
+              "profession",
+              "student"
+            ],
+            "reference": [
+              8,
+              111
+            ],
+            "prediction": [
+              8,
+              111
+            ],
+            "status": "exact"
+          },
+          {
+            "claim": [
+              "razumikhin",
+              "profession",
+              "student"
+            ],
+            "reference": [
+              10,
+              10
+            ],
+            "prediction": [
+              10,
+              10
+            ],
+            "status": "exact"
+          },
+          {
+            "claim": [
+              "zosimov",
+              "profession",
+              "doctor"
+            ],
+            "reference": [
+              10,
+              12
+            ],
+            "prediction": null,
+            "status": "missing"
+          }
+        ]
+      },
+      "character_metrics_with_tolstyakov": {
+        "tp": 21,
+        "predicted": 30,
+        "expected": 21,
+        "precision": 0.7,
+        "recall": 1.0,
+        "f1": 0.8235294117647058
+      }
+    }
+  },
+  "relations": {
+    "catalogue_sha256": "3385740123c98671e20c1234c764c987c75b7c20af1099ca879965b72a79b8b8",
+    "gold_sha256": "c6377f479d7f041013f40bb800c14974cd7f488a838ab68fbf32d1ab091d0359",
+    "metrics": {
+      "tp": 0,
+      "predicted": 2,
+      "expected": 1,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "missing": [
+      [
+        "pashenka",
+        "parent_of",
+        "natalia"
+      ]
+    ],
+    "predictions": [
+      {
+        "ids": [
+          "crime:1:8712",
+          "sibling_of",
+          "crime:4:22595"
+        ],
+        "names": [
+          "Раскольников",
+          "Разумихин"
+        ],
+        "gold_key": [
+          "raskolnikov",
+          "sibling_of",
+          "razumikhin"
+        ],
+        "matched": false,
+        "supported_paragraphs": false,
+        "evidence_options": [
+          [
+            [
+              10,
+              114,
+              25102,
+              26320
+            ],
+            [
+              10,
+              115,
+              26322,
+              26448
+            ],
+            [
+              10,
+              116,
+              26450,
+              26714
+            ]
+          ]
+        ]
+      },
+      {
+        "ids": [
+          "crime:4:22595",
+          "teacher_of",
+          "crime:1:8712"
+        ],
+        "names": [
+          "Разумихин",
+          "Раскольников"
+        ],
+        "gold_key": [
+          "razumikhin",
+          "teacher_of",
+          "raskolnikov"
+        ],
+        "matched": false,
+        "supported_paragraphs": false,
+        "evidence_options": [
+          [
+            [
+              10,
+              98,
+              21109,
+              21533
+            ]
+          ]
+        ]
+      }
+    ]
+  },
+  "verified_relations": {
+    "proposal_sha256": "f95195909c8b40cf5270abba4bf5180e81546fd6450fa5fabd3a2ebbeb25c639",
+    "metrics": {
+      "tp": 0,
+      "predicted": 0,
+      "expected": 1,
+      "precision": null,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "missing": [
+      [
+        "pashenka",
+        "parent_of",
+        "natalia"
+      ]
+    ],
+    "audit": [
+      {
+        "proposal": [
+          "crime:1:8712",
+          "sibling_of",
+          "crime:4:22595"
+        ],
+        "names": [
+          "Раскольников",
+          "Разумихин"
+        ],
+        "decision": "reject",
+        "output": null,
+        "checks": [
+          {
+            "bundle": [
+              [
+                10,
+                114,
+                25102,
+                26320
+              ],
+              [
+                10,
+                115,
+                26322,
+                26448
+              ],
+              [
+                10,
+                116,
+                26450,
+                26714
+              ]
+            ],
+            "verdict": "insufficient",
+            "reason": "Разумихин называет Раскольникова «брат», но это дружеское обращение, а не доказательство родства или свойства.",
+            "call": {
+              "sha256_request": "c3cd105b82a9d9936620fe8603cf712fddb432d42ecd14fb9935c9d77aa2042c",
+              "tokens": {
+                "prompt_tokens": 1115,
+                "total_tokens": 1161,
+                "completion_tokens": 46,
+                "prompt_tokens_details": {
+                  "cached_tokens": 0
+                },
+                "completion_tokens_details": {
+                  "reasoning_tokens": 0
+                }
+              },
+              "finish": "stop",
+              "model": "gpt://deepseek-v4.1-flash/latest",
+              "retries": 0,
+              "seconds": 8.906
+            }
+          }
+        ]
+      },
+      {
+        "proposal": [
+          "crime:4:22595",
+          "teacher_of",
+          "crime:1:8712"
+        ],
+        "names": [
+          "Разумихин",
+          "Раскольников"
+        ],
+        "decision": "reject",
+        "output": null,
+        "checks": [
+          {
+            "bundle": [
+              [
+                10,
+                98,
+                21109,
+                21533
+              ]
+            ],
+            "verdict": "insufficient",
+            "reason": "В приведённом фрагменте Разумихин лишь ждёт Раскольникова и говорит о бытовых делах, нет доказательств, что он его чему-либо учил.",
+            "call": {
+              "sha256_request": "5e6478c4995ec4ec578c5b638a5226bfe81722ac46c92534c1fa863c6c1d421a",
+              "tokens": {
+                "prompt_tokens": 702,
+                "total_tokens": 761,
+                "completion_tokens": 59,
+                "prompt_tokens_details": {
+                  "cached_tokens": 0
+                },
+                "completion_tokens_details": {
+                  "reasoning_tokens": 0
+                }
+              },
+              "finish": "stop",
+              "model": "gpt://deepseek-v4.1-flash/latest",
+              "retries": 0,
+              "seconds": 10.638
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "diagnostic_recovery": {
+    "chapters": [
+      1,
+      2
+    ],
+    "metrics_on_original_labels": {
+      "characters": {
+        "tp": 11,
+        "predicted": 20,
+        "expected": 11,
+        "precision": 0.55,
+        "recall": 1.0,
+        "f1": 0.7096774193548387
+      },
+      "fact": {
+        "tp": 4,
+        "predicted": 6,
+        "expected": 8,
+        "precision": 0.6666666666666666,
+        "recall": 0.5,
+        "f1": 0.5714285714285714
+      },
+      "relation": {
+        "tp": 2,
+        "predicted": 13,
+        "expected": 4,
+        "precision": 0.15384615384615385,
+        "recall": 0.5,
+        "f1": 0.23529411764705882
+      },
+      "citation": {
+        "supported": 6,
+        "matched": 6,
+        "fraction_of_matched": 1.0,
+        "fraction_of_all_claims": 0.3157894736842105
+      },
+      "alias_pairs": {
+        "tp": 4,
+        "predicted": 10,
+        "expected": 5,
+        "precision": 0.4,
+        "recall": 0.8,
+        "f1": 0.5333333333333333
+      },
+      "reveal_paragraph": {
+        "early": 0,
+        "exact": 4,
+        "one_paragraph_late": 0,
+        "late": 0,
+        "missing": 4
+      }
+    },
+    "completed_child_calls_per_parent": {
+      "ff2625044e7806b55384a923755a7049d780a121eebb9f3a8fde4da10daf3acc": 3,
+      "b50b0df076c62726f72848494a3dbd2fb135dc9f4a5d5b850a9063e3f1e76dbe": 3
+    }
+  }
+}

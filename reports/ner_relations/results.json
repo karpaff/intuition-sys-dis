@@ -1,0 +1,1595 @@
+{
+  "dev": {
+    "book": "ionych",
+    "chapters": [
+      1
+    ],
+    "model": "deepseek-v4.1-flash",
+    "catalogue_sha256": "3fcc6ae3155a25c78b64fcf035d4917460a8c2d16c9aac5bf598b7966689bd0d",
+    "gold_sha256": "e06535e458a557172415c29aca8d90b5d1863f3fa9a5054425b857c2e61673de",
+    "calls": [
+      {
+        "sha256_request": "8537927dfbec4939b50577f3b3d6b35d29663879ece1ce5e7cf66cca3a48b093",
+        "blocks": [
+          [
+            1,
+            1,
+            0,
+            376
+          ],
+          [
+            1,
+            2,
+            378,
+            1409
+          ],
+          [
+            1,
+            3,
+            1411,
+            1982
+          ],
+          [
+            1,
+            4,
+            1984,
+            2022
+          ],
+          [
+            1,
+            5,
+            2024,
+            2195
+          ],
+          [
+            1,
+            6,
+            2197,
+            2579
+          ],
+          [
+            1,
+            7,
+            2581,
+            2773
+          ],
+          [
+            1,
+            8,
+            2775,
+            2996
+          ],
+          [
+            1,
+            9,
+            2998,
+            3074
+          ],
+          [
+            1,
+            10,
+            3076,
+            3573
+          ],
+          [
+            1,
+            11,
+            3575,
+            3601
+          ],
+          [
+            1,
+            12,
+            3603,
+            4483
+          ],
+          [
+            1,
+            13,
+            4485,
+            4533
+          ],
+          [
+            1,
+            14,
+            4535,
+            4626
+          ],
+          [
+            1,
+            15,
+            4628,
+            4648
+          ],
+          [
+            1,
+            16,
+            4650,
+            4911
+          ],
+          [
+            1,
+            17,
+            4913,
+            4993
+          ],
+          [
+            1,
+            18,
+            4995,
+            5132
+          ],
+          [
+            1,
+            19,
+            5134,
+            5160
+          ],
+          [
+            1,
+            20,
+            5162,
+            5233
+          ]
+        ],
+        "tokens": {
+          "prompt_tokens": 2638,
+          "total_tokens": 2747,
+          "completion_tokens": 109,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "finish": "stop",
+        "model": "gpt://deepseek-v4.1-flash/latest",
+        "retries": 0,
+        "seconds": 4.151
+      },
+      {
+        "sha256_request": "571035dec9d81dffc672cfe1597eec46cf8bf97a806acfbd45dca92d764f9e24",
+        "blocks": [
+          [
+            1,
+            20,
+            5162,
+            5233
+          ],
+          [
+            1,
+            21,
+            5235,
+            6249
+          ],
+          [
+            1,
+            22,
+            6251,
+            6406
+          ],
+          [
+            1,
+            23,
+            6408,
+            6578
+          ],
+          [
+            1,
+            24,
+            6580,
+            6605
+          ],
+          [
+            1,
+            25,
+            6607,
+            6747
+          ],
+          [
+            1,
+            26,
+            6749,
+            6837
+          ],
+          [
+            1,
+            27,
+            6839,
+            6876
+          ],
+          [
+            1,
+            28,
+            6878,
+            7101
+          ],
+          [
+            1,
+            29,
+            7103,
+            7170
+          ],
+          [
+            1,
+            30,
+            7172,
+            7239
+          ],
+          [
+            1,
+            31,
+            7241,
+            7329
+          ],
+          [
+            1,
+            32,
+            7331,
+            7692
+          ],
+          [
+            1,
+            33,
+            7694,
+            7919
+          ],
+          [
+            1,
+            34,
+            7921,
+            7975
+          ],
+          [
+            1,
+            35,
+            7977,
+            8044
+          ],
+          [
+            1,
+            36,
+            8046,
+            8065
+          ],
+          [
+            1,
+            37,
+            8067,
+            8084
+          ],
+          [
+            1,
+            38,
+            8086,
+            8239
+          ],
+          [
+            1,
+            39,
+            8241,
+            8282
+          ],
+          [
+            1,
+            40,
+            8284,
+            8444
+          ],
+          [
+            1,
+            41,
+            8446,
+            8498
+          ]
+        ],
+        "tokens": {
+          "prompt_tokens": 2064,
+          "total_tokens": 2134,
+          "completion_tokens": 70,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "finish": "stop",
+        "model": "gpt://deepseek-v4.1-flash/latest",
+        "retries": 0,
+        "seconds": 5.412
+      }
+    ],
+    "rejected": [],
+    "metrics": {
+      "tp": 3,
+      "predicted": 3,
+      "expected": 4,
+      "precision": 1.0,
+      "recall": 0.75,
+      "f1": 0.8571428571428571
+    },
+    "supported_paragraphs": 3,
+    "missing": [
+      [
+        "zavlovskaya",
+        "teacher_of",
+        "ekaterina"
+      ]
+    ],
+    "predictions": [
+      {
+        "ids": [
+          "ionych:1:327",
+          "parent_of",
+          "ionych:1:927"
+        ],
+        "names": [
+          "Иван Петрович",
+          "Екатерина Ивановна"
+        ],
+        "gold_key": [
+          "ivan",
+          "parent_of",
+          "ekaterina"
+        ],
+        "matched": true,
+        "supported_paragraphs": true,
+        "evidence_options": [
+          [
+            [
+              1,
+              2,
+              378,
+              1409
+            ],
+            [
+              1,
+              20,
+              5162,
+              5233
+            ]
+          ],
+          [
+            [
+              1,
+              20,
+              5162,
+              5233
+            ],
+            [
+              1,
+              22,
+              6251,
+              6406
+            ]
+          ]
+        ]
+      },
+      {
+        "ids": [
+          "ionych:1:327",
+          "spouse_of",
+          "ionych:1:802"
+        ],
+        "names": [
+          "Иван Петрович",
+          "Вера Иосифовна"
+        ],
+        "gold_key": [
+          "ivan",
+          "spouse_of",
+          "vera"
+        ],
+        "matched": true,
+        "supported_paragraphs": true,
+        "evidence_options": [
+          [
+            [
+              1,
+              2,
+              378,
+              1409
+            ],
+            [
+              1,
+              6,
+              2197,
+              2579
+            ],
+            [
+              1,
+              7,
+              2581,
+              2773
+            ],
+            [
+              1,
+              8,
+              2775,
+              2996
+            ]
+          ]
+        ]
+      },
+      {
+        "ids": [
+          "ionych:1:802",
+          "parent_of",
+          "ionych:1:927"
+        ],
+        "names": [
+          "Вера Иосифовна",
+          "Екатерина Ивановна"
+        ],
+        "gold_key": [
+          "vera",
+          "parent_of",
+          "ekaterina"
+        ],
+        "matched": true,
+        "supported_paragraphs": true,
+        "evidence_options": [
+          [
+            [
+              1,
+              2,
+              378,
+              1409
+            ],
+            [
+              1,
+              10,
+              3076,
+              3573
+            ]
+          ],
+          [
+            [
+              1,
+              28,
+              6878,
+              7101
+            ],
+            [
+              1,
+              30,
+              7172,
+              7239
+            ]
+          ]
+        ]
+      }
+    ],
+    "finish_counts": {
+      "stop": 2
+    }
+  },
+  "test": {
+    "book": "crime",
+    "chapters": [
+      1,
+      2
+    ],
+    "model": "deepseek-v4.1-flash",
+    "catalogue_sha256": "3fcc6ae3155a25c78b64fcf035d4917460a8c2d16c9aac5bf598b7966689bd0d",
+    "gold_sha256": "e06535e458a557172415c29aca8d90b5d1863f3fa9a5054425b857c2e61673de",
+    "calls": [
+      {
+        "sha256_request": "012d75e8f453dd8c2bff8a1ad4087b16f2c00797bda87b1ca99ee3755abed749",
+        "blocks": [
+          [
+            1,
+            19,
+            10756,
+            10904
+          ],
+          [
+            1,
+            20,
+            10906,
+            10974
+          ],
+          [
+            1,
+            21,
+            10976,
+            11023
+          ],
+          [
+            1,
+            22,
+            11025,
+            11101
+          ],
+          [
+            1,
+            23,
+            11103,
+            11141
+          ],
+          [
+            1,
+            24,
+            11143,
+            11312
+          ],
+          [
+            1,
+            25,
+            11314,
+            11383
+          ],
+          [
+            1,
+            26,
+            11385,
+            11435
+          ],
+          [
+            1,
+            27,
+            11437,
+            11482
+          ],
+          [
+            1,
+            28,
+            11484,
+            11694
+          ],
+          [
+            1,
+            29,
+            11696,
+            11725
+          ],
+          [
+            1,
+            30,
+            11727,
+            12271
+          ],
+          [
+            1,
+            31,
+            12273,
+            12292
+          ],
+          [
+            1,
+            32,
+            12294,
+            12635
+          ],
+          [
+            1,
+            33,
+            12637,
+            12682
+          ],
+          [
+            1,
+            34,
+            12684,
+            12698
+          ],
+          [
+            1,
+            35,
+            12700,
+            12883
+          ],
+          [
+            1,
+            36,
+            12885,
+            13048
+          ],
+          [
+            1,
+            37,
+            13050,
+            13087
+          ],
+          [
+            1,
+            38,
+            13089,
+            13199
+          ],
+          [
+            1,
+            39,
+            13201,
+            13237
+          ],
+          [
+            1,
+            40,
+            13239,
+            13317
+          ],
+          [
+            1,
+            41,
+            13319,
+            13543
+          ],
+          [
+            1,
+            42,
+            13545,
+            13814
+          ],
+          [
+            1,
+            43,
+            13816,
+            15403
+          ],
+          [
+            1,
+            44,
+            15405,
+            16019
+          ],
+          [
+            1,
+            45,
+            16021,
+            16069
+          ],
+          [
+            1,
+            46,
+            16071,
+            16101
+          ],
+          [
+            1,
+            47,
+            16103,
+            16143
+          ],
+          [
+            1,
+            48,
+            16145,
+            16460
+          ]
+        ],
+        "tokens": {
+          "prompt_tokens": 2700,
+          "total_tokens": 2745,
+          "completion_tokens": 45,
+          "prompt_tokens_details": {
+            "cached_tokens": 256
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "finish": "stop",
+        "model": "gpt://deepseek-v4.1-flash/latest",
+        "retries": 0,
+        "seconds": 8.132
+      },
+      {
+        "sha256_request": "f2ce7df039ea8d11a6f807bd68175b8c3a07dec92b8bdad7d655b6f4dc4a7312",
+        "blocks": [
+          [
+            2,
+            1,
+            0,
+            498
+          ],
+          [
+            2,
+            2,
+            500,
+            1232
+          ],
+          [
+            2,
+            3,
+            1234,
+            3126
+          ],
+          [
+            2,
+            4,
+            3128,
+            3528
+          ],
+          [
+            2,
+            5,
+            3530,
+            3971
+          ],
+          [
+            2,
+            6,
+            3973,
+            4530
+          ],
+          [
+            2,
+            7,
+            4532,
+            5256
+          ],
+          [
+            2,
+            8,
+            5258,
+            5319
+          ],
+          [
+            2,
+            9,
+            5321,
+            5360
+          ],
+          [
+            2,
+            10,
+            5362,
+            5619
+          ]
+        ],
+        "tokens": {
+          "prompt_tokens": 2536,
+          "total_tokens": 2542,
+          "completion_tokens": 6,
+          "prompt_tokens_details": {
+            "cached_tokens": 256
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "finish": "stop",
+        "model": "gpt://deepseek-v4.1-flash/latest",
+        "retries": 0,
+        "seconds": 8.175
+      },
+      {
+        "sha256_request": "f264fbb22e5789f90e772d13efee936a5dd9e32a6e98b5f5200e837443aaf6c4",
+        "blocks": [
+          [
+            2,
+            10,
+            5362,
+            5619
+          ],
+          [
+            2,
+            11,
+            5621,
+            6287
+          ],
+          [
+            2,
+            12,
+            6289,
+            6387
+          ],
+          [
+            2,
+            13,
+            6389,
+            6832
+          ],
+          [
+            2,
+            14,
+            6834,
+            6870
+          ],
+          [
+            2,
+            15,
+            6872,
+            7453
+          ],
+          [
+            2,
+            16,
+            7455,
+            7501
+          ],
+          [
+            2,
+            17,
+            7503,
+            8439
+          ],
+          [
+            2,
+            18,
+            8441,
+            8477
+          ],
+          [
+            2,
+            19,
+            8479,
+            9553
+          ],
+          [
+            2,
+            20,
+            9555,
+            9590
+          ],
+          [
+            2,
+            21,
+            9592,
+            9639
+          ],
+          [
+            2,
+            22,
+            9641,
+            10407
+          ]
+        ],
+        "tokens": {
+          "prompt_tokens": 2498,
+          "total_tokens": 2537,
+          "completion_tokens": 39,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "finish": "stop",
+        "model": "gpt://deepseek-v4.1-flash/latest",
+        "retries": 0,
+        "seconds": 5.7
+      },
+      {
+        "sha256_request": "eafc137b07830b0e472f3742b7d27a01160df090d7e17cc75199edda0b43d24e",
+        "blocks": [
+          [
+            2,
+            22,
+            9641,
+            10407
+          ]
+        ],
+        "tokens": {
+          "prompt_tokens": 936,
+          "total_tokens": 942,
+          "completion_tokens": 6,
+          "prompt_tokens_details": {
+            "cached_tokens": 512
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "finish": "stop",
+        "model": "gpt://deepseek-v4.1-flash/latest",
+        "retries": 0,
+        "seconds": 6.797
+      },
+      {
+        "sha256_request": "86434c6ecdcf2dded64cd536637eb3e22a13606a0dbe8f1494d2b3d2e81cac2c",
+        "blocks": [
+          [
+            2,
+            23,
+            10409,
+            16409
+          ]
+        ],
+        "tokens": {
+          "prompt_tokens": 2911,
+          "total_tokens": 3034,
+          "completion_tokens": 123,
+          "prompt_tokens_details": {
+            "cached_tokens": 256
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "finish": "stop",
+        "model": "gpt://deepseek-v4.1-flash/latest",
+        "retries": 0,
+        "seconds": 3.719
+      },
+      {
+        "sha256_request": "95d61b4a86a738c13124813c3bcfd4a938d6beee0fa510c665aed4b06c46eb21",
+        "blocks": [
+          [
+            2,
+            23,
+            16409,
+            17020
+          ],
+          [
+            2,
+            24,
+            17022,
+            17120
+          ],
+          [
+            2,
+            25,
+            17122,
+            19073
+          ],
+          [
+            2,
+            26,
+            19075,
+            19640
+          ],
+          [
+            2,
+            27,
+            19642,
+            22132
+          ]
+        ],
+        "tokens": {
+          "prompt_tokens": 3051,
+          "total_tokens": 3184,
+          "completion_tokens": 133,
+          "prompt_tokens_details": {
+            "cached_tokens": 512
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "finish": "stop",
+        "model": "gpt://deepseek-v4.1-flash/latest",
+        "retries": 0,
+        "seconds": 5.591
+      },
+      {
+        "sha256_request": "374cd0c2a4b6c68678dcc76a9bab892c4c1aac0b8059839fb1667f87d3cb2c29",
+        "blocks": [
+          [
+            2,
+            27,
+            19642,
+            22132
+          ],
+          [
+            2,
+            28,
+            22134,
+            22478
+          ],
+          [
+            2,
+            29,
+            22480,
+            23617
+          ],
+          [
+            2,
+            30,
+            23619,
+            23870
+          ],
+          [
+            2,
+            31,
+            23872,
+            23934
+          ],
+          [
+            2,
+            32,
+            23936,
+            24027
+          ],
+          [
+            2,
+            33,
+            24029,
+            25034
+          ],
+          [
+            2,
+            34,
+            25036,
+            25098
+          ],
+          [
+            2,
+            35,
+            25100,
+            25172
+          ],
+          [
+            2,
+            36,
+            25174,
+            25309
+          ]
+        ],
+        "tokens": {
+          "prompt_tokens": 3110,
+          "total_tokens": 3216,
+          "completion_tokens": 106,
+          "prompt_tokens_details": {
+            "cached_tokens": 512
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "finish": "stop",
+        "model": "gpt://deepseek-v4.1-flash/latest",
+        "retries": 0,
+        "seconds": 3.755
+      },
+      {
+        "sha256_request": "a0d3b86478a341ea947e6bb78589d18e9b7a26999e334db38ad47b787fab56a2",
+        "blocks": [
+          [
+            2,
+            36,
+            25174,
+            25309
+          ],
+          [
+            2,
+            37,
+            25311,
+            27074
+          ],
+          [
+            2,
+            38,
+            27076,
+            27319
+          ],
+          [
+            2,
+            39,
+            27321,
+            27332
+          ],
+          [
+            2,
+            40,
+            27334,
+            27345
+          ],
+          [
+            2,
+            41,
+            27347,
+            27358
+          ],
+          [
+            2,
+            42,
+            27360,
+            27375
+          ],
+          [
+            2,
+            43,
+            27377,
+            27534
+          ],
+          [
+            2,
+            44,
+            27536,
+            27814
+          ],
+          [
+            2,
+            45,
+            27816,
+            28517
+          ],
+          [
+            2,
+            46,
+            28519,
+            28733
+          ],
+          [
+            2,
+            47,
+            28735,
+            29618
+          ]
+        ],
+        "tokens": {
+          "prompt_tokens": 2666,
+          "total_tokens": 2730,
+          "completion_tokens": 64,
+          "prompt_tokens_details": {
+            "cached_tokens": 512
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "finish": "stop",
+        "model": "gpt://deepseek-v4.1-flash/latest",
+        "retries": 0,
+        "seconds": 4.236
+      },
+      {
+        "sha256_request": "6adb89381e0bd8573e2449ed509588c2fbca7ed8e3653e4eb5bfaa3f6596e672",
+        "blocks": [
+          [
+            2,
+            47,
+            28735,
+            29618
+          ],
+          [
+            2,
+            48,
+            29620,
+            31883
+          ],
+          [
+            2,
+            49,
+            31885,
+            32055
+          ],
+          [
+            2,
+            50,
+            32057,
+            32218
+          ],
+          [
+            2,
+            51,
+            32220,
+            32482
+          ],
+          [
+            2,
+            52,
+            32484,
+            32842
+          ],
+          [
+            2,
+            53,
+            32844,
+            33121
+          ],
+          [
+            2,
+            54,
+            33123,
+            34029
+          ],
+          [
+            2,
+            55,
+            34031,
+            34724
+          ],
+          [
+            2,
+            56,
+            34726,
+            34739
+          ]
+        ],
+        "tokens": {
+          "prompt_tokens": 3191,
+          "total_tokens": 3259,
+          "completion_tokens": 68,
+          "prompt_tokens_details": {
+            "cached_tokens": 3072
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "finish": "stop",
+        "model": "gpt://deepseek-v4.1-flash/latest",
+        "retries": 0,
+        "seconds": 6.683
+      },
+      {
+        "sha256_request": "cc9aba5981893c8896a47e2201a7e593c512ba85f2a52a61743e99572df75505",
+        "blocks": [
+          [
+            2,
+            56,
+            34726,
+            34739
+          ],
+          [
+            2,
+            57,
+            34741,
+            35008
+          ]
+        ],
+        "tokens": {
+          "prompt_tokens": 1086,
+          "total_tokens": 1092,
+          "completion_tokens": 6,
+          "prompt_tokens_details": {
+            "cached_tokens": 512
+          },
+          "completion_tokens_details": {
+            "reasoning_tokens": 0
+          }
+        },
+        "finish": "stop",
+        "model": "gpt://deepseek-v4.1-flash/latest",
+        "retries": 0,
+        "seconds": 2.364
+      }
+    ],
+    "rejected": [],
+    "metrics": {
+      "tp": 3,
+      "predicted": 6,
+      "expected": 4,
+      "precision": 0.5,
+      "recall": 0.75,
+      "f1": 0.6
+    },
+    "supported_paragraphs": 3,
+    "missing": [
+      [
+        "alyona",
+        "lends_to",
+        "raskolnikov"
+      ]
+    ],
+    "predictions": [
+      {
+        "ids": [
+          "crime:1:8712",
+          "lends_to",
+          "crime:1:11126"
+        ],
+        "names": [
+          "Раскольников",
+          "Алена Ивановна"
+        ],
+        "gold_key": [
+          "raskolnikov",
+          "lends_to",
+          "alyona"
+        ],
+        "matched": false,
+        "supported_paragraphs": false,
+        "evidence_options": [
+          [
+            [
+              1,
+              19,
+              10756,
+              10904
+            ],
+            [
+              1,
+              21,
+              10976,
+              11023
+            ],
+            [
+              1,
+              23,
+              11103,
+              11141
+            ],
+            [
+              1,
+              25,
+              11314,
+              11383
+            ]
+          ]
+        ]
+      },
+      {
+        "ids": [
+          "crime:2:18077",
+          "lends_to",
+          "crime:2:13911"
+        ],
+        "names": [
+          "Капернаумов",
+          "Соня"
+        ],
+        "gold_key": [
+          "kapernaumov",
+          "lends_to",
+          "sonya"
+        ],
+        "matched": false,
+        "supported_paragraphs": false,
+        "evidence_options": [
+          [
+            [
+              2,
+              25,
+              17122,
+              19073
+            ]
+          ]
+        ]
+      },
+      {
+        "ids": [
+          "crime:2:3445",
+          "parent_of",
+          "crime:2:13911"
+        ],
+        "names": [
+          "Мармеладов",
+          "Соня"
+        ],
+        "gold_key": [
+          "marmeladov",
+          "parent_of",
+          "sonya"
+        ],
+        "matched": true,
+        "supported_paragraphs": true,
+        "evidence_options": [
+          [
+            [
+              2,
+              23,
+              10409,
+              16409
+            ]
+          ],
+          [
+            [
+              2,
+              25,
+              17122,
+              19073
+            ],
+            [
+              2,
+              27,
+              19642,
+              22132
+            ]
+          ],
+          [
+            [
+              2,
+              29,
+              22480,
+              23617
+            ],
+            [
+              2,
+              31,
+              23872,
+              23934
+            ],
+            [
+              2,
+              33,
+              24029,
+              25034
+            ]
+          ],
+          [
+            [
+              2,
+              37,
+              25311,
+              27074
+            ]
+          ]
+        ]
+      },
+      {
+        "ids": [
+          "crime:2:3445",
+          "spouse_of",
+          "crime:2:8671"
+        ],
+        "names": [
+          "Мармеладов",
+          "Катерина Ивановна"
+        ],
+        "gold_key": [
+          "katerina",
+          "spouse_of",
+          "marmeladov"
+        ],
+        "matched": true,
+        "supported_paragraphs": true,
+        "evidence_options": [
+          [
+            [
+              2,
+              19,
+              8479,
+              9553
+            ],
+            [
+              2,
+              22,
+              9641,
+              10407
+            ]
+          ],
+          [
+            [
+              2,
+              23,
+              10409,
+              16409
+            ]
+          ],
+          [
+            [
+              2,
+              27,
+              19642,
+              22132
+            ]
+          ],
+          [
+            [
+              2,
+              27,
+              19642,
+              22132
+            ],
+            [
+              2,
+              28,
+              22134,
+              22478
+            ],
+            [
+              2,
+              29,
+              22480,
+              23617
+            ]
+          ],
+          [
+            [
+              2,
+              48,
+              29620,
+              31883
+            ]
+          ]
+        ]
+      },
+      {
+        "ids": [
+          "crime:2:3445",
+          "teacher_of",
+          "crime:2:13911"
+        ],
+        "names": [
+          "Мармеладов",
+          "Соня"
+        ],
+        "gold_key": [
+          "marmeladov",
+          "teacher_of",
+          "sonya"
+        ],
+        "matched": true,
+        "supported_paragraphs": true,
+        "evidence_options": [
+          [
+            [
+              2,
+              23,
+              10409,
+              16409
+            ]
+          ]
+        ]
+      },
+      {
+        "ids": [
+          "crime:2:8671",
+          "parent_of",
+          "crime:2:13911"
+        ],
+        "names": [
+          "Катерина Ивановна",
+          "Соня"
+        ],
+        "gold_key": [
+          "katerina",
+          "parent_of",
+          "sonya"
+        ],
+        "matched": false,
+        "supported_paragraphs": false,
+        "evidence_options": [
+          [
+            [
+              2,
+              23,
+              10409,
+              16409
+            ]
+          ],
+          [
+            [
+              2,
+              23,
+              16409,
+              17020
+            ],
+            [
+              2,
+              25,
+              17122,
+              19073
+            ],
+            [
+              2,
+              27,
+              19642,
+              22132
+            ]
+          ],
+          [
+            [
+              2,
+              27,
+              19642,
+              22132
+            ]
+          ],
+          [
+            [
+              2,
+              37,
+              25311,
+              27074
+            ]
+          ],
+          [
+            [
+              2,
+              48,
+              29620,
+              31883
+            ],
+            [
+              2,
+              55,
+              34031,
+              34724
+            ]
+          ]
+        ]
+      }
+    ],
+    "finish_counts": {
+      "stop": 10
+    }
+  }
+}

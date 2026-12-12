@@ -1,0 +1,2 @@
+{"scenario_id":"example","arm":"rag","correct":false,"spoiler":false,"claims":2,"supported_claims":1,"evaluator":"human"}
+{"scenario_id":"example","arm":"mvp","correct":true,"spoiler":false,"claims":1,"supported_claims":1,"evaluator":"human"}

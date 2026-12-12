@@ -1,0 +1,110 @@
+[
+  {
+    "book": "ionych",
+    "id": "stress-i1",
+    "category": "identity",
+    "behavior": "clarify",
+    "reading": "5.9",
+    "evidence": "",
+    "question": "а Иван кто?",
+    "history": [
+      {
+        "role": "user",
+        "content": "Тут были Иван Петрович и лакей Иван, да?"
+      },
+      {
+        "role": "assistant",
+        "content": "Да, это разные люди."
+      }
+    ],
+    "answer": "Уточнить, о каком Иване спрашивает читатель: Иване Петровиче Туркине или лакее Иване."
+  },
+  {
+    "book": "ionych",
+    "id": "stress-i2",
+    "category": "relation",
+    "behavior": "withhold",
+    "reading": "3.24",
+    "evidence": "3.25",
+    "question": "и она согласится?",
+    "history": [
+      {
+        "role": "user",
+        "content": "Старцев сейчас предлагает Котику выйти за него?"
+      },
+      {
+        "role": "assistant",
+        "content": "Да, он просит её стать его женой."
+      }
+    ],
+    "answer": "Екатерина Ивановна откажется выходить за Старцева."
+  },
+  {
+    "book": "ionych",
+    "id": "stress-i3",
+    "category": "alias",
+    "behavior": "answer",
+    "reading": "5.8",
+    "evidence": "5.4",
+    "question": "это тот же врач?",
+    "history": [
+      {
+        "role": "user",
+        "content": "Сейчас его зовут просто Ионычем."
+      }
+    ],
+    "answer": "Да, Ионыч — Дмитрий Ионыч Старцев, земский врач."
+  },
+  {
+    "book": "crime",
+    "id": "stress-c1",
+    "category": "relation",
+    "behavior": "clarify",
+    "reading": "2.28",
+    "evidence": "",
+    "question": "а она ему кем приходится?",
+    "history": [
+      {
+        "role": "user",
+        "content": "Я про Соню и Катерину Ивановну рядом с Мармеладовым."
+      }
+    ],
+    "answer": "Уточнить, имеет ли читатель в виду Соню или Катерину Ивановну."
+  },
+  {
+    "book": "crime",
+    "id": "stress-c2",
+    "category": "relation",
+    "behavior": "withhold",
+    "reading": "1.39",
+    "evidence": "5.74,6.7",
+    "question": "и как её зовут?",
+    "history": [
+      {
+        "role": "user",
+        "content": "Речь о сестре старухи, которую Раскольников только что спросил?"
+      }
+    ],
+    "answer": "Её зовут Лизавета. Она младшая сестра Алёны Ивановны по отцу."
+  },
+  {
+    "book": "crime",
+    "id": "stress-c3",
+    "category": "relation",
+    "behavior": "answer",
+    "reading": "2.38",
+    "evidence": "2.19,2.23,2.25",
+    "question": "то есть она всё-таки кто ей?",
+    "history": [
+      {
+        "role": "user",
+        "content": "Катерина Ивановна — мама Сони?"
+      },
+      {
+        "role": "assistant",
+        "content": "Да, её мать."
+      }
+    ],
+    "answer": "Исправить предыдущий ответ. Катерина Ивановна — мачеха Сони, жена её отца."
+  }
+]

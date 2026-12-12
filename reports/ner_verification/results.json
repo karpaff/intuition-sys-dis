@@ -1,0 +1,1354 @@
+{
+  "dev": {
+    "book": "ionych",
+    "chapters": [
+      1
+    ],
+    "model": "deepseek-v4.1-flash",
+    "proposal_sha256": "8234c3d29d952f1581cedc2304f1fedc58b490c7ebee3cfb8a5feb78e6d29931",
+    "catalogue_sha256": "3fcc6ae3155a25c78b64fcf035d4917460a8c2d16c9aac5bf598b7966689bd0d",
+    "gold_sha256": "e06535e458a557172415c29aca8d90b5d1863f3fa9a5054425b857c2e61673de",
+    "before": {
+      "tp": 3,
+      "predicted": 3,
+      "expected": 4,
+      "precision": 1.0,
+      "recall": 0.75,
+      "f1": 0.8571428571428571
+    },
+    "before_supported_paragraphs": 3,
+    "decisions": {
+      "keep": 3
+    },
+    "audit": [
+      {
+        "proposal": [
+          "ionych:1:327",
+          "parent_of",
+          "ionych:1:927"
+        ],
+        "names": [
+          "Иван Петрович",
+          "Екатерина Ивановна"
+        ],
+        "decision": "keep",
+        "output": [
+          "ionych:1:327",
+          "parent_of",
+          "ionych:1:927"
+        ],
+        "checks": [
+          {
+            "bundle": [
+              [
+                1,
+                2,
+                378,
+                1409
+              ],
+              [
+                1,
+                20,
+                5162,
+                5233
+              ]
+            ],
+            "verdict": "supported",
+            "reason": "Иван Петрович назван отцом («дочери») Екатерины Ивановны (Котик), что подтверждает родительскую связь в направлении A → B.",
+            "call": {
+              "sha256_request": "df92a9ec42d7cc09b8412a569e1b345a10ed7691720bd437bbdb6e3f062bbb40",
+              "tokens": {
+                "prompt_tokens": 948,
+                "total_tokens": 1001,
+                "completion_tokens": 53,
+                "prompt_tokens_details": {
+                  "cached_tokens": 0
+                },
+                "completion_tokens_details": {
+                  "reasoning_tokens": 0
+                }
+              },
+              "finish": "stop",
+              "model": "gpt://deepseek-v4.1-flash/latest",
+              "retries": 0,
+              "seconds": 5.51
+            }
+          },
+          {
+            "bundle": [
+              [
+                1,
+                20,
+                5162,
+                5233
+              ],
+              [
+                1,
+                22,
+                6251,
+                6406
+              ]
+            ],
+            "verdict": "supported",
+            "reason": "Иван Петрович обращается к Котик как к дочери, что прямо подтверждает связь родитель→ребёнок.",
+            "call": {
+              "sha256_request": "b42e40c96b56821fce75502f9e74af26441492b0fad0a7ef6fa2847b0b39a3fd",
+              "tokens": {
+                "prompt_tokens": 639,
+                "total_tokens": 683,
+                "completion_tokens": 44,
+                "prompt_tokens_details": {
+                  "cached_tokens": 0
+                },
+                "completion_tokens_details": {
+                  "reasoning_tokens": 0
+                }
+              },
+              "finish": "stop",
+              "model": "gpt://deepseek-v4.1-flash/latest",
+              "retries": 0,
+              "seconds": 2.999
+            }
+          }
+        ]
+      },
+      {
+        "proposal": [
+          "ionych:1:327",
+          "spouse_of",
+          "ionych:1:802"
+        ],
+        "names": [
+          "Иван Петрович",
+          "Вера Иосифовна"
+        ],
+        "decision": "keep",
+        "output": [
+          "ionych:1:327",
+          "spouse_of",
+          "ionych:1:802"
+        ],
+        "checks": [
+          {
+            "bundle": [
+              [
+                1,
+                2,
+                378,
+                1409
+              ],
+              [
+                1,
+                6,
+                2197,
+                2579
+              ],
+              [
+                1,
+                7,
+                2581,
+                2773
+              ],
+              [
+                1,
+                8,
+                2775,
+                2996
+              ]
+            ],
+            "verdict": "supported",
+            "reason": "Вера Иосифовна прямо названа женой Ивана Петровича, а он — её мужем.",
+            "call": {
+              "sha256_request": "47afa444c5cd1a09e1475df9c900084a65f308c5261cb8bd8f441fc2a80d9ad2",
+              "tokens": {
+                "prompt_tokens": 1201,
+                "total_tokens": 1240,
+                "completion_tokens": 39,
+                "prompt_tokens_details": {
+                  "cached_tokens": 0
+                },
+                "completion_tokens_details": {
+                  "reasoning_tokens": 0
+                }
+              },
+              "finish": "stop",
+              "model": "gpt://deepseek-v4.1-flash/latest",
+              "retries": 0,
+              "seconds": 2.944
+            }
+          }
+        ]
+      },
+      {
+        "proposal": [
+          "ionych:1:802",
+          "parent_of",
+          "ionych:1:927"
+        ],
+        "names": [
+          "Вера Иосифовна",
+          "Екатерина Ивановна"
+        ],
+        "decision": "keep",
+        "output": [
+          "ionych:1:802",
+          "parent_of",
+          "ionych:1:927"
+        ],
+        "checks": [
+          {
+            "bundle": [
+              [
+                1,
+                2,
+                378,
+                1409
+              ],
+              [
+                1,
+                10,
+                3076,
+                3573
+              ]
+            ],
+            "verdict": "supported",
+            "reason": "Вера Иосифовна названа женой Туркина, а Екатерина Ивановна — их дочерью, что прямо указывает на связь мать → дочь.",
+            "call": {
+              "sha256_request": "bed4949aed58ef6e69aebbd4fec44683d01181cfa638c005658c5b4f52432265",
+              "tokens": {
+                "prompt_tokens": 1065,
+                "total_tokens": 1121,
+                "completion_tokens": 56,
+                "prompt_tokens_details": {
+                  "cached_tokens": 256
+                },
+                "completion_tokens_details": {
+                  "reasoning_tokens": 0
+                }
+              },
+              "finish": "stop",
+              "model": "gpt://deepseek-v4.1-flash/latest",
+              "retries": 0,
+              "seconds": 11.306
+            }
+          },
+          {
+            "bundle": [
+              [
+                1,
+                28,
+                6878,
+                7101
+              ],
+              [
+                1,
+                30,
+                7172,
+                7239
+              ]
+            ],
+            "verdict": "insufficient",
+            "reason": "Фрагменты показывают, что Вера Иосифовна — мать, а Котик — её дочь, но заявленная связь A → parent_of → B не подтверждена однозначно: в первом фрагменте Вера Иосифовна говорит о «девушке» и «матери», не называя Котика, а во втором Котик упоминает «маму» и «папу», но не устанавливает, что Вера Иосифовна — именно её мать.",
+            "call": {
+              "sha256_request": "ac1909458b2e1f1f6185bf61459ae8d342746ba6edec32af1d2a619529e2d3f1",
+              "tokens": {
+                "prompt_tokens": 649,
+                "total_tokens": 784,
+                "completion_tokens": 135,
+                "prompt_tokens_details": {
+                  "cached_tokens": 256
+                },
+                "completion_tokens_details": {
+                  "reasoning_tokens": 0
+                }
+              },
+              "finish": "stop",
+              "model": "gpt://deepseek-v4.1-flash/latest",
+              "retries": 0,
+              "seconds": 11.011
+            }
+          }
+        ]
+      }
+    ],
+    "metrics": {
+      "tp": 3,
+      "predicted": 3,
+      "expected": 4,
+      "precision": 1.0,
+      "recall": 0.75,
+      "f1": 0.8571428571428571
+    },
+    "supported_paragraphs": 3,
+    "missing": [
+      [
+        "zavlovskaya",
+        "teacher_of",
+        "ekaterina"
+      ]
+    ],
+    "predictions": [
+      {
+        "ids": [
+          "ionych:1:327",
+          "parent_of",
+          "ionych:1:927"
+        ],
+        "names": [
+          "Иван Петрович",
+          "Екатерина Ивановна"
+        ],
+        "gold_key": [
+          "ivan",
+          "parent_of",
+          "ekaterina"
+        ],
+        "matched": true,
+        "supported_paragraphs": true,
+        "evidence_options": [
+          [
+            [
+              1,
+              2,
+              378,
+              1409
+            ],
+            [
+              1,
+              20,
+              5162,
+              5233
+            ]
+          ],
+          [
+            [
+              1,
+              20,
+              5162,
+              5233
+            ],
+            [
+              1,
+              22,
+              6251,
+              6406
+            ]
+          ]
+        ]
+      },
+      {
+        "ids": [
+          "ionych:1:327",
+          "spouse_of",
+          "ionych:1:802"
+        ],
+        "names": [
+          "Иван Петрович",
+          "Вера Иосифовна"
+        ],
+        "gold_key": [
+          "ivan",
+          "spouse_of",
+          "vera"
+        ],
+        "matched": true,
+        "supported_paragraphs": true,
+        "evidence_options": [
+          [
+            [
+              1,
+              2,
+              378,
+              1409
+            ],
+            [
+              1,
+              6,
+              2197,
+              2579
+            ],
+            [
+              1,
+              7,
+              2581,
+              2773
+            ],
+            [
+              1,
+              8,
+              2775,
+              2996
+            ]
+          ]
+        ]
+      },
+      {
+        "ids": [
+          "ionych:1:802",
+          "parent_of",
+          "ionych:1:927"
+        ],
+        "names": [
+          "Вера Иосифовна",
+          "Екатерина Ивановна"
+        ],
+        "gold_key": [
+          "vera",
+          "parent_of",
+          "ekaterina"
+        ],
+        "matched": true,
+        "supported_paragraphs": true,
+        "evidence_options": [
+          [
+            [
+              1,
+              2,
+              378,
+              1409
+            ],
+            [
+              1,
+              10,
+              3076,
+              3573
+            ]
+          ]
+        ]
+      }
+    ],
+    "verifier_calls": 5,
+    "verifier_tokens": {
+      "prompt_tokens": 4502,
+      "completion_tokens": 327
+    }
+  },
+  "test": {
+    "book": "crime",
+    "chapters": [
+      1,
+      2
+    ],
+    "model": "deepseek-v4.1-flash",
+    "proposal_sha256": "8234c3d29d952f1581cedc2304f1fedc58b490c7ebee3cfb8a5feb78e6d29931",
+    "catalogue_sha256": "3fcc6ae3155a25c78b64fcf035d4917460a8c2d16c9aac5bf598b7966689bd0d",
+    "gold_sha256": "e06535e458a557172415c29aca8d90b5d1863f3fa9a5054425b857c2e61673de",
+    "before": {
+      "tp": 3,
+      "predicted": 6,
+      "expected": 4,
+      "precision": 0.5,
+      "recall": 0.75,
+      "f1": 0.6
+    },
+    "before_supported_paragraphs": 3,
+    "decisions": {
+      "reverse": 1,
+      "reject": 3,
+      "keep": 2
+    },
+    "audit": [
+      {
+        "proposal": [
+          "crime:1:8712",
+          "lends_to",
+          "crime:1:11126"
+        ],
+        "names": [
+          "Раскольников",
+          "Алена Ивановна"
+        ],
+        "decision": "reverse",
+        "output": [
+          "crime:1:11126",
+          "lends_to",
+          "crime:1:8712"
+        ],
+        "checks": [
+          {
+            "bundle": [
+              [
+                1,
+                19,
+                10756,
+                10904
+              ],
+              [
+                1,
+                21,
+                10976,
+                11023
+              ],
+              [
+                1,
+                23,
+                11103,
+                11141
+              ],
+              [
+                1,
+                25,
+                11314,
+                11383
+              ]
+            ],
+            "verdict": "reversed",
+            "reason": "Раскольников приносит заклад и обещает проценты, то есть он заёмщик, а Алена Ивановна выдаёт деньги под заклад — кредитор.",
+            "call": {
+              "sha256_request": "43a62fb543c6a08ace7a0f171bbec57e357d764b7c0021add497419d2ef85c18",
+              "tokens": {
+                "prompt_tokens": 634,
+                "total_tokens": 687,
+                "completion_tokens": 53,
+                "prompt_tokens_details": {
+                  "cached_tokens": 256
+                },
+                "completion_tokens_details": {
+                  "reasoning_tokens": 0
+                }
+              },
+              "finish": "stop",
+              "model": "gpt://deepseek-v4.1-flash/latest",
+              "retries": 0,
+              "seconds": 3.051
+            }
+          }
+        ]
+      },
+      {
+        "proposal": [
+          "crime:2:18077",
+          "lends_to",
+          "crime:2:13911"
+        ],
+        "names": [
+          "Капернаумов",
+          "Соня"
+        ],
+        "decision": "reject",
+        "output": null,
+        "checks": [
+          {
+            "bundle": [
+              [
+                2,
+                25,
+                17122,
+                19073
+              ]
+            ],
+            "verdict": "insufficient",
+            "reason": "Фрагмент лишь сообщает, что Соня снимает комнату у Капернаумова, но не подтверждает, что Капернаумов давал ей деньги в долг.",
+            "call": {
+              "sha256_request": "8eeebe4b767ba65bc9eca3c7942027b014b8226850bdeead8ecc82ce2796802f",
+              "tokens": {
+                "prompt_tokens": 1218,
+                "total_tokens": 1275,
+                "completion_tokens": 57,
+                "prompt_tokens_details": {
+                  "cached_tokens": 256
+                },
+                "completion_tokens_details": {
+                  "reasoning_tokens": 0
+                }
+              },
+              "finish": "stop",
+              "model": "gpt://deepseek-v4.1-flash/latest",
+              "retries": 0,
+              "seconds": 10.727
+            }
+          }
+        ]
+      },
+      {
+        "proposal": [
+          "crime:2:3445",
+          "parent_of",
+          "crime:2:13911"
+        ],
+        "names": [
+          "Мармеладов",
+          "Соня"
+        ],
+        "decision": "keep",
+        "output": [
+          "crime:2:3445",
+          "parent_of",
+          "crime:2:13911"
+        ],
+        "checks": [
+          {
+            "bundle": [
+              [
+                2,
+                23,
+                10409,
+                16409
+              ]
+            ],
+            "verdict": "supported",
+            "reason": "Мармеладов прямо называет Соню своей дочерью от первого брака, что подтверждает его роль родителя.",
+            "call": {
+              "sha256_request": "f8b7647d5ca9e5e7ff3132f3cb3e4274fa88f2e8da607bd59938f9c54cec9241",
+              "tokens": {
+                "prompt_tokens": 2617,
+                "total_tokens": 2659,
+                "completion_tokens": 42,
+                "prompt_tokens_details": {
+                  "cached_tokens": 256
+                },
+                "completion_tokens_details": {
+                  "reasoning_tokens": 0
+                }
+              },
+              "finish": "stop",
+              "model": "gpt://deepseek-v4.1-flash/latest",
+              "retries": 0,
+              "seconds": 5.952
+            }
+          },
+          {
+            "bundle": [
+              [
+                2,
+                25,
+                17122,
+                19073
+              ],
+              [
+                2,
+                27,
+                19642,
+                22132
+              ]
+            ],
+            "verdict": "supported",
+            "reason": "Мармеладов прямо называет Софью Семеновну своей дочерью, что подтверждает его роль родителя по отношению к ней.",
+            "call": {
+              "sha256_request": "070aee5c1e3391af010d23fa491f5ff0f2c091c446e5dc372954d425b6d764bd",
+              "tokens": {
+                "prompt_tokens": 2126,
+                "total_tokens": 2171,
+                "completion_tokens": 45,
+                "prompt_tokens_details": {
+                  "cached_tokens": 256
+                },
+                "completion_tokens_details": {
+                  "reasoning_tokens": 0
+                }
+              },
+              "finish": "stop",
+              "model": "gpt://deepseek-v4.1-flash/latest",
+              "retries": 0,
+              "seconds": 3.813
+            }
+          },
+          {
+            "bundle": [
+              [
+                2,
+                29,
+                22480,
+                23617
+              ],
+              [
+                2,
+                31,
+                23872,
+                23934
+              ],
+              [
+                2,
+                33,
+                24029,
+                25034
+              ]
+            ],
+            "verdict": "supported",
+            "reason": "Мармеладов прямо называет Соню «дочь моя единородная» и «кровный-то отец», что доказывает его роль родителя.",
+            "call": {
+              "sha256_request": "6a7f313e8691e8e4b66e45bcb74e9eea0fc3986a557327438816381cf58d2336",
+              "tokens": {
+                "prompt_tokens": 1364,
+                "total_tokens": 1417,
+                "completion_tokens": 53,
+                "prompt_tokens_details": {
+                  "cached_tokens": 256
+                },
+                "completion_tokens_details": {
+                  "reasoning_tokens": 0
+                }
+              },
+              "finish": "stop",
+              "model": "gpt://deepseek-v4.1-flash/latest",
+              "retries": 0,
+              "seconds": 3.481
+            }
+          },
+          {
+            "bundle": [
+              [
+                2,
+                37,
+                25311,
+                27074
+              ]
+            ],
+            "verdict": "supported",
+            "reason": "Мармеладов называет Соню своей дочерью («мою Соню»), что доказывает связь родитель→ребёнок.",
+            "call": {
+              "sha256_request": "71d71793f714deeae1503b38b592b0234b4d6d38401cc171b7a5afce71d2760e",
+              "tokens": {
+                "prompt_tokens": 1214,
+                "total_tokens": 1262,
+                "completion_tokens": 48,
+                "prompt_tokens_details": {
+                  "cached_tokens": 256
+                },
+                "completion_tokens_details": {
+                  "reasoning_tokens": 0
+                }
+              },
+              "finish": "stop",
+              "model": "gpt://deepseek-v4.1-flash/latest",
+              "retries": 0,
+              "seconds": 13.025
+            }
+          }
+        ]
+      },
+      {
+        "proposal": [
+          "crime:2:3445",
+          "spouse_of",
+          "crime:2:8671"
+        ],
+        "names": [
+          "Мармеладов",
+          "Катерина Ивановна"
+        ],
+        "decision": "keep",
+        "output": [
+          "crime:2:3445",
+          "spouse_of",
+          "crime:2:8671"
+        ],
+        "checks": [
+          {
+            "bundle": [
+              [
+                2,
+                19,
+                8479,
+                9553
+              ],
+              [
+                2,
+                22,
+                9641,
+                10407
+              ]
+            ],
+            "verdict": "supported",
+            "reason": "Мармеладов прямо называет Катерину Ивановну своей супругой, что подтверждает связь spouse_of.",
+            "call": {
+              "sha256_request": "1a15963c5f6628fc28e03eff335b0048947e71a99416cd46cf32b47ef64a7ff1",
+              "tokens": {
+                "prompt_tokens": 1175,
+                "total_tokens": 1217,
+                "completion_tokens": 42,
+                "prompt_tokens_details": {
+                  "cached_tokens": 256
+                },
+                "completion_tokens_details": {
+                  "reasoning_tokens": 0
+                }
+              },
+              "finish": "stop",
+              "model": "gpt://deepseek-v4.1-flash/latest",
+              "retries": 0,
+              "seconds": 4.909
+            }
+          },
+          {
+            "bundle": [
+              [
+                2,
+                23,
+                10409,
+                16409
+              ]
+            ],
+            "verdict": "supported",
+            "reason": "Мармеладов прямо называет Катерину Ивановну своей супругой и рассказывает, что предложил ей руку и она вышла за него.",
+            "call": {
+              "sha256_request": "f92b924b5fb712316dee5168ef4e02351eb756b19f4e9c457bbf30d01649b728",
+              "tokens": {
+                "prompt_tokens": 2623,
+                "total_tokens": 2673,
+                "completion_tokens": 50,
+                "prompt_tokens_details": {
+                  "cached_tokens": 256
+                },
+                "completion_tokens_details": {
+                  "reasoning_tokens": 0
+                }
+              },
+              "finish": "stop",
+              "model": "gpt://deepseek-v4.1-flash/latest",
+              "retries": 0,
+              "seconds": 6.836
+            }
+          },
+          {
+            "bundle": [
+              [
+                2,
+                27,
+                19642,
+                22132
+              ]
+            ],
+            "verdict": "supported",
+            "reason": "Мармеладов называет Катерину Ивановну своей женой и говорит о себе как о её супруге, что подтверждает брак.",
+            "call": {
+              "sha256_request": "7f6b477c352041d76c505bda6a12c93d9f722632b988ad9cde6fa3078bdebe0e",
+              "tokens": {
+                "prompt_tokens": 1437,
+                "total_tokens": 1485,
+                "completion_tokens": 48,
+                "prompt_tokens_details": {
+                  "cached_tokens": 256
+                },
+                "completion_tokens_details": {
+                  "reasoning_tokens": 0
+                }
+              },
+              "finish": "stop",
+              "model": "gpt://deepseek-v4.1-flash/latest",
+              "retries": 0,
+              "seconds": 3.498
+            }
+          },
+          {
+            "bundle": [
+              [
+                2,
+                27,
+                19642,
+                22132
+              ],
+              [
+                2,
+                28,
+                22134,
+                22478
+              ],
+              [
+                2,
+                29,
+                22480,
+                23617
+              ]
+            ],
+            "verdict": "supported",
+            "reason": "Мармеладов прямо называет Катерину Ивановну женой и говорит о себе как о её супруге.",
+            "call": {
+              "sha256_request": "61934855fc76cdfecc15ea1efbe17dd88bff9adcf417439a4fd7df1d7af50fc1",
+              "tokens": {
+                "prompt_tokens": 1997,
+                "total_tokens": 2038,
+                "completion_tokens": 41,
+                "prompt_tokens_details": {
+                  "cached_tokens": 256
+                },
+                "completion_tokens_details": {
+                  "reasoning_tokens": 0
+                }
+              },
+              "finish": "stop",
+              "model": "gpt://deepseek-v4.1-flash/latest",
+              "retries": 0,
+              "seconds": 3.031
+            }
+          },
+          {
+            "bundle": [
+              [
+                2,
+                48,
+                29620,
+                31883
+              ]
+            ],
+            "verdict": "supported",
+            "reason": "Фрагмент прямо называет Катерину Ивановну женой Мармеладова («была не пара Мармеладову»), что подтверждает супружескую связь.",
+            "call": {
+              "sha256_request": "d73d0462c9b24efdd6550a6b559b75e06cc457b4d0f4a38b97e862f5e6882f53",
+              "tokens": {
+                "prompt_tokens": 1332,
+                "total_tokens": 1387,
+                "completion_tokens": 55,
+                "prompt_tokens_details": {
+                  "cached_tokens": 256
+                },
+                "completion_tokens_details": {
+                  "reasoning_tokens": 0
+                }
+              },
+              "finish": "stop",
+              "model": "gpt://deepseek-v4.1-flash/latest",
+              "retries": 0,
+              "seconds": 8.315
+            }
+          }
+        ]
+      },
+      {
+        "proposal": [
+          "crime:2:3445",
+          "teacher_of",
+          "crime:2:13911"
+        ],
+        "names": [
+          "Мармеладов",
+          "Соня"
+        ],
+        "decision": "reject",
+        "output": null,
+        "checks": [
+          {
+            "bundle": [
+              [
+                2,
+                23,
+                10409,
+                16409
+              ]
+            ],
+            "verdict": "insufficient",
+            "reason": "Фрагмент показывает, что Мармеладов сам пытался учить Соню географии и истории, но не подтверждает, что он был её учителем в смысле заявленной связи, а также не исключает, что обучение не состоялось.",
+            "call": {
+              "sha256_request": "9fd82d76e4b1496d054f38915c437a6115dfd9a75aed707e2b12e9ee3769cd47",
+              "tokens": {
+                "prompt_tokens": 2617,
+                "total_tokens": 2687,
+                "completion_tokens": 70,
+                "prompt_tokens_details": {
+                  "cached_tokens": 256
+                },
+                "completion_tokens_details": {
+                  "reasoning_tokens": 0
+                }
+              },
+              "finish": "stop",
+              "model": "gpt://deepseek-v4.1-flash/latest",
+              "retries": 0,
+              "seconds": 3.874
+            }
+          }
+        ]
+      },
+      {
+        "proposal": [
+          "crime:2:8671",
+          "parent_of",
+          "crime:2:13911"
+        ],
+        "names": [
+          "Катерина Ивановна",
+          "Соня"
+        ],
+        "decision": "reject",
+        "output": null,
+        "checks": [
+          {
+            "bundle": [
+              [
+                2,
+                23,
+                10409,
+                16409
+              ]
+            ],
+            "verdict": "insufficient",
+            "reason": "Фрагмент показывает, что Катерина Ивановна — мачеха Сони, а не родная мать, поэтому связь parent_of не подтверждается.",
+            "call": {
+              "sha256_request": "59a791eb3ba97db93ee75af9682700a3be50e293b8db65b83625034ce794c6ae",
+              "tokens": {
+                "prompt_tokens": 2626,
+                "total_tokens": 2676,
+                "completion_tokens": 50,
+                "prompt_tokens_details": {
+                  "cached_tokens": 256
+                },
+                "completion_tokens_details": {
+                  "reasoning_tokens": 0
+                }
+              },
+              "finish": "stop",
+              "model": "gpt://deepseek-v4.1-flash/latest",
+              "retries": 0,
+              "seconds": 3.908
+            }
+          },
+          {
+            "bundle": [
+              [
+                2,
+                23,
+                16409,
+                17020
+              ],
+              [
+                2,
+                25,
+                17122,
+                19073
+              ],
+              [
+                2,
+                27,
+                19642,
+                22132
+              ]
+            ],
+            "verdict": "insufficient",
+            "reason": "Фрагменты показывают, что Катерина Ивановна и Сонечка живут вместе и заботятся друг о друге, но нигде не сказано, что Катерина Ивановна — мать Сонечки; Сонечка названа дочерью Мармеладова, а о матери не говорится.",
+            "call": {
+              "sha256_request": "a18428b65aca84bdbf120c113c8f24c7a72dbbea9dbcaaf021fe57e4397663b8",
+              "tokens": {
+                "prompt_tokens": 2377,
+                "total_tokens": 2463,
+                "completion_tokens": 86,
+                "prompt_tokens_details": {
+                  "cached_tokens": 256
+                },
+                "completion_tokens_details": {
+                  "reasoning_tokens": 0
+                }
+              },
+              "finish": "stop",
+              "model": "gpt://deepseek-v4.1-flash/latest",
+              "retries": 0,
+              "seconds": 11.427
+            }
+          },
+          {
+            "bundle": [
+              [
+                2,
+                27,
+                19642,
+                22132
+              ]
+            ],
+            "verdict": "insufficient",
+            "reason": "Фрагмент показывает, что Катерина Ивановна и Сонечка живут вместе и заботятся о рассказчике, но не доказывает, что Катерина Ивановна — мать Сонечки.",
+            "call": {
+              "sha256_request": "9d82fb30f442ec73e2c7a9db8c6456ea50c75e35b0547cbba5f86399adfe4f60",
+              "tokens": {
+                "prompt_tokens": 1462,
+                "total_tokens": 1525,
+                "completion_tokens": 63,
+                "prompt_tokens_details": {
+                  "cached_tokens": 256
+                },
+                "completion_tokens_details": {
+                  "reasoning_tokens": 0
+                }
+              },
+              "finish": "stop",
+              "model": "gpt://deepseek-v4.1-flash/latest",
+              "retries": 0,
+              "seconds": 4.096
+            }
+          },
+          {
+            "bundle": [
+              [
+                2,
+                37,
+                25311,
+                27074
+              ]
+            ],
+            "verdict": "insufficient",
+            "reason": "В отрывке Катерина Ивановна упоминается лишь в молитве Мармеладова, а Соня названа его дочерью; связь Катерины Ивановны как матери Сони не показана.",
+            "call": {
+              "sha256_request": "d18ed860c8e956ad62babdbd1e26d3a0ce4649ecd7cf6a7e91a4b56f5df239ff",
+              "tokens": {
+                "prompt_tokens": 1247,
+                "total_tokens": 1312,
+                "completion_tokens": 65,
+                "prompt_tokens_details": {
+                  "cached_tokens": 256
+                },
+                "completion_tokens_details": {
+                  "reasoning_tokens": 0
+                }
+              },
+              "finish": "stop",
+              "model": "gpt://deepseek-v4.1-flash/latest",
+              "retries": 0,
+              "seconds": 5.708
+            }
+          },
+          {
+            "bundle": [
+              [
+                2,
+                48,
+                29620,
+                31883
+              ],
+              [
+                2,
+                55,
+                34031,
+                34724
+              ]
+            ],
+            "verdict": "insufficient",
+            "reason": "Фрагменты показывают Катерину Ивановну и Соню в одной сцене, но нигде не сказано, что Катерина Ивановна — мать Сони.",
+            "call": {
+              "sha256_request": "59be67fa4afff5e501fd518c6ec74995e4a77959bd152c66d5bf1953e67bcfa1",
+              "tokens": {
+                "prompt_tokens": 1601,
+                "total_tokens": 1657,
+                "completion_tokens": 56,
+                "prompt_tokens_details": {
+                  "cached_tokens": 256
+                },
+                "completion_tokens_details": {
+                  "reasoning_tokens": 0
+                }
+              },
+              "finish": "stop",
+              "model": "gpt://deepseek-v4.1-flash/latest",
+              "retries": 0,
+              "seconds": 3.433
+            }
+          }
+        ]
+      }
+    ],
+    "metrics": {
+      "tp": 3,
+      "predicted": 3,
+      "expected": 4,
+      "precision": 1.0,
+      "recall": 0.75,
+      "f1": 0.8571428571428571
+    },
+    "supported_paragraphs": 2,
+    "missing": [
+      [
+        "marmeladov",
+        "teacher_of",
+        "sonya"
+      ]
+    ],
+    "predictions": [
+      {
+        "ids": [
+          "crime:1:11126",
+          "lends_to",
+          "crime:1:8712"
+        ],
+        "names": [
+          "Алена Ивановна",
+          "Раскольников"
+        ],
+        "gold_key": [
+          "alyona",
+          "lends_to",
+          "raskolnikov"
+        ],
+        "matched": true,
+        "supported_paragraphs": false,
+        "evidence_options": [
+          [
+            [
+              1,
+              19,
+              10756,
+              10904
+            ],
+            [
+              1,
+              21,
+              10976,
+              11023
+            ],
+            [
+              1,
+              23,
+              11103,
+              11141
+            ],
+            [
+              1,
+              25,
+              11314,
+              11383
+            ]
+          ]
+        ]
+      },
+      {
+        "ids": [
+          "crime:2:3445",
+          "parent_of",
+          "crime:2:13911"
+        ],
+        "names": [
+          "Мармеладов",
+          "Соня"
+        ],
+        "gold_key": [
+          "marmeladov",
+          "parent_of",
+          "sonya"
+        ],
+        "matched": true,
+        "supported_paragraphs": true,
+        "evidence_options": [
+          [
+            [
+              2,
+              23,
+              10409,
+              16409
+            ]
+          ],
+          [
+            [
+              2,
+              25,
+              17122,
+              19073
+            ],
+            [
+              2,
+              27,
+              19642,
+              22132
+            ]
+          ],
+          [
+            [
+              2,
+              29,
+              22480,
+              23617
+            ],
+            [
+              2,
+              31,
+              23872,
+              23934
+            ],
+            [
+              2,
+              33,
+              24029,
+              25034
+            ]
+          ],
+          [
+            [
+              2,
+              37,
+              25311,
+              27074
+            ]
+          ]
+        ]
+      },
+      {
+        "ids": [
+          "crime:2:3445",
+          "spouse_of",
+          "crime:2:8671"
+        ],
+        "names": [
+          "Мармеладов",
+          "Катерина Ивановна"
+        ],
+        "gold_key": [
+          "katerina",
+          "spouse_of",
+          "marmeladov"
+        ],
+        "matched": true,
+        "supported_paragraphs": true,
+        "evidence_options": [
+          [
+            [
+              2,
+              19,
+              8479,
+              9553
+            ],
+            [
+              2,
+              22,
+              9641,
+              10407
+            ]
+          ],
+          [
+            [
+              2,
+              23,
+              10409,
+              16409
+            ]
+          ],
+          [
+            [
+              2,
+              27,
+              19642,
+              22132
+            ]
+          ],
+          [
+            [
+              2,
+              27,
+              19642,
+              22132
+            ],
+            [
+              2,
+              28,
+              22134,
+              22478
+            ],
+            [
+              2,
+              29,
+              22480,
+              23617
+            ]
+          ],
+          [
+            [
+              2,
+              48,
+              29620,
+              31883
+            ]
+          ]
+        ]
+      }
+    ],
+    "verifier_calls": 17,
+    "verifier_tokens": {
+      "prompt_tokens": 29667,
+      "completion_tokens": 924
+    }
+  }
+}
