@@ -389,6 +389,22 @@
           "reveal_offset": 8852,
           "quote": "Раскольников, студент, был у вас назад тому месяц"
         },
+        "raskolnikov_room": {
+          "chapter": 1,
+          "paragraph": 1,
+          "start": 53,
+          "end": 139,
+          "reveal_offset": 208,
+          "quote": "один молодой человек вышел из своей каморки, которую нанимал от жильцов в С-м переулке"
+        },
+        "dunya_sister": {
+          "chapter": 3,
+          "paragraph": 40,
+          "start": 25746,
+          "end": 25774,
+          "reveal_offset": 26399,
+          "quote": "Люби Дуню, свою сестру, Родя"
+        },
         "alyona": {
           "chapter": 1,
           "paragraph": 23,
@@ -460,6 +476,38 @@
           "end": 30208,
           "reveal_offset": 31883,
           "quote": "Раскольникову она показалась лет тридцати"
+        },
+        "sonya_meets_raskolnikov": {
+          "chapter": 18,
+          "paragraph": 1,
+          "start": 135,
+          "end": 247,
+          "reveal_offset": 842,
+          "quote": "Раскольников не узнал ее с первого взгляда. Это была Софья Семеновна Мармеладова. Вчера видел он ее в первый раз"
+        },
+        "raskolnikov_at_river": {
+          "chapter": 41,
+          "paragraph": 22,
+          "start": 12502,
+          "end": 12544,
+          "reveal_offset": 13129,
+          "quote": "Раскольников вышел из сарая на самый берег"
+        },
+        "sonya_at_river": {
+          "chapter": 41,
+          "paragraph": 23,
+          "start": 13131,
+          "end": 13163,
+          "reveal_offset": 13480,
+          "quote": "Вдруг подле него очутилась Соня."
+        },
+        "love": {
+          "chapter": 41,
+          "paragraph": 26,
+          "start": 14638,
+          "end": 14731,
+          "reveal_offset": 14731,
+          "quote": "Их воскресила любовь, сердце одного заключало бесконечные источники жизни для сердца другого."
         }
       },
       "people": {
@@ -506,6 +554,12 @@
             "source": "katerina"
           }
         ],
+        "crime:3:5413": [
+          {
+            "text": "Дуня",
+            "source": "dunya_sister"
+          }
+        ],
         "sonya": [
           {
             "text": "Соня",
@@ -535,6 +589,23 @@
           "text": "Раскольников представляется студентом.",
           "evidence": [
             [
+              "student"
+            ]
+          ]
+        },
+        {
+          "id": "raskolnikov_rented_room",
+          "kind": "trait",
+          "subject": "raskolnikov",
+          "text": "В начале романа Раскольников снимает каморку в С-м переулке.",
+          "topics": [
+            "жильё",
+            "квартира",
+            "адрес"
+          ],
+          "evidence": [
+            [
+              "raskolnikov_room",
               "student"
             ]
           ]
@@ -630,6 +701,45 @@
             [
               "katerina",
               "katerina_age"
+            ]
+          ]
+        },
+        {
+          "id": "dunya_is_sister",
+          "kind": "relation",
+          "subject": "crime:3:5413",
+          "target": "raskolnikov",
+          "text": "Дуня — сестра Раскольникова.",
+          "evidence": [
+            [
+              "student",
+              "dunya_sister"
+            ]
+          ]
+        },
+        {
+          "id": "raskolnikov_sonya_acquaintance",
+          "kind": "relation",
+          "subject": "raskolnikov",
+          "target": "sonya",
+          "text": "Раскольников и Соня знакомы. Он впервые увидел её за день до того, как она пришла к нему.",
+          "evidence": [
+            [
+              "sonya_meets_raskolnikov"
+            ]
+          ]
+        },
+        {
+          "id": "raskolnikov_sonya_love",
+          "kind": "relation",
+          "subject": "raskolnikov",
+          "target": "sonya",
+          "text": "К финалу романа Раскольников и Соня любят друг друга.",
+          "evidence": [
+            [
+              "raskolnikov_at_river",
+              "sonya_at_river",
+              "love"
             ]
           ]
         }

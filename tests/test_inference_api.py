@@ -1,15 +1,17 @@
 import unittest
+from unittest.mock import patch
 
 from fastapi.testclient import TestClient
 
-from intuition.api import app
+from intuition.api import DEFAULT_CATALOG, app
 
 
 class InferenceTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.client = TestClient(app)
-        cls.client.__enter__()
+        with patch.dict("os.environ", {"INTUITION_CATALOG": str(DEFAULT_CATALOG)}):
+            cls.client.__enter__()
         cls.addClassCleanup(cls.client.__exit__, None, None, None)
         cls.books = {book["id"]: book for book in cls.client.get("/v1/books").json()["books"]}
 
@@ -92,6 +94,28 @@ class InferenceTests(unittest.TestCase):
         result = self.ask(scope, "Кто встретил Раскольникова в тот день?")
         self.assertEqual(result["status"], "insufficient_context")
         self.assertEqual(result["facts"], [])
+
+    def test_identity_does_not_include_incidental_relationships(self):
+        scope = self.scope("crime", 1)
+        identity = self.ask(scope, "Кто такой Раскольников?")
+        self.assertEqual([fact["id"] for fact in identity["facts"]], ["raskolnikov_student"])
+        overview = self.ask(scope, "Что известно о Раскольникове?")
+        self.assertIn("pledge", {fact["id"] for fact in overview["facts"]})
+
+    def test_natural_pair_question_obeys_the_reading_position(self):
+        question = "Раскольников и Соня друг другу кто?"
+        self.assertEqual(self.ask(self.scope("crime", 2), question)["facts"], [])
+        middle = self.ask(self.scope("crime", 18), question)
+        final = self.ask(self.scope("crime", 41), question)
+        self.assertEqual(
+            {fact["id"] for fact in middle["facts"]}, {"raskolnikov_sonya_acquaintance"}
+        )
+        self.assertIn("raskolnikov_sonya_love", {fact["id"] for fact in final["facts"]})
+
+    def test_specific_question_uses_related_evidence(self):
+        result = self.ask(self.scope("crime", 1), "Где жил Раскольников?")
+        self.assertEqual(result["status"], "related_evidence")
+        self.assertEqual([fact["id"] for fact in result["facts"]], ["raskolnikov_rented_room"])
 
     def test_revision_position_and_payload_are_checked(self):
         valid = self.scope("crime", 1)

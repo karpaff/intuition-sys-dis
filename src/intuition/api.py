@@ -15,6 +15,7 @@ from intuition.catalog import SHA256, Catalog, project
 from intuition.inference import about, label, predict, serialize_fact
 
 DEFAULT_CATALOG = Path(__file__).resolve().parents[2] / "data/inference/catalog.json"
+FULL_CATALOG = DEFAULT_CATALOG.parents[1] / "raw/catalog.full.json.gz"
 
 
 class Input(BaseModel):
@@ -45,7 +46,8 @@ class Ask(Scope):
 
 @asynccontextmanager
 async def lifespan(app: FastAPI) -> AsyncIterator[None]:
-    app.state.catalog = Catalog.load(Path(environ.get("INTUITION_CATALOG", str(DEFAULT_CATALOG))))
+    default = FULL_CATALOG if FULL_CATALOG.is_file() else DEFAULT_CATALOG
+    app.state.catalog = Catalog.load(Path(environ.get("INTUITION_CATALOG", str(default))))
     yield
 
 
@@ -126,5 +128,9 @@ async def graph(request: Request, scope: Scope):
     _, people, facts = visible_book(request, scope)
     return {
         "nodes": [label(person, people) for person in people],
-        "edges": [serialize_fact(item) for item in facts if item[0].kind == "relation"],
+        "edges": [
+            serialize_fact(item)
+            for item in facts
+            if item[0].kind == "relation" and not item[0].extractive
+        ],
     }

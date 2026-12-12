@@ -1,11 +1,12 @@
 """The immutable snapshot shared by chat, character cards and the graph."""
 
+import gzip
 from pathlib import Path
 from typing import Literal
 
 from pydantic import BaseModel, Field, model_validator
 
-Kind = Literal["trait", "occupation", "age", "event", "relation"]
+Kind = Literal["identity", "trait", "occupation", "age", "event", "relation"]
 SHA256 = r"^[0-9a-f]{64}$"
 
 
@@ -35,6 +36,8 @@ class Fact(BaseModel):
     target: str | None = None
     text: str = Field(min_length=1)
     evidence: list[list[str]] = Field(min_length=1)
+    topics: list[str] = Field(default_factory=list)
+    extractive: bool = False
 
 
 class Book(BaseModel):
@@ -83,7 +86,8 @@ class Catalog(BaseModel):
 
     @classmethod
     def load(cls, path: Path):
-        return cls.model_validate_json(path.read_bytes())
+        data = gzip.decompress(path.read_bytes()) if path.suffix == ".gz" else path.read_bytes()
+        return cls.model_validate_json(data)
 
 
 def project(book: Book, cutoff: tuple[int, int] | None):

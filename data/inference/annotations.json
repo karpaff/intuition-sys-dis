@@ -53,6 +53,8 @@
   "crime": {
     "sources": {
       "student": [1, 11, "Раскольников, студент, был у вас назад тому месяц"],
+      "raskolnikov_room": [1, 1, "один молодой человек вышел из своей каморки, которую нанимал от жильцов в С-м переулке"],
+      "dunya_sister": [3, 40, "Люби Дуню, свою сестру, Родя"],
       "alyona": [1, 23, "Много ль за часы-то, Алена Ивановна?"],
       "pledge": [1, 32, "А всего, стало быть, тридцать пять. Приходится же вам теперь всего получить за часы ваши рубль пятнадцать копеек."],
       "marmeladov": [2, 4, "Мармеладов – такая фамилия; титулярный советник."],
@@ -61,7 +63,11 @@
       "sonya": [2, 23, "Воспитания, как и представить можете, Соня не получила."],
       "lessons": [2, 23, "Пробовал я с ней, года четыре тому, географию и всемирную историю проходить"],
       "sofia": [2, 25, "дочь моя, Софья Семеновна"],
-      "katerina_age": [2, 48, "Раскольникову она показалась лет тридцати"]
+      "katerina_age": [2, 48, "Раскольникову она показалась лет тридцати"],
+      "sonya_meets_raskolnikov": [18, 1, "Раскольников не узнал ее с первого взгляда. Это была Софья Семеновна Мармеладова. Вчера видел он ее в первый раз"],
+      "raskolnikov_at_river": [41, 22, "Раскольников вышел из сарая на самый берег"],
+      "sonya_at_river": [41, 23, "Вдруг подле него очутилась Соня."],
+      "love": [41, 26, "Их воскресила любовь, сердце одного заключало бесконечные источники жизни для сердца другого."]
     },
     "people": {
       "raskolnikov": [
@@ -76,6 +82,9 @@
       "katerina": [
         {"text": "Катерина Ивановна", "forms": ["Катерины Ивановны", "Катерину Ивановну", "Катерине Ивановне"], "source": "katerina"}
       ],
+      "crime:3:5413": [
+        {"text": "Дуня", "source": "dunya_sister"}
+      ],
       "sonya": [
         {"text": "Соня", "forms": ["Соне", "Сони", "Соню", "Соней"], "source": "sonya"},
         {"text": "Софья Семёновна", "forms": ["Софью Семёновну", "Софьи Семёновны"], "source": "sofia"}
@@ -83,13 +92,17 @@
     },
     "facts": [
       {"id": "raskolnikov_student", "kind": "occupation", "subject": "raskolnikov", "text": "Раскольников представляется студентом.", "evidence": [["student"]]},
+      {"id": "raskolnikov_rented_room", "kind": "trait", "subject": "raskolnikov", "text": "В начале романа Раскольников снимает каморку в С-м переулке.", "topics": ["жильё", "квартира", "адрес"], "evidence": [["raskolnikov_room", "student"]]},
       {"id": "alyona_occupation", "kind": "occupation", "subject": "alyona", "text": "Алёна Ивановна выдаёт деньги под залог.", "evidence": [["alyona", "pledge"]]},
       {"id": "pledge", "kind": "relation", "subject": "alyona", "target": "raskolnikov", "text": "Алёна Ивановна даёт Раскольникову деньги под залог часов.", "evidence": [["student", "alyona", "pledge"]]},
       {"id": "marmeladov_rank", "kind": "occupation", "subject": "marmeladov", "text": "Мармеладов называет свой чин — титулярный советник.", "evidence": [["marmeladov"]]},
       {"id": "marmeladov_marriage", "kind": "relation", "subject": "marmeladov", "target": "katerina", "text": "Катерина Ивановна — супруга Мармеладова.", "evidence": [["marmeladov", "katerina"]]},
       {"id": "sonya_parent", "kind": "relation", "subject": "marmeladov", "target": "sonya", "text": "Мармеладов — отец Сони.", "evidence": [["marmeladov", "daughter", "sonya"], ["marmeladov", "sofia"]]},
       {"id": "sonya_lessons", "kind": "relation", "subject": "marmeladov", "target": "sonya", "text": "Мармеладов занимался с Соней географией и всемирной историей.", "evidence": [["marmeladov", "sonya", "lessons"]]},
-      {"id": "katerina_age", "kind": "age", "subject": "katerina", "text": "Раскольникову кажется, что Катерине Ивановне около тридцати лет.", "evidence": [["katerina", "katerina_age"]]}
+      {"id": "katerina_age", "kind": "age", "subject": "katerina", "text": "Раскольникову кажется, что Катерине Ивановне около тридцати лет.", "evidence": [["katerina", "katerina_age"]]},
+      {"id": "dunya_is_sister", "kind": "relation", "subject": "crime:3:5413", "target": "raskolnikov", "text": "Дуня — сестра Раскольникова.", "evidence": [["student", "dunya_sister"]]},
+      {"id": "raskolnikov_sonya_acquaintance", "kind": "relation", "subject": "raskolnikov", "target": "sonya", "text": "Раскольников и Соня знакомы. Он впервые увидел её за день до того, как она пришла к нему.", "evidence": [["sonya_meets_raskolnikov"]]},
+      {"id": "raskolnikov_sonya_love", "kind": "relation", "subject": "raskolnikov", "target": "sonya", "text": "К финалу романа Раскольников и Соня любят друг друга.", "evidence": [["raskolnikov_at_river", "sonya_at_river", "love"]]}
     ]
   }
 }
