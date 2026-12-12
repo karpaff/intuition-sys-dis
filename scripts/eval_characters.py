@@ -24,9 +24,16 @@ from character_extract import (
 )
 
 GOLD = ROOT / "data/eval/extraction.json"
+HOLDOUT_GOLD = ROOT / "data/eval/extraction_holdout.json"
 DEFAULT_OUT = ROOT / "data/raw/extraction"
 CONFIGS = {"epub_3000": (3000, 1), "epub_6000": (6000, 1)}
 SYMMETRIC = {"sibling_of", "spouse_of"}
+
+
+def load_gold(split):
+    if split == "holdout":
+        return read_json(HOLDOUT_GOLD), HOLDOUT_GOLD
+    return read_json(GOLD)["splits"][split], GOLD
 
 
 def alias_key(name):
@@ -169,7 +176,7 @@ def score(records, gold):
     }
 
 
-def run(client, key, gold, out, model_key):
+def run(client, key, gold, out, model_key, *, retry_truncated=False):
     chapters = chapter_blocks(gold["book"], gold["chapters"])
     for s, p, o, refs in gold["claims"]:
         if s not in gold["characters"] or (p in RELATIONS and o not in gold["characters"]):
@@ -186,7 +193,9 @@ def run(client, key, gold, out, model_key):
             for chapter in chapters.values()
             for pack in windows(chapter, limit, overlap)
         )
-    records, usage, manifest = extract(client, packs, out / "cache", f"{model_key}:{key}")
+    records, usage, manifest = extract(
+        client, packs, out / "cache", f"{model_key}:{key}", retry_truncated=retry_truncated
+    )
     if not manifest:
         raise ValueError(f"No inputs for {key}")
     metrics, errors = score(records, gold)
@@ -206,17 +215,18 @@ def write_json(path, data):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("split", choices=["dev", "test"])
+    parser.add_argument("split", choices=["dev", "test", "holdout"])
     parser.add_argument("--out", type=Path, default=DEFAULT_OUT)
     args = parser.parse_args()
     try:
         client = YandexChat(os.environ["YANDEX_FOLDER_ID"], os.environ["YANDEX_API_KEY"])
     except KeyError as error:
         parser.error(f"set the {error.args[0]} environment variable for Yandex AI Studio")
+    gold, gold_path = load_gold(args.split)
     config = {
         "provider": "yandex_openai",
         "model": MODEL,
-        "gold_sha256": digest(GOLD.read_bytes()),
+        "gold_sha256": digest(gold_path.read_bytes()),
         "implementation_sha256": digest(
             Path(__file__).read_bytes()
             + Path(__file__).with_name("character_extract.py").read_bytes()
@@ -225,18 +235,23 @@ def main():
         "max_output_tokens": MAX_OUTPUT,
     }
     args.out.mkdir(parents=True, exist_ok=True)
-    gold = read_json(GOLD)["splits"][args.split]
     decision_path = args.out / "selection.json"
 
     if args.split == "dev":
         configs = ["website", *CONFIGS]
+    elif args.split == "holdout":
+        configs = ["website", "epub_6000"]
+        config["retry_truncated"] = True
     else:
         decision = read_json(decision_path)
         if decision["configuration"] != config:
             raise ValueError("Test requires exactly the frozen development configuration")
         configs = ["website", decision["selected"]]
     key = f"{MODEL}:{config['implementation_sha256'][:12]}"
-    results = {k: run(client, k, gold, args.out, key) for k in configs}
+    results = {
+        k: run(client, k, gold, args.out, key, retry_truncated=args.split == "holdout")
+        for k in configs
+    }
     model_versions = {call["model"] for run in results.values() for call in run["manifest"]}
     if len(model_versions) != 1:
         raise ValueError("Provider switched model versions during the run")

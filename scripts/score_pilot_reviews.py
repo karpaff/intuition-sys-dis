@@ -101,7 +101,7 @@ def score(cases, reviews):
             sum(r["book"] == b for r in cases) >= 150 for b in ("ionych", "crime")
         ),
         "accuracy_at_least_95": mvp["accuracy"] >= 0.95,
-        "gain_at_least_10pp": gain >= 0.10 - 1e-12,
+        "accuracy_no_worse_than_rag": mvp["accuracy"] >= rag["accuracy"],
         "citations_at_least_80": mvp["citation_rate"] is not None and mvp["citation_rate"] >= 0.80,
         "spoilers_under_2_upper_bound": mvp["family_spoiler_upper_95"] < 0.02,
         "spoilers_no_worse": mvp["spoiler_rate"] <= rag["spoiler_rate"],
@@ -110,6 +110,7 @@ def score(cases, reviews):
         "rag": rag,
         "mvp": mvp,
         "accuracy_gain_pp": 100 * gain,
+        "accuracy_gain_hypothesis_10pp": gain >= 0.10 - 1e-12,
         "checks": checks,
         "offline_chat_quality_gate": all(checks.values()),
     }

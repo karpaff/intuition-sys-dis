@@ -20,10 +20,11 @@ from character_extract import (
     read_json,
     windows,
 )
-from eval_characters import GOLD, claim_key, scores, write_json
+from eval_characters import GOLD, claim_key, load_gold, scores, write_json
 from ner_characters import eval_aliases
 
 CATALOGUE = ROOT / "reports/ner_catalogue/evaluation_catalogue.jsonl"
+HOLDOUT_CATALOGUE = ROOT / "data/eval/pilot/pack/crime_ner_catalogue.jsonl"
 RESULTS = ROOT / "data/raw/ner_relations"
 SYSTEM = """Извлеки только связи персонажей, которые следуют из текста окна.
 Используй ID из списка героев для обоих участников. Варианты имени помогают
@@ -212,12 +213,15 @@ def score_relations(records, catalogue, gold):
     }
 
 
-def run(client, gold, out):
+def load_catalogue(book, path):
+    rows = (json.loads(line) for line in path.read_text().splitlines())
+    return {row["id"]: row for row in rows if row.get("book", book) == book}
+
+
+def run(client, gold, out, *, catalogue_path=CATALOGUE, gold_path=GOLD):
     chapters = chapter_blocks(gold["book"], gold["chapters"])
-    rows = [json.loads(line) for line in CATALOGUE.read_text().splitlines()]
-    catalogue = {
-        f"p{i}": row for i, row in enumerate((r for r in rows if r["book"] == gold["book"]), 1)
-    }
+    rows = load_catalogue(gold["book"], catalogue_path).values()
+    catalogue = {f"p{i}": row for i, row in enumerate(rows, 1)}
     if not catalogue:
         raise ValueError(f"No frozen NER catalogue for {gold['book']}")
     cache = out / "cache"
@@ -237,8 +241,8 @@ def run(client, gold, out):
         "book": gold["book"],
         "chapters": gold["chapters"],
         "model": MODEL,
-        "catalogue_sha256": digest(CATALOGUE.read_bytes()),
-        "gold_sha256": digest(GOLD.read_bytes()),
+        "catalogue_sha256": digest(catalogue_path.read_bytes()),
+        "gold_sha256": digest(gold_path.read_bytes()),
         "calls": calls,
         "rejected": rejected,
         **score_relations(records, catalogue, gold),
@@ -247,15 +251,16 @@ def run(client, gold, out):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("split", choices=["dev", "test"])
+    parser.add_argument("split", choices=["dev", "test", "holdout"])
     parser.add_argument("--out", type=Path, default=RESULTS)
     args = parser.parse_args()
     try:
         client = YandexChat(os.environ["YANDEX_FOLDER_ID"], os.environ["YANDEX_API_KEY"])
     except KeyError as error:
         parser.error(f"set the {error.args[0]} environment variable for Yandex AI Studio")
-    gold = read_json(GOLD)["splits"][args.split]
-    result = run(client, gold, args.out)
+    gold, gold_path = load_gold(args.split)
+    catalogue_path = HOLDOUT_CATALOGUE if args.split == "holdout" else CATALOGUE
+    result = run(client, gold, args.out, catalogue_path=catalogue_path, gold_path=gold_path)
     write_json(args.out / f"{args.split}.json", result)
     print(result["metrics"], flush=True)
 

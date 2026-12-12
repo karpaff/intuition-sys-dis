@@ -1,12 +1,43 @@
 """Regression tests for evidence coordinates and grouped claim scoring."""
 
 import unittest
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from unittest.mock import patch
 
-from character_extract import Block, windows
+from character_extract import Block, extract, windows
 from eval_characters import score
 
 
 class EvidenceTests(unittest.TestCase):
+    def test_truncated_window_retries_once_and_keeps_call_cost_and_coordinates(self):
+        tokens = {"prompt_tokens": 8, "completion_tokens": 5}
+        success = {
+            "finish": "stop",
+            "tokens": tokens,
+            "model": "test",
+            "seconds": 0,
+            "retries": 0,
+            "result": {
+                "characters": [{"name": "Анна", "aliases": [], "blocks": [1]}],
+                "claims": [],
+            },
+        }
+        truncated = {**success, "finish": "length", "result": None}
+        with TemporaryDirectory() as cache:
+            window = [Block("АннаБорис", 1, 2, 10, 19)]
+            responses = [truncated, success, truncated]
+            with patch("character_extract.infer", side_effect=responses) as request:
+                records, usage, calls = extract(
+                    None, [("epub", window)], Path(cache), "test", retry_truncated=True
+                )
+            self.assertEqual(request.call_count, 3)
+            self.assertEqual(usage["completion_tokens"], 15)
+            self.assertEqual(usage["length"], 2)
+            self.assertEqual(records[0]["evidence_options"], [[(1, 2, 10, 15)]])
+            self.assertEqual([c["blocks"] for c in calls[1:]], [[[1, 2, 10, 15]], [[1, 2, 15, 19]]])
+            self.assertTrue(all(c["retry_of"] == calls[0]["sha256_request"] for c in calls[1:]))
+
     def test_rendered_website_block_keeps_original_quote_span(self):
         block = Block("A long editorial lead. Quote: abc.", 2, 3, 120, 123)
         [[prepared]] = list(windows([block], 120, 0))

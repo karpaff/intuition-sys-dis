@@ -380,10 +380,8 @@ def merge(records):
     return list(merged.values())
 
 
-def extract(client, packs, cache: Path, run_key):
-    cache.mkdir(parents=True, exist_ok=True)
-    records, usage, manifest = [], defaultdict(int), []
-    for index, (source, blocks) in enumerate(packs, 1):
+def extraction_attempts(client, packs, cache, run_key, retry_truncated):
+    def call(source, blocks):
         body = make_request(blocks, source)
         coordinates = [b.evidence() for b in blocks]
         content = json.dumps([MODEL, run_key, source, coordinates, body], ensure_ascii=False)
@@ -396,6 +394,35 @@ def extract(client, packs, cache: Path, run_key):
             temp = path.with_suffix(".tmp")
             temp.write_text(json.dumps(entry, ensure_ascii=False), encoding="utf-8")
             temp.replace(path)
+        return entry, request_hash, coordinates
+
+    for source, blocks in packs:
+        entry, request_hash, coordinates = call(source, blocks)
+        yield source, blocks, entry, request_hash, coordinates, None
+        if not retry_truncated or entry["finish"] != "length":
+            continue
+        if source == "epub":
+            size = sum(len(block.text) for block in blocks)
+            if size <= 1:
+                continue
+            smaller = windows(blocks, (size + 1) // 2, 0)
+        else:
+            if len(blocks) < 2:
+                continue
+            middle = len(blocks) // 2
+            smaller = (blocks[:middle], blocks[middle:])
+        for part in smaller:
+            response, retry_hash, spans = call(source, part)
+            yield source, part, response, retry_hash, spans, request_hash
+
+
+def extract(client, packs, cache: Path, run_key, *, retry_truncated=False):
+    cache.mkdir(parents=True, exist_ok=True)
+    records, usage, manifest = [], defaultdict(int), []
+    attempts = extraction_attempts(client, packs, cache, run_key, retry_truncated)
+    for index, (source, blocks, entry, request_hash, coordinates, retry_of) in enumerate(
+        attempts, 1
+    ):
         tokens = entry["tokens"]
         usage["calls"] += 1
         usage["retries"] += entry["retries"]
@@ -427,6 +454,8 @@ def extract(client, packs, cache: Path, run_key):
                 "retries": entry["retries"],
             }
         )
+        if retry_of is not None:
+            manifest[-1]["retry_of"] = retry_of
         print(
             f"{run_key} #{index}: {tokens['prompt_tokens']}+{tokens['completion_tokens']}"
             f" {entry['finish']}",

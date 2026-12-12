@@ -18,8 +18,15 @@ from character_extract import (
     object_schema,
     read_json,
 )
-from eval_characters import GOLD, SYMMETRIC, claim_key, write_json
-from ner_relations import CATALOGUE, ROOT, available_people, score_relations
+from eval_characters import SYMMETRIC, claim_key, load_gold, write_json
+from ner_relations import (
+    CATALOGUE,
+    HOLDOUT_CATALOGUE,
+    ROOT,
+    available_people,
+    load_catalogue,
+    score_relations,
+)
 
 PROPOSALS = ROOT / "reports/ner_relations/results.json"
 RESULTS = ROOT / "data/raw/ner_verification"
@@ -134,21 +141,21 @@ def resolve_verdict(proposal, checks):
     return "reject", None, []
 
 
-def verify(client, split, out):
-    baseline = read_json(PROPOSALS)[split]
-    gold = read_json(GOLD)["splits"][split]
+def verify(client, split, out, proposals=None):
+    baseline = read_json(PROPOSALS)[split] if proposals is None else read_json(proposals)
+    gold, gold_path = load_gold(split)
+    catalogue_path = HOLDOUT_CATALOGUE if split == "holdout" else CATALOGUE
     if (baseline["book"], baseline["chapters"], baseline["model"]) != (
         gold["book"],
         gold["chapters"],
         MODEL,
     ):
         raise ValueError("The stored proposals use a different book, scope or model")
-    if baseline["gold_sha256"] != digest(GOLD.read_bytes()):
+    if baseline["gold_sha256"] != digest(gold_path.read_bytes()):
         raise ValueError("The gold dataset changed since proposing relations")
-    if baseline["catalogue_sha256"] != digest(CATALOGUE.read_bytes()):
+    if baseline["catalogue_sha256"] != digest(catalogue_path.read_bytes()):
         raise ValueError("The NER catalogue changed since proposing relations")
-    rows = [json.loads(line) for line in CATALOGUE.read_text().splitlines()]
-    catalogue = {c["id"]: c for c in rows if c["book"] == gold["book"]}
+    catalogue = load_catalogue(gold["book"], catalogue_path)
     chapters = chapter_blocks(gold["book"], gold["chapters"])
     cache = out / "cache"
     cache.mkdir(parents=True, exist_ok=True)
@@ -190,7 +197,7 @@ def verify(client, split, out):
         "book": gold["book"],
         "chapters": gold["chapters"],
         "model": MODEL,
-        "proposal_sha256": digest(PROPOSALS.read_bytes()),
+        "proposal_sha256": digest((proposals or PROPOSALS).read_bytes()),
         "catalogue_sha256": baseline["catalogue_sha256"],
         "gold_sha256": baseline["gold_sha256"],
         "before": baseline["metrics"],
@@ -203,14 +210,17 @@ def verify(client, split, out):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("split", choices=["dev", "test"])
+    parser.add_argument("split", choices=["dev", "test", "holdout"])
     parser.add_argument("--out", type=Path, default=RESULTS)
+    parser.add_argument("--proposals", type=Path, help="Results for a single split")
     args = parser.parse_args()
+    if args.split == "holdout" and args.proposals is None:
+        parser.error("holdout requires --proposals from the holdout relation extraction run")
     try:
         client = YandexChat(os.environ["YANDEX_FOLDER_ID"], os.environ["YANDEX_API_KEY"])
     except KeyError as error:
         parser.error(f"set the {error.args[0]} environment variable for Yandex AI Studio")
-    result = verify(client, args.split, args.out)
+    result = verify(client, args.split, args.out, args.proposals)
     write_json(args.out / f"{args.split}.json", result)
     print(result["metrics"], flush=True)
 

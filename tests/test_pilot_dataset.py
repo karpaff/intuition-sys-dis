@@ -84,5 +84,13 @@ class PilotChecks(unittest.TestCase):
         result = score(cases, rows)
         self.assertFalse(result["offline_chat_quality_gate"])
         self.assertEqual(result["accuracy_gain_pp"], 100)
+        self.assertTrue(result["accuracy_gain_hypothesis_10pp"])
+        rows[0]["correct"] = True
+        result = score(cases, rows)
+        self.assertTrue(result["checks"]["accuracy_no_worse_than_rag"])
+        self.assertFalse(result["accuracy_gain_hypothesis_10pp"])
+        rows[1]["correct"] = False
+        result = score(cases, rows)
+        self.assertFalse(result["checks"]["accuracy_no_worse_than_rag"])
         with self.assertRaisesRegex(ValueError, "Paired reviews missing"):
             score(cases, rows[:1])
