@@ -72,7 +72,8 @@
 
 - [Дизайн-документ](docs/ml_system_design_doc.md) и [раздел «Внедрение»](docs/ml_system_design_doc.md#4-внедрение).
 - [EDA двух EPUB](reports/eda/README.md) и [эксперименты с извлечением](reports/models/README.md).
-- [Замеры инференса](reports/inference/load-test.json).
+- [Качество инференса на 300 сценариях](reports/inference/quality-eval.md) и
+  [замеры нагрузки](reports/inference/load-test-expanded.json).
 
 ```text
 docs/                # Дизайн-документ и схемы
