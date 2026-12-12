@@ -277,12 +277,39 @@ def save(path, value):
 
 def save_index(catalog):
     for book in catalog["books"].values():
+        book.pop("passages", None)
         for source in book["sources"].values():
             del source["quote"]
         for fact in book["facts"]:
             if fact.get("extractive"):
                 del fact["text"]
     save(INDEX, catalog)
+
+
+def book_passages(chapters):
+    for chapter in chapters.values():
+        for block in chapter:
+            start = 0
+            while start < len(block.text):
+                end = min(start + 620, len(block.text))
+                if end < len(block.text):
+                    boundary = block.text.rfind(" ", start + 310, end)
+                    if boundary != -1:
+                        end = boundary
+                quote = block.text[start:end].strip()
+                if quote:
+                    offset = (
+                        start + len(block.text[start:end]) - len(block.text[start:end].lstrip())
+                    )
+                    yield {
+                        "chapter": block.chapter,
+                        "paragraph": block.paragraph,
+                        "start": block.start + offset,
+                        "end": block.start + offset + len(quote),
+                        "reveal_offset": block.end,
+                        "quote": quote,
+                    }
+                start = end
 
 
 def from_index():
@@ -292,6 +319,7 @@ def from_index():
         if book["edition_sha256"] != editions[key]:
             raise ValueError(f"Index refers to a different EPUB revision: {key}")
         chapters = chapter_blocks(key, range(1, len(book["chapters"]) + 1))
+        book["passages"] = list(book_passages(chapters))
         for source in book["sources"].values():
             block = chapters[source["chapter"]][source["paragraph"] - 1]
             if not block.start <= source["start"] < source["end"] <= block.end:
@@ -326,6 +354,9 @@ def main():
     usage = {
         key: extract_book(client, key, book, args.workers) for key, book in catalog["books"].items()
     }
+    for key, book in catalog["books"].items():
+        chapters = chapter_blocks(key, range(1, len(book["chapters"]) + 1))
+        book["passages"] = list(book_passages(chapters))
     save(args.output, catalog)
     save_index(catalog)
     print(json.dumps(usage, ensure_ascii=False), flush=True)

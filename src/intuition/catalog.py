@@ -47,20 +47,22 @@ class Book(BaseModel):
     sources: dict[str, Source]
     people: dict[str, list[Name]]
     facts: list[Fact]
+    passages: list[Source] = Field(default_factory=list)
 
     @model_validator(mode="after")
     def verify_snapshot(self):
         if min(self.chapters) <= 0:
             raise ValueError("chapter lengths must be positive")
-        for ref, source in self.sources.items():
+        for source in (*self.sources.values(), *self.passages):
             if source.chapter > len(self.chapters) or not (
-                source.start
+                0
+                <= source.start
                 < source.end
                 <= source.reveal_offset
                 <= self.chapters[source.chapter - 1]
                 and source.end - source.start == len(source.quote)
             ):
-                raise ValueError(f"invalid source span: {ref}")
+                raise ValueError(f"invalid source span: {source.chapter}:{source.start}")
         for person, names in self.people.items():
             if not names or any(name.source not in self.sources for name in names):
                 raise ValueError(f"missing name evidence: {person}")

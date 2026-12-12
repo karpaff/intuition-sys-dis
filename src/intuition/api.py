@@ -13,6 +13,7 @@ from pydantic import BaseModel, ConfigDict, Field
 
 from intuition.catalog import SHA256, Catalog, project
 from intuition.inference import about, label, predict, serialize_fact
+from intuition.retrieval import PassageIndex
 
 DEFAULT_CATALOG = Path(__file__).resolve().parents[2] / "data/inference/catalog.json"
 FULL_CATALOG = DEFAULT_CATALOG.parents[1] / "raw/catalog.full.json.gz"
@@ -48,6 +49,9 @@ class Ask(Scope):
 async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     default = FULL_CATALOG if FULL_CATALOG.is_file() else DEFAULT_CATALOG
     app.state.catalog = Catalog.load(Path(environ.get("INTUITION_CATALOG", str(default))))
+    app.state.passage_indexes = {
+        key: PassageIndex(book.passages) for key, book in app.state.catalog.books.items()
+    }
     yield
 
 
@@ -74,7 +78,11 @@ def visible_book(request: Request, scope: Scope):
     chapter, offset = scope.position.chapter, scope.position.offset
     if chapter > len(book.chapters) or offset > book.chapters[chapter - 1]:
         raise HTTPException(422, "invalid_reading_position")
-    return book, *project(book, (chapter, offset) if scope.antispoiler else None)
+    return book, *project(book, reveal_cutoff(scope))
+
+
+def reveal_cutoff(scope: Scope):
+    return (scope.position.chapter, scope.position.offset) if scope.antispoiler else None
 
 
 @app.get("/healthz")
@@ -105,7 +113,14 @@ async def books(request: Request):
 @app.post("/v1/ask")
 async def ask(request: Request, query: Ask):
     _, people, facts = visible_book(request, query)
-    return predict(query.question, query.dialog, people, facts)
+    return predict(
+        query.question,
+        query.dialog,
+        people,
+        facts,
+        request.app.state.passage_indexes[query.book_id],
+        reveal_cutoff(query),
+    )
 
 
 @app.post("/v1/characters/{character_id}")

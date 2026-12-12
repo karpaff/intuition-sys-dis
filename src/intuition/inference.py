@@ -1,88 +1,66 @@
 """Position-aware inference over the book catalogue."""
 
 import re
-from functools import lru_cache
+from itertools import groupby
 
-from pymorphy3 import MorphAnalyzer
+from intuition.language import MORPH, concepts, lemma, name_phrase, normalize, terms
 
 RELATION = re.compile(
-    r"\b(?:друг другу|приходит\w*ся|родство|родственники|связ\w*|отношен\w*|знаком\w*)\b"
+    r"\b(?:друг другу|приходит\w*ся|родство|родственники|"
+    r"какая связь|какие отношения|как связаны|кем доводится)\b"
 )
 KINSHIP = re.compile(r"\b(?:отец|мать|дочь|сын|сестра|брат|супруг\w*|жен[аеуы]|муж)\b")
 TIE = re.compile(
     r"\b(?:любов\w*|любит|знаком\w*|родств\w*|невест\w*|приятел\w*|"
     r"друзья|подруг\w*|кредитор\w*|должник\w*)\b"
 )
-FAMILY = re.compile(r"\b(?:родн\w*|родствен\w*|семь[яеи]|родств\w*)\b")
+FAMILY = re.compile(r"\b(?:кто в семье|кто входит в семью|кто из родных|кто родственники)\b")
 AGE = re.compile(r"\b(?:возраст|сколько лет|скольких лет)\b")
-OCCUPATION = re.compile(r"\b(?:профессия|профессии|кем работает|кем работал|чем занимается)\b")
+OCCUPATION = re.compile(
+    r"\b(?:профессия|профессии|кем работает|кем работал|зарабатывает на жизнь)\b"
+)
 PROFILE = re.compile(r"^(?:кто (?:такой|такая|такие|он|она|они)|напомни (?:мне )?кто)\b")
 OVERVIEW = re.compile(
     r"^(?:расскажи (?:мне )?(?:все )?(?:о|об|про)|что известно (?:о|об|про)|все факты)\b"
 )
 COREFERENCE = re.compile(r"\b(?:он|она|они|ему|ей|им|его|ее|нем|ней)\b")
-STOP = {
-    "кто",
-    "что",
-    "где",
-    "как",
-    "чем",
-    "его",
-    "зачем",
-    "почему",
-    "когда",
-    "кого",
-    "кому",
-    "какой",
-    "какая",
-    "такой",
-    "такое",
-    "такая",
-    "сколько",
-    "быть",
-    "есть",
-    "стать",
-    "факт",
-    "друг",
-    "рассказать",
-    "ответить",
-    "известно",
-    "этот",
-    "время",
-    "день",
-    "тогда",
-}
-MORPH = MorphAnalyzer()
 
 
-def normalize(text: str):
-    return " ".join(re.findall(r"[^\W_]+", text.casefold().replace("ё", "е")))
+def match_names(text, people):
+    words = tuple(normalize(text).split())
+    inflected = tuple(map(lemma, words))
+    spans = {}
+    for person, aliases in people.items():
+        for alias in aliases:
+            for form in (alias.text, *alias.forms):
+                literal = tuple(normalize(form).split())
+                if not any(len(word) >= 3 for word in literal):
+                    continue
+                normal = name_phrase(form)
+                for start in range(len(words) - len(literal) + 1):
+                    end = start + len(literal)
+                    exact = words[start:end] == literal
+                    if exact or inflected[start:end] == normal:
+                        candidates = spans.setdefault((start, end), {})
+                        candidates[person] = exact or candidates.get(person, False)
 
-
-@lru_cache(maxsize=8192)
-def lemma(word):
-    return MORPH.parse(word)[0].normal_form.replace("ё", "е")
-
-
-@lru_cache(maxsize=4096)
-def name_phrase(form):
-    return " ".join(lemma(word) for word in normalize(form).split())
-
-
-def resolve(text, people):
-    normalized = normalize(text)
-    query = f" {normalized} "
-    inflected = " " + " ".join(lemma(word) for word in normalized.split()) + " "
-    return [
-        person
-        for person, aliases in people.items()
-        if any(
-            f" {phrase} " in query or f" {name_phrase(form)} " in inflected
-            for alias in aliases
-            for form in (alias.text, *alias.forms)
-            if (phrase := normalize(form))
-        )
-    ]
+    used = set()
+    resolved = {}
+    ambiguous = set()
+    for (start, end), candidates in sorted(
+        spans.items(), key=lambda item: (item[0][0] - item[0][1], item[0][0])
+    ):
+        indices = set(range(start, end))
+        if indices & used:
+            continue
+        used.update(indices)
+        best = max(candidates.values())
+        matched = [person for person, exact in candidates.items() if exact == best]
+        if len(matched) == 1:
+            resolved.setdefault(matched[0], start)
+        else:
+            ambiguous.update(matched)
+    return sorted(resolved, key=resolved.__getitem__), sorted(ambiguous)
 
 
 def label(person, people):
@@ -98,25 +76,19 @@ def about(fact, person):
     return person in (fact.subject, fact.target)
 
 
-def terms(text):
-    return {lemma(word) for word in normalize(text).split() if len(word) >= 3} - STOP
-
-
-def related_passages(query, person, names, candidates):
+def related_facts(query, names, candidates):
     aliases = {
         term for alias in names for form in (alias.text, *alias.forms) for term in terms(form)
     }
-    keywords = terms(query) - aliases
-    if "жить" in keywords:
-        keywords |= {"жилье", "квартира", "каморка", "комната", "адрес"}
+    keywords = concepts(terms(query) - aliases)
     ranked = []
     for item in candidates:
         fact = item[0]
-        score = len(keywords & terms(" ".join([fact.text, *fact.topics])))
+        score = len(keywords & concepts(terms(" ".join([fact.text, *fact.topics]))))
         if score:
-            ranked.append((score, fact.subject == person, not fact.extractive, item))
-    ranked.sort(key=lambda row: row[:3], reverse=True)
-    return [item for _, _, _, item in ranked[:3]]
+            ranked.append((score, not fact.extractive, item))
+    ranked.sort(key=lambda row: row[:2], reverse=True)
+    return [item for _, _, item in ranked[:3]]
 
 
 def describe(candidates, person):
@@ -163,14 +135,14 @@ def select_facts(query, matches, available, people, relation, overview):
         status = "related_evidence" if output and output[0][0].extractive else "answered"
         return output, status
     if len(matches) != 1:
-        return [], "answered"
+        return [], "related_evidence"
     person = matches[0]
     candidates = [item for item in available if about(item[0], person)]
     if AGE.search(query) or OCCUPATION.search(query):
         kind = "age" if AGE.search(query) else "occupation"
         return [item for item in candidates if item[0].kind == kind][:3], "answered"
-    if PROFILE.search(query) or any(
-        query.removeprefix("кто ") == normalize(form)
+    if any(
+        name_phrase(PROFILE.sub("", query).removeprefix("кто ")) == name_phrase(form)
         for alias in people[person]
         for form in (alias.text, *alias.forms)
     ):
@@ -185,18 +157,26 @@ def select_facts(query, matches, available, people, relation, overview):
         ][:5], "answered"
     if relation:
         return [], "answered"
-    return related_passages(query, person, people[person], candidates), "related_evidence"
+    return [], "related_evidence"
 
 
-def predict(question, dialog, people, facts):
+def prospective(query):
+    for word in query.split():
+        parsed = MORPH.parse(word)[0].tag
+        if parsed.POS == "VERB":
+            return parsed.tense == "futr"
+    return False
+
+
+def predict(question, dialog, people, facts, passages, cutoff):
     query = normalize(question)
-    matches = resolve(query, people)
+    matches, ambiguous = match_names(query, people)
     relation = bool(RELATION.search(query))
     if COREFERENCE.search(query) and len(matches) < 2:
         for turn in reversed(dialog):
             if turn.role != "user":
                 continue
-            previous = resolve(turn.text, people)
+            previous, _ = match_names(turn.text, people)
             if previous:
                 if len(previous) == 1 and previous[0] not in matches:
                     matches.extend(previous)
@@ -204,6 +184,45 @@ def predict(question, dialog, people, facts):
 
     overview = bool(OVERVIEW.search(query))
     output, status = select_facts(query, matches, facts, people, relation, overview)
+    if not matches and ambiguous and (PROFILE.search(query) or overview):
+        return {
+            "status": "clarify",
+            "answer": "Уточните, о ком из персонажей вы спрашиваете.",
+            "characters": [label(person, people) for person in ambiguous],
+            "facts": [],
+        }
+    if (
+        not output
+        and not overview
+        and not (relation and "друг другу" in query)
+        and not (PROFILE.search(query) and not matches and len(query.split()) <= 3)
+        and not (cutoff is not None and prospective(query))
+    ):
+        excerpts = passages.retrieve(
+            query,
+            [people[person] for person in matches],
+            cutoff,
+            age=bool(AGE.search(query)),
+            relation=relation,
+        )
+        if excerpts:
+            paragraphs = groupby(excerpts, key=lambda source: (source.chapter, source.paragraph))
+            text = "\n\n".join(
+                " ".join(source.quote for source in group) for _, group in paragraphs
+            )
+            return {
+                "status": "related_evidence",
+                "answer": f"Фрагмент книги:\n\n«{text}»",
+                "characters": [],
+                "facts": [],
+                "passages": [source.model_dump() for source in excerpts],
+            }
+        if len(matches) == 1 and not relation:
+            person = matches[0]
+            output = related_facts(
+                query, people[person], [item for item in facts if about(item[0], person)]
+            )
+            status = "related_evidence"
     if output:
         primary = output[:3]
         answer = " ".join(fact.text for fact, _ in primary)
@@ -220,14 +239,9 @@ def predict(question, dialog, people, facts):
             "characters": [label(person, people) for person in chars],
             "facts": [serialize_fact(item) for item in output],
         }
-    clarify = (len(matches) > 1 and not relation) or (relation and len(matches) != 2)
     return {
-        "status": "clarify" if clarify else "insufficient_context",
-        "answer": (
-            "Уточните, о каких персонажах вы спрашиваете."
-            if clarify
-            else "В доступных фрагментах нет подтверждённого ответа."
-        ),
-        "characters": [label(person, people) for person in matches] if clarify else [],
+        "status": "insufficient_context",
+        "answer": "В доступных фрагментах нет подтверждённого ответа.",
+        "characters": [],
         "facts": [],
     }

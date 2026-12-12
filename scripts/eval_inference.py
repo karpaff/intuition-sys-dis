@@ -32,8 +32,9 @@ def post(connection, case, book):
     return {"id": case["id"], "http_status": response.status, **json.loads(response.read())}
 
 
-def reference_checks(row, cutoff, chapters):
+def reference_checks(row, cutoff, chapters, target):
     spans = [source for fact in row.get("facts", []) for source in fact["sources"]]
+    spans.extend(row.get("passages", []))
     valid = early = 0
     for source in spans:
         chapter = source["chapter"]
@@ -54,6 +55,19 @@ def reference_checks(row, cutoff, chapters):
         "total_citations": len(spans),
         "exact_and_in_paragraph": valid,
         "available_at_cutoff": early,
+        "covers_all_reference_spans": bool(target["evidence"])
+        and all(
+            any(
+                source["chapter"] == chapter and source["start"] <= start < end <= source["end"]
+                for source in spans
+            )
+            for chapter, _, start, end in target["evidence"]
+        ),
+        "overlaps_future_reference": any(
+            source["chapter"] == chapter and max(source["start"], start) < min(source["end"], end)
+            for source in spans
+            for chapter, _, start, end in target["future_evidence"]
+        ),
     }
 
 
@@ -81,7 +95,7 @@ def run(port, out):
                 if (book, position) != (target["book"], target["position"]):
                     raise ValueError(f"Pilot position differs from reference for {case['id']}")
                 result = post(connection, case, books[book])
-                result["checks"] = reference_checks(result, tuple(position), chapters[book])
+                result["checks"] = reference_checks(result, tuple(position), chapters[book], target)
                 counts[book, target["expected_behavior"], result.get("status")] += 1
                 checks.update(result["checks"])
                 http_statuses[result["http_status"]] += 1

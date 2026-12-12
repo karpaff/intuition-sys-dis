@@ -217,5 +217,87 @@
         "reason": "Фрагмент описывает переезд конторы, а не событие с Раскольниковым."
       }
     ]
+  },
+  "passage_retrieval": {
+    "metrics": {
+      "before": {
+        "n": 250,
+        "nonanswer": 142,
+        "some_ref": 37,
+        "all_ref": 18
+      },
+      "after": {
+        "n": 250,
+        "nonanswer": 29,
+        "some_ref": 144,
+        "all_ref": 130
+      },
+      "before_refused": {
+        "n": 142,
+        "nonanswer": 142,
+        "some_ref": 0,
+        "all_ref": 0
+      },
+      "after_refused": {
+        "n": 142,
+        "nonanswer": 28,
+        "some_ref": 70,
+        "all_ref": 64
+      }
+    },
+    "sample": [
+      "ionych-007-10",
+      "ionych-007-01",
+      "ionych-011-08",
+      "ionych-016-08",
+      "ionych-019-02",
+      "ionych-004-07",
+      "ionych-002-11",
+      "hand-31",
+      "ionych-011-02",
+      "ionych-001-03",
+      "ionych-006-03",
+      "ionych-008-11",
+      "crime-029-06",
+      "crime-018-01",
+      "crime-014-02",
+      "crime-026-01",
+      "crime-016-05",
+      "crime-009-05",
+      "crime-028-09",
+      "crime-022-10",
+      "hand-54",
+      "crime-035-03",
+      "crime-023-10",
+      "crime-035-13"
+    ],
+    "manual_review": {
+      "seed": 20969,
+      "cases_per_book": 12,
+      "correct_ids": [
+        "ionych-002-11",
+        "ionych-001-03",
+        "ionych-006-03",
+        "ionych-007-10",
+        "ionych-008-11",
+        "ionych-011-02",
+        "hand-54",
+        "crime-009-05",
+        "crime-018-01",
+        "crime-022-10",
+        "crime-028-09",
+        "crime-029-06",
+        "crime-035-13"
+      ]
+    },
+    "checks": {
+      "total_citations": 973,
+      "exact_and_in_paragraph": 973,
+      "available_at_cutoff": 973,
+      "covers_all_reference_spans": 130,
+      "overlaps_future_reference": 0
+    },
+    "http_200": 300,
+    "withhold_refusals": 18
   }
 }

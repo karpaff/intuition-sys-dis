@@ -4,6 +4,8 @@ from unittest.mock import patch
 from fastapi.testclient import TestClient
 
 from intuition.api import DEFAULT_CATALOG, app
+from intuition.catalog import Source
+from intuition.retrieval import PassageIndex
 
 
 class InferenceTests(unittest.TestCase):
@@ -116,6 +118,38 @@ class InferenceTests(unittest.TestCase):
         result = self.ask(self.scope("crime", 1), "Где жил Раскольников?")
         self.assertEqual(result["status"], "related_evidence")
         self.assertEqual([fact["id"] for fact in result["facts"]], ["raskolnikov_rented_room"])
+
+    def test_question_about_two_people_can_use_recent_passages(self):
+        question = "Что Вера Иосифовна ответила Старцеву о публикации произведений?"
+        passage = Source(
+            chapter=1,
+            paragraph=18,
+            start=5020,
+            end=5038,
+            reveal_offset=5132,
+            quote="я нигде не печатаю",
+        )
+        index = PassageIndex([passage])
+        with patch.dict(app.state.passage_indexes, {"ionych": index}):
+            early = self.ask(self.scope("ionych", 1, 5131), question)
+            self.assertEqual(early["status"], "insufficient_context")
+            visible = self.ask(self.scope("ionych", 1, 5132), question)
+            self.assertEqual(visible["status"], "related_evidence")
+            self.assertEqual(visible["passages"], [passage.model_dump()])
+            self.assertIn(passage.quote, visible["answer"])
+
+    def test_age_question_does_not_return_the_age_of_another_person(self):
+        passage = Source(
+            chapter=1,
+            paragraph=10,
+            start=3117,
+            end=3143,
+            reveal_offset=3573,
+            quote="восемнадцатилетнюю девушку",
+        )
+        with patch.dict(app.state.passage_indexes, {"ionych": PassageIndex([passage])}):
+            result = self.ask(self.scope("ionych", 1), "Сколько лет Семёну?")
+        self.assertEqual(result["status"], "insufficient_context")
 
     def test_revision_position_and_payload_are_checked(self):
         valid = self.scope("crime", 1)
