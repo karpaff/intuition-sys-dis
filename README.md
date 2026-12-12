@@ -156,6 +156,30 @@ docker run --rm -p 127.0.0.1:8000:8000 \
   -v "$PWD/data/raw/catalog.full.json.gz:/app/data/raw/catalog.full.json.gz:ro" intuition-characters
 ```
 
+### Резервный поиск по смыслу
+
+Если поиск по словам не нашёл подходящего фрагмента, локальный ранжировщик
+может оценить до трёх ближайших уже прочитанных отрывков. Для этого скачайте
+веса и задайте путь к папке модели при запуске API.
+
+```bash
+python -m pip install -r requirements-reranker.txt
+python - <<'PY'
+from huggingface_hub import snapshot_download
+
+snapshot_download(
+    "ARGA100/ru-reranker-modernbert-small",
+    revision="8d4ea05",
+    local_dir="data/raw/reranker",
+    allow_patterns=["config.json", "model.safetensors", "tokenizer.json", "tokenizer_config.json"],
+)
+PY
+INTUITION_RERANKER=data/raw/reranker python -m uvicorn intuition.api:app --app-dir src
+```
+
+Книги и вопросы обрабатываются локально. Без `INTUITION_RERANKER` действует
+поиск по словам и контексту сцены. [Описание модели](https://huggingface.co/ARGA100/ru-reranker-modernbert-small).
+
 ## Проверки
 
 ```bash

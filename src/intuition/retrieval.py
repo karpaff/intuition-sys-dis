@@ -4,6 +4,7 @@ import math
 import re
 from bisect import bisect_right
 from collections import Counter
+from itertools import groupby
 
 from intuition.language import concepts, terms
 
@@ -13,21 +14,51 @@ SCENE_QUESTION = re.compile(
     r"(?:что|как|где|куда|зачем|почему) (?:он|она|они|это|этот|эта|ему|ей|тот|та)\b"
     r")"
 )
+SCENE_REFERENCE = re.compile(
+    r"\b(?:в эт(?:от раз|ой сцене|ом разговоре)|только что|после случившегося|"
+    r"теперь|(?:в|из) этой комнат[ые]|(?:на|в) этот момент)\b"
+)
 AGE_EVIDENCE = re.compile(
     r"(?:\b(?:\d{1,3}|[а-яё]+(?:дцать|десят|сот|ь|и|а))\s+(?:лет|год(?:а|ов)?)\b|"
     r"\b[а-яё]+летн[а-яё]+\b)",
     re.IGNORECASE,
 )
-KINSHIP = concepts(
-    {"сын", "дочь", "отец", "мать", "мачеха", "падчерица", "сестра", "брат", "жена", "кузен"}
+RELATION_ROLES = concepts(
+    {
+        "сын",
+        "дочь",
+        "отец",
+        "мать",
+        "мачеха",
+        "падчерица",
+        "сестра",
+        "брат",
+        "жена",
+        "кузен",
+        "врач",
+        "приятель",
+        "друг",
+        "жених",
+        "невеста",
+        "лакей",
+        "кучер",
+    }
 )
+MIN_RECENT_RELEVANCE = -1.5
+
+
+def passage_text(excerpts):
+    paragraphs = groupby(excerpts, key=lambda source: (source.chapter, source.paragraph))
+    return "\n\n".join(" ".join(source.quote for source in group) for _, group in paragraphs)
 
 
 class PassageIndex:
-    def __init__(self, passages):
+    def __init__(self, passages, rerank=None):
+        self.rerank = rerank
         self.passages = sorted(passages, key=lambda source: (*source.position, source.start))
         self.positions = [source.position for source in self.passages]
         self.words = [concepts(terms(source.quote)) for source in self.passages]
+        self.paragraphs = [(source.chapter, source.paragraph) for source in self.passages]
         counts = Counter(word for words in self.words for word in words)
         self.idf = {
             word: 1 + math.log((len(self.words) + 1) / (frequency + 1))
@@ -48,61 +79,90 @@ class PassageIndex:
         keywords = concepts(terms(query)) - set().union(*names)
         if age:
             keywords -= {"год", "лет", "возраст"}
-        local_question = bool(SCENE_QUESTION.search(query))
-        if not (keywords or local_question or (age or relation) and names):
+        implicit_scene = bool(SCENE_QUESTION.search(query))
+        scene_question = implicit_scene or bool(SCENE_REFERENCE.search(query))
+        if not (keywords or implicit_scene or (age or relation) and names):
             return []
 
         chapter = self.passages[end - 1].chapter
         last_paragraph = self.passages[end - 1].paragraph
+        weights = {word: min(self.idf.get(word, 0), 5.0) for word in keywords}
         ranked = []
         for index in range(end):
             words = self.words[index]
             source = self.passages[index]
             overlap = keywords & words
-            subjects = sum(bool(words & aliases) for aliases in names)
             distance = last_paragraph - source.paragraph if source.chapter == chapter else None
-            near = distance is not None and distance <= 5
+            near = cutoff is not None and distance is not None and distance <= 8
+            earlier = self.words[index - 1] if index and self.adjacent(index - 1, index) else set()
+            later = (
+                self.words[index + 1]
+                if index + 1 < end and self.adjacent(index, index + 1)
+                else set()
+            )
+            context = words | earlier | later
+            subjects = sum(bool(context & aliases) for aliases in names)
             if age and (
                 not AGE_EVIDENCE.search(source.quote)
-                or not (names or overlap or (near and local_question))
+                or not (names or overlap or (near and implicit_scene))
                 or names
-                and not any(
-                    self.words[neighbor] & names[0]
-                    for neighbor in range(max(0, index - 1), min(end, index + 2))
-                    if self.passages[neighbor].chapter == source.chapter
-                )
+                and not subjects
             ):
                 continue
-            relation_evidence = relation and subjects == len(names) >= 2 and bool(words & KINSHIP)
+            relation_evidence = (
+                relation and subjects == len(names) >= 2 and bool(context & RELATION_ROLES)
+            )
+            indirect = (context & keywords) - overlap
             if not (
-                overlap or (near and local_question and not keywords) or age or relation_evidence
+                overlap
+                or (near and (indirect or (implicit_scene and not keywords)))
+                or age
+                or relation_evidence
             ):
                 continue
             if not near and names and not subjects and len(overlap) < 2 and not age:
                 continue
-            lexical = sum(min(self.idf[word], 5.0) for word in overlap)
-            # Narrative questions often refer to the ongoing scene. Outside it,
-            # the ranking depends on the words and the named characters.
-            locality = 4.5 / (1 + distance * 0.18) if near else 0.0
-            score = lexical / (1 + len(words) / 180) + 1.3 * subjects + locality
+            lexical = sum(weights[word] for word in overlap)
+            neighborhood = sum(weights[word] for word in indirect)
+            locality = (9 if scene_question else 7) / (1 + distance * 0.13) if near else 0.0
+            score = lexical / (1 + len(words) / 145) + 0.55 * neighborhood
+            score += 1.25 * subjects + locality
             if relation_evidence:
                 score += 3
             ranked.append((score, index))
-        if not ranked:
+        if ranked:
+            _, best = max(ranked)
+            first, last = self.bounds(best, end)
+        elif self.rerank and cutoff is not None and not age:
+            return self.search_recent(query, end, chapter)
+        else:
             return []
+        return self.passages[first:last]
 
-        _, best = max(ranked)
-        anchor = self.passages[best]
+    def search_recent(self, query, end, chapter):
+        windows = list(
+            dict.fromkeys(
+                self.bounds(index, end)
+                for index in range(end - 1, max(-1, end - 9), -3)
+                if self.passages[index].chapter == chapter
+            )
+        )
+        scores = self.rerank(
+            query, [passage_text(self.passages[first:last]) for first, last in windows]
+        )
+        score, (first, last) = max(zip(scores, windows, strict=True))
+        return self.passages[first:last] if score >= MIN_RECENT_RELEVANCE else []
+
+    def bounds(self, best, end):
         first = best
-        while first and first > best - 2:
-            earlier = self.passages[first - 1]
-            if earlier.chapter != anchor.chapter or earlier.paragraph < anchor.paragraph - 2:
-                break
+        while first > max(0, best - 2) and self.adjacent(first - 1, first):
             first -= 1
         last = best + 1
-        while last < min(end, best + 3):
-            later = self.passages[last]
-            if later.chapter != anchor.chapter or later.paragraph > anchor.paragraph + 2:
-                break
+        while last < min(end, best + 5) and self.adjacent(last - 1, last):
             last += 1
-        return self.passages[first:last]
+        return first, last
+
+    def adjacent(self, left, right):
+        chapter, paragraph = self.paragraphs[left]
+        next_chapter, next_paragraph = self.paragraphs[right]
+        return chapter == next_chapter and next_paragraph - paragraph <= 1

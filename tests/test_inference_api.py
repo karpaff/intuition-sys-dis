@@ -151,6 +151,42 @@ class InferenceTests(unittest.TestCase):
             result = self.ask(self.scope("ionych", 1), "Сколько лет Семёну?")
         self.assertEqual(result["status"], "insufficient_context")
 
+    def test_reranker_only_receives_passages_visible_at_the_reading_position(self):
+        first_quote = "– Вы печатаете свои произведения в журналах?"
+        first = Source(
+            chapter=1,
+            paragraph=17,
+            start=4913,
+            end=4913 + len(first_quote),
+            reveal_offset=4993,
+            quote=first_quote,
+        )
+        next_quote = "я нигде не печатаю"
+        future = Source(
+            chapter=1,
+            paragraph=18,
+            start=5020,
+            end=5020 + len(next_quote),
+            reveal_offset=5132,
+            quote=next_quote,
+        )
+        seen = []
+
+        def rank(_query, candidates):
+            seen.extend(candidates)
+            return [1.0] * len(candidates)
+
+        question = "Что она думает о рукописи?"
+        with patch.dict(app.state.passage_indexes, {"ionych": PassageIndex([first, future], rank)}):
+            result = self.ask(self.scope("ionych", 1, future.reveal_offset - 1), question)
+        self.assertEqual(seen, [first_quote])
+        self.assertEqual(result["passages"], [first.model_dump()])
+
+    def test_name_and_patronymic_keep_the_spelling_from_the_book(self):
+        result = self.ask(self.scope("ionych", 1), "Как зовут Старцева по имени и отчеству?")
+        self.assertEqual(result["answer"], "Дмитрий Ионыч.")
+        self.assertTrue(result["passages"])
+
     def test_revision_position_and_payload_are_checked(self):
         valid = self.scope("crime", 1)
         for body, status in [

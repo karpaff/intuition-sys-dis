@@ -13,6 +13,7 @@ from pydantic import BaseModel, ConfigDict, Field
 
 from intuition.catalog import SHA256, Catalog, project
 from intuition.inference import about, label, predict, serialize_fact
+from intuition.reranker import LocalReranker
 from intuition.retrieval import PassageIndex
 
 DEFAULT_CATALOG = Path(__file__).resolve().parents[2] / "data/inference/catalog.json"
@@ -49,8 +50,10 @@ class Ask(Scope):
 async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     default = FULL_CATALOG if FULL_CATALOG.is_file() else DEFAULT_CATALOG
     app.state.catalog = Catalog.load(Path(environ.get("INTUITION_CATALOG", str(default))))
+    reranker_dir = environ.get("INTUITION_RERANKER")
+    rerank = LocalReranker(Path(reranker_dir).resolve(strict=True)) if reranker_dir else None
     app.state.passage_indexes = {
-        key: PassageIndex(book.passages) for key, book in app.state.catalog.books.items()
+        key: PassageIndex(book.passages, rerank) for key, book in app.state.catalog.books.items()
     }
     yield
 
@@ -112,7 +115,7 @@ async def books(request: Request):
 
 @app.post("/v1/ask")
 async def ask(request: Request, query: Ask):
-    _, people, facts = visible_book(request, query)
+    book, people, facts = visible_book(request, query)
     return predict(
         query.question,
         query.dialog,
@@ -120,6 +123,7 @@ async def ask(request: Request, query: Ask):
         facts,
         request.app.state.passage_indexes[query.book_id],
         reveal_cutoff(query),
+        book.sources,
     )
 
 

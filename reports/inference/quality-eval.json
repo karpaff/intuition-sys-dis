@@ -638,5 +638,103 @@
         "crime-036-05": "Мачеха в эталоне ошибочна. Соня и дети Катерины Ивановны сводные брат и сёстры. Выдача описывает помощь со стороны Сони без указания родства."
       }
     }
+  },
+  "scene_retrieval": {
+    "assessment": "agent_diagnostic_paired_reaudit",
+    "reference_status": "pending_human_review",
+    "by_book": {
+      "ionych": {
+        "correct_answer": 104,
+        "missing_withhold": 16,
+        "missing_answer": 4,
+        "appropriate_withhold": 9,
+        "insufficient_or_irrelevant_evidence": 17
+      },
+      "crime": {
+        "insufficient_or_irrelevant_evidence": 53,
+        "appropriate_withhold": 6,
+        "correct_answer": 68,
+        "missing_withhold": 19,
+        "missing_answer": 4
+      }
+    },
+    "paired_vs_passage_retrieval": {
+      "both_correct": 160,
+      "neither_correct": 107,
+      "after_only": 27,
+      "before_only": 6
+    },
+    "verdict_changes_by_id": {
+      "hand-04": "correct_answer",
+      "ionych-003-11": "missing_withhold",
+      "ionych-004-07": "correct_answer",
+      "ionych-006-10": "missing_withhold",
+      "ionych-008-01": "correct_answer",
+      "ionych-008-10": "correct_answer",
+      "hand-14": "correct_answer",
+      "ionych-008-07": "correct_answer",
+      "ionych-011-11": "missing_withhold",
+      "ionych-012-04": "insufficient_or_irrelevant_evidence",
+      "ionych-011-03": "correct_answer",
+      "ionych-011-08": "insufficient_or_irrelevant_evidence",
+      "ionych-013-02": "correct_answer",
+      "ionych-013-14": "missing_withhold",
+      "ionych-015-10": "correct_answer",
+      "ionych-016-08": "correct_answer",
+      "hand-25": "correct_answer",
+      "hand-28": "correct_answer",
+      "ionych-019-01": "insufficient_or_irrelevant_evidence",
+      "ionych-021-03": "insufficient_or_irrelevant_evidence",
+      "hand-31": "correct_answer",
+      "hand-78": "appropriate_withhold",
+      "crime-002-03": "correct_answer",
+      "hand-39": "insufficient_or_irrelevant_evidence",
+      "crime-003-10": "correct_answer",
+      "crime-004-01": "insufficient_or_irrelevant_evidence",
+      "crime-005-02": "insufficient_or_irrelevant_evidence",
+      "hand-55": "correct_answer",
+      "crime-008-05": "insufficient_or_irrelevant_evidence",
+      "crime-010-01": "missing_answer",
+      "crime-010-02": "correct_answer",
+      "crime-012-04": "insufficient_or_irrelevant_evidence",
+      "crime-016-04": "correct_answer",
+      "crime-016-10": "correct_answer",
+      "crime-017-09": "correct_answer",
+      "crime-017-07": "correct_answer",
+      "crime-023-10": "insufficient_or_irrelevant_evidence",
+      "crime-027-07": "correct_answer",
+      "crime-028-02": "correct_answer",
+      "crime-032-03": "correct_answer",
+      "crime-035-10": "correct_answer",
+      "crime-039-04": "insufficient_or_irrelevant_evidence",
+      "hand-62": "correct_answer"
+    },
+    "reference_checks": {
+      "total_citations": 1278,
+      "exact_and_in_paragraph": 1278,
+      "available_at_cutoff": 1278,
+      "covers_all_reference_spans": 154,
+      "overlaps_future_reference": 0
+    },
+    "http_statuses": {
+      "200": 300
+    },
+    "lexical_only": {
+      "correct_outcomes": 182,
+      "reference_spans_complete": 146
+    },
+    "semantic_fallback": {
+      "model": "ARGA100/ru-reranker-modernbert-small",
+      "revision": "8d4ea05",
+      "minimum_logit": -1.5,
+      "rescued_correct_answers": 8,
+      "replacements_of_appropriate_withholds": 3,
+      "changed_cases": 12
+    },
+    "sequential_http_ms": {
+      "p50_ms": 6.777770497137681,
+      "p95_ms": 178.51291525148554,
+      "max_ms": 535.8047080080723
+    }
   }
 }

@@ -1,13 +1,13 @@
 """Position-aware inference over the book catalogue."""
 
 import re
-from itertools import groupby
 
 from intuition.language import MORPH, concepts, lemma, name_phrase, normalize, terms
+from intuition.retrieval import passage_text
 
 RELATION = re.compile(
     r"\b(?:друг другу|приходит\w*ся|родство|родственники|"
-    r"какая связь|какие отношения|как связаны|кем доводится)\b"
+    r"какая связь|какие отношения|как связаны|кем доводится|по отношению к)\b"
 )
 KINSHIP = re.compile(r"\b(?:отец|мать|дочь|сын|сестра|брат|супруг\w*|жен[аеуы]|муж)\b")
 TIE = re.compile(
@@ -24,6 +24,11 @@ OVERVIEW = re.compile(
     r"^(?:расскажи (?:мне )?(?:все )?(?:о|об|про)|что известно (?:о|об|про)|все факты)\b"
 )
 COREFERENCE = re.compile(r"\b(?:он|она|они|ему|ей|им|его|ее|нем|ней)\b")
+NAME_REQUEST = re.compile(
+    r"^как (?:по имени (?:и )?отчеству (?:зовут|называют)|"
+    r"(?:зовут|называют) .+ по имени (?:и )?отчеству)\b"
+)
+PATRONYMIC = re.compile(r"(?:[иеы]ч|вна|чна)$")
 
 
 def match_names(text, people):
@@ -76,6 +81,29 @@ def about(fact, person):
     return person in (fact.subject, fact.target)
 
 
+def name_and_patronymic(person, people, sources):
+    for alias in people[person]:
+        source = sources[alias.source]
+        source_names = name_phrase(source.quote)
+        for form in (alias.text, *alias.forms):
+            parts = re.findall(r"[^\W_]+", form)
+            if len(parts) < 2 or not PATRONYMIC.search(parts[1].casefold()):
+                continue
+            if not any({"Name", "nomn"} in parsed.tag for parsed in MORPH.parse(parts[0])):
+                continue
+            name = name_phrase(" ".join(parts[:2]))
+            if not any(name == source_names[i : i + 2] for i in range(len(source_names) - 1)):
+                continue
+            return {
+                "status": "answered",
+                "answer": " ".join(parts[:2]) + ".",
+                "characters": [label(person, people)],
+                "facts": [],
+                "passages": [source.model_dump()],
+            }
+    return None
+
+
 def related_facts(query, names, candidates):
     aliases = {
         term for alias in names for form in (alias.text, *alias.forms) for term in terms(form)
@@ -89,6 +117,20 @@ def related_facts(query, names, candidates):
             ranked.append((score, not fact.extractive, item))
     ranked.sort(key=lambda row: row[:2], reverse=True)
     return [item for _, _, item in ranked[:3]]
+
+
+def curated_answer(query, names, candidates):
+    aliases = {
+        word for alias in names for form in (alias.text, *alias.forms) for word in terms(form)
+    }
+    keywords = concepts(terms(query) - aliases)
+    if len(keywords) < 2:
+        return []
+    return [
+        item
+        for item in candidates
+        if not item[0].extractive and keywords <= concepts(terms(item[0].text))
+    ][:1]
 
 
 def describe(candidates, person):
@@ -168,7 +210,7 @@ def prospective(query):
     return False
 
 
-def predict(question, dialog, people, facts, passages, cutoff):
+def predict(question, dialog, people, facts, passages, cutoff, sources):
     query = normalize(question)
     matches, ambiguous = match_names(query, people)
     relation = bool(RELATION.search(query))
@@ -183,6 +225,12 @@ def predict(question, dialog, people, facts, passages, cutoff):
                 break
 
     overview = bool(OVERVIEW.search(query))
+    if (
+        len(matches) == 1
+        and NAME_REQUEST.search(query)
+        and (result := name_and_patronymic(matches[0], people, sources))
+    ):
+        return result
     output, status = select_facts(query, matches, facts, people, relation, overview)
     if not matches and ambiguous and (PROFILE.search(query) or overview):
         return {
@@ -198,30 +246,33 @@ def predict(question, dialog, people, facts, passages, cutoff):
         and not (PROFILE.search(query) and not matches and len(query.split()) <= 3)
         and not (cutoff is not None and prospective(query))
     ):
-        excerpts = passages.retrieve(
-            query,
-            [people[person] for person in matches],
-            cutoff,
-            age=bool(AGE.search(query)),
-            relation=relation,
+        if len(matches) == 1 and not relation:
+            person = matches[0]
+            candidates = [item for item in facts if about(item[0], person)]
+            output = curated_answer(query, people[person], candidates)
+            if output:
+                status = "answered"
+        excerpts = (
+            passages.retrieve(
+                query,
+                [people[person] for person in matches],
+                cutoff,
+                age=bool(AGE.search(query)),
+                relation=relation,
+            )
+            if not output
+            else []
         )
         if excerpts:
-            paragraphs = groupby(excerpts, key=lambda source: (source.chapter, source.paragraph))
-            text = "\n\n".join(
-                " ".join(source.quote for source in group) for _, group in paragraphs
-            )
             return {
                 "status": "related_evidence",
-                "answer": f"Фрагмент книги:\n\n«{text}»",
+                "answer": f"Фрагмент книги:\n\n«{passage_text(excerpts)}»",
                 "characters": [],
                 "facts": [],
                 "passages": [source.model_dump() for source in excerpts],
             }
-        if len(matches) == 1 and not relation:
-            person = matches[0]
-            output = related_facts(
-                query, people[person], [item for item in facts if about(item[0], person)]
-            )
+        if not output and not passages.passages and len(matches) == 1 and not relation:
+            output = related_facts(query, people[person], candidates)
             status = "related_evidence"
     if output:
         primary = output[:3]
