@@ -1,0 +1,2390 @@
+{
+  "schema_version": 1,
+  "books": {
+    "ionych": {
+      "title": "Ионыч",
+      "edition_sha256": "309cc3c14436b2b6c4ad6aeb7b7a8ea14373be32fdd56305ac631fae413d42d7",
+      "chapters": [
+        8498,
+        7437,
+        5192,
+        9793,
+        2780
+      ],
+      "sources": {
+        "ivan": {
+          "chapter": 1,
+          "paragraph": 2,
+          "start": 450,
+          "end": 475,
+          "reveal_offset": 1409,
+          "quote": "Сам Туркин, Иван Петрович"
+        },
+        "theatre": {
+          "chapter": 1,
+          "paragraph": 2,
+          "start": 513,
+          "end": 571,
+          "reveal_offset": 1409,
+          "quote": "устраивал любительские спектакли с благотворительною целью"
+        },
+        "vera": {
+          "chapter": 1,
+          "paragraph": 2,
+          "start": 792,
+          "end": 816,
+          "reveal_offset": 1409,
+          "quote": "Жена его, Вера Иосифовна"
+        },
+        "writer": {
+          "chapter": 1,
+          "paragraph": 2,
+          "start": 858,
+          "end": 881,
+          "reveal_offset": 1409,
+          "quote": "писала повести и романы"
+        },
+        "ekaterina": {
+          "chapter": 1,
+          "paragraph": 2,
+          "start": 921,
+          "end": 980,
+          "reveal_offset": 1409,
+          "quote": "Дочь, Екатерина Ивановна, молодая девушка, играла на рояле."
+        },
+        "doctor": {
+          "chapter": 1,
+          "paragraph": 3,
+          "start": 1411,
+          "end": 1494,
+          "reveal_offset": 1982,
+          "quote": "И доктору Старцеву, Дмитрию Ионычу, когда он был только что назначен земским врачом"
+        },
+        "visit": {
+          "chapter": 1,
+          "paragraph": 5,
+          "start": 2086,
+          "end": 2165,
+          "reveal_offset": 2195,
+          "quote": "пришло ему на память приглашение Ивана Петровича, и он решил сходить к Туркиным"
+        },
+        "guest": {
+          "chapter": 1,
+          "paragraph": 6,
+          "start": 2226,
+          "end": 2322,
+          "reveal_offset": 2579,
+          "quote": "сказал Иван Петрович, встречая его на крыльце. – Очень, очень рад видеть такого приятного гостя."
+        },
+        "verochka": {
+          "chapter": 1,
+          "paragraph": 6,
+          "start": 2369,
+          "end": 2432,
+          "reveal_offset": 2579,
+          "quote": "Я говорю ему, Верочка, – продолжал он, представляя доктора жене"
+        },
+        "jean": {
+          "chapter": 1,
+          "paragraph": 9,
+          "start": 2998,
+          "end": 3037,
+          "reveal_offset": 3074,
+          "quote": "– Жанчик, – сказала Вера Иосифовна мужу"
+        },
+        "ekaterina_age": {
+          "chapter": 1,
+          "paragraph": 10,
+          "start": 3097,
+          "end": 3143,
+          "reveal_offset": 3573,
+          "quote": "Екатерину Ивановну, восемнадцатилетнюю девушку"
+        },
+        "pava": {
+          "chapter": 1,
+          "paragraph": 33,
+          "start": 7818,
+          "end": 7889,
+          "reveal_offset": 7919,
+          "quote": "лакей Павлуша, или, как его звали здесь, Пава, мальчик лет четырнадцати"
+        },
+        "ionych": {
+          "chapter": 5,
+          "paragraph": 4,
+          "start": 1041,
+          "end": 1090,
+          "reveal_offset": 1158,
+          "quote": "В Дялиже и в городе его зовут уже просто Ионычем."
+        },
+        "kotik_alias": {
+          "chapter": 1,
+          "paragraph": 20,
+          "start": 5162,
+          "end": 5233,
+          "reveal_offset": 5233,
+          "quote": "– А теперь ты, Котик, сыграй что-нибудь, – сказал Иван Петрович дочери."
+        },
+        "home_teachers": {
+          "chapter": 1,
+          "paragraph": 28,
+          "start": 6889,
+          "end": 6952,
+          "reveal_offset": 7101,
+          "quote": "ответила за нее Вера Иосифовна. – Мы приглашали учителей на дом"
+        },
+        "pava_in_house": {
+          "chapter": 1,
+          "paragraph": 34,
+          "start": 7932,
+          "end": 7975,
+          "reveal_offset": 7975,
+          "quote": "Пава, изобрази! – сказал ему Иван Петрович."
+        },
+        "coach_startsev": {
+          "chapter": 2,
+          "paragraph": 22,
+          "start": 4134,
+          "end": 4208,
+          "reveal_offset": 4574,
+          "quote": "У него уже была своя пара лошадей и кучер Пантелеймон в бархатной жилетке."
+        },
+        "coach_horses": {
+          "chapter": 2,
+          "paragraph": 22,
+          "start": 4302,
+          "end": 4395,
+          "reveal_offset": 4574,
+          "quote": "Старцев оставил лошадей на краю города, в одном из переулков, а сам пошел на кладбище пешком."
+        },
+        "vera_requests_doctor": {
+          "chapter": 2,
+          "paragraph": 2,
+          "start": 469,
+          "end": 590,
+          "reveal_offset": 818,
+          "quote": "Вера Иосифовна написала ему трогательное письмо, в котором просила его приехать и облегчить ее страдания. Старцев приехал"
+        },
+        "vera_migraine": {
+          "chapter": 2,
+          "paragraph": 2,
+          "start": 227,
+          "end": 269,
+          "reveal_offset": 818,
+          "quote": "Вера Иосифовна давно уже страдала мигренью"
+        },
+        "startsev_proposal": {
+          "chapter": 3,
+          "paragraph": 24,
+          "start": 3247,
+          "end": 3294,
+          "reveal_offset": 3294,
+          "quote": "выговорил наконец Старцев, – будьте моей женой!"
+        },
+        "ekaterina_refuses": {
+          "chapter": 3,
+          "paragraph": 25,
+          "start": 3487,
+          "end": 3524,
+          "reveal_offset": 4257,
+          "quote": "извините, быть вашей женой я не могу."
+        },
+        "ekaterina_wants_freedom": {
+          "chapter": 3,
+          "paragraph": 25,
+          "start": 3679,
+          "end": 3732,
+          "reveal_offset": 4257,
+          "quote": "Я хочу быть артисткой, я хочу славы, успехов, свободы"
+        },
+        "ekaterina_wants_music": {
+          "chapter": 3,
+          "paragraph": 25,
+          "start": 3576,
+          "end": 3646,
+          "reveal_offset": 4257,
+          "quote": "больше всего в жизни я люблю искусство, я безумно люблю, обожаю музыку"
+        },
+        "demetti_singer": {
+          "chapter": 2,
+          "paragraph": 25,
+          "start": 6012,
+          "end": 6173,
+          "reveal_offset": 6274,
+          "quote": "Памятник Деметти в виде часовни, с ангелом наверху; когда-то в С. была проездом итальянская опера, одна из певиц умерла, ее похоронили и поставили этот памятник."
+        },
+        "ivan_waiter": {
+          "chapter": 5,
+          "paragraph": 8,
+          "start": 1730,
+          "end": 1783,
+          "reveal_offset": 1998,
+          "quote": "Ему прислуживает лакей Иван, самый старый и почтенный"
+        },
+        "ivan_waiter_club": {
+          "chapter": 5,
+          "paragraph": 8,
+          "start": 1646,
+          "end": 1729,
+          "reveal_offset": 1998,
+          "quote": "По вечерам он играет в клубе в винт и потом сидит один за большим столом и ужинает."
+        },
+        "kotik_at_conservatory": {
+          "chapter": 3,
+          "paragraph": 28,
+          "start": 4936,
+          "end": 4996,
+          "reveal_offset": 5032,
+          "quote": "Екатерина Ивановна уехала в Москву поступать в консерваторию"
+        },
+        "kotik_piano_hours": {
+          "chapter": 5,
+          "paragraph": 14,
+          "start": 2512,
+          "end": 2564,
+          "reveal_offset": 2726,
+          "quote": "А Котик играет на рояле каждый день, часа по четыре."
+        },
+        "startsev_income": {
+          "chapter": 4,
+          "paragraph": 3,
+          "start": 2255,
+          "end": 2313,
+          "reveal_offset": 2571,
+          "quote": "по вечерам вынимать из карманов бумажки, добытые практикой"
+        },
+        "startsev_cards": {
+          "chapter": 4,
+          "paragraph": 3,
+          "start": 2113,
+          "end": 2151,
+          "reveal_offset": 2571,
+          "quote": "в винт играл каждый вечер, часа по три"
+        },
+        "startsev_clinic": {
+          "chapter": 4,
+          "paragraph": 1,
+          "start": 67,
+          "end": 155,
+          "reveal_offset": 444,
+          "quote": "Каждое утро он спешно принимал больных у себя в Дялиже, потом уезжал к городским больным"
+        },
+        "startsev_keeps_job": {
+          "chapter": 5,
+          "paragraph": 4,
+          "start": 931,
+          "end": 990,
+          "reveal_offset": 1158,
+          "quote": "У него много хлопот, но все же он не бросает земского места"
+        },
+        "pava_adult": {
+          "chapter": 4,
+          "paragraph": 36,
+          "start": 8669,
+          "end": 8716,
+          "reveal_offset": 8778,
+          "quote": "Пава, уже не мальчик, а молодой человек с усами"
+        },
+        "turkin_acting": {
+          "chapter": 1,
+          "paragraph": 2,
+          "start": 513,
+          "end": 599,
+          "reveal_offset": 1409,
+          "quote": "устраивал любительские спектакли с благотворительною целью, сам играл старых генералов"
+        },
+        "startsev_account": {
+          "chapter": 4,
+          "paragraph": 3,
+          "start": 2507,
+          "end": 2570,
+          "reveal_offset": 2571,
+          "quote": "отвозил в Общество взаимного кредита и клал там на текущий счет"
+        }
+      },
+      "people": {
+        "startsev": [
+          {
+            "text": "Старцев",
+            "forms": [
+              "Старцева",
+              "Старцеву",
+              "Дмитрий Ионыч Старцев",
+              "Дмитрий Ионыч"
+            ],
+            "source": "doctor"
+          },
+          {
+            "text": "Ионыч",
+            "forms": [
+              "Ионыча",
+              "Ионычу",
+              "Ионычем"
+            ],
+            "source": "ionych",
+            "nickname": "general"
+          }
+        ],
+        "turkin": [
+          {
+            "text": "Иван Петрович Туркин",
+            "forms": [
+              "Туркин",
+              "Туркина",
+              "Туркину",
+              "Иван Петрович",
+              "Ивану Петровичу",
+              "Иван"
+            ],
+            "source": "ivan"
+          },
+          {
+            "text": "Жанчик",
+            "source": "jean",
+            "nickname": "household"
+          }
+        ],
+        "vera": [
+          {
+            "text": "Вера Иосифовна",
+            "forms": [
+              "Веры Иосифовны",
+              "Вере Иосифовне"
+            ],
+            "source": "vera"
+          },
+          {
+            "text": "Верочка",
+            "source": "verochka",
+            "nickname": "household"
+          }
+        ],
+        "ekaterina": [
+          {
+            "text": "Екатерина Ивановна",
+            "forms": [
+              "Екатерину Ивановну",
+              "Екатерине Ивановне",
+              "Екатерины Ивановны"
+            ],
+            "source": "ekaterina"
+          },
+          {
+            "text": "Котик",
+            "forms": [
+              "Котика",
+              "Котику",
+              "Котиком"
+            ],
+            "source": "kotik_alias",
+            "nickname": "household"
+          }
+        ],
+        "pava": [
+          {
+            "text": "Пава",
+            "forms": [
+              "Паву",
+              "Павы"
+            ],
+            "source": "pava",
+            "nickname": "household"
+          },
+          {
+            "text": "Павлуша",
+            "source": "pava"
+          }
+        ],
+        "ionych:2:4176": [
+          {
+            "text": "Пантелеймон",
+            "forms": [
+              "Пантелеймону",
+              "Пантелеймона"
+            ],
+            "source": "coach_startsev"
+          }
+        ],
+        "ionych:2:3493": [
+          {
+            "text": "Деметти",
+            "source": "demetti_singer"
+          }
+        ],
+        "ionych:5:1753": [
+          {
+            "text": "Иван",
+            "source": "ivan_waiter"
+          }
+        ]
+      },
+      "facts": [
+        {
+          "id": "doctor",
+          "kind": "occupation",
+          "subject": "startsev",
+          "text": "Старцев — земский врач.",
+          "evidence": [
+            [
+              "doctor"
+            ]
+          ]
+        },
+        {
+          "id": "stage",
+          "kind": "trait",
+          "subject": "turkin",
+          "text": "Иван Петрович Туркин устраивает любительские спектакли.",
+          "evidence": [
+            [
+              "ivan",
+              "theatre"
+            ]
+          ]
+        },
+        {
+          "id": "turkin_identity",
+          "kind": "identity",
+          "subject": "turkin",
+          "text": "Иван Петрович Туркин устраивает любительские спектакли и сам играет в них.",
+          "evidence": [
+            [
+              "ivan",
+              "theatre"
+            ]
+          ]
+        },
+        {
+          "id": "writing",
+          "kind": "trait",
+          "facet": "literary_genres",
+          "subject": "vera",
+          "text": "Вера Иосифовна пишет повести и романы.",
+          "evidence": [
+            [
+              "vera",
+              "writer"
+            ]
+          ]
+        },
+        {
+          "id": "piano",
+          "kind": "trait",
+          "facet": "instrument",
+          "subject": "ekaterina",
+          "text": "Екатерина Ивановна играет на рояле.",
+          "evidence": [
+            [
+              "ekaterina"
+            ]
+          ]
+        },
+        {
+          "id": "visit",
+          "kind": "relation",
+          "subject": "startsev",
+          "target": "turkin",
+          "text": "Старцев приходит к Ивану Петровичу Туркину в гости.",
+          "evidence": [
+            [
+              "doctor",
+              "visit",
+              "guest"
+            ]
+          ],
+          "predicate": "visits"
+        },
+        {
+          "id": "marriage",
+          "kind": "relation",
+          "subject": "turkin",
+          "target": "vera",
+          "text": "Иван Петрович и Вера Иосифовна — супруги.",
+          "evidence": [
+            [
+              "ivan",
+              "vera"
+            ],
+            [
+              "guest",
+              "jean"
+            ]
+          ],
+          "predicate": "spouse_of"
+        },
+        {
+          "id": "turkin_daughter",
+          "kind": "relation",
+          "subject": "turkin",
+          "target": "ekaterina",
+          "text": "Екатерина Ивановна — дочь Ивана Петровича Туркина.",
+          "evidence": [
+            [
+              "ivan",
+              "vera",
+              "ekaterina"
+            ]
+          ],
+          "predicate": "parent_of"
+        },
+        {
+          "id": "ekaterina_age",
+          "kind": "age",
+          "subject": "ekaterina",
+          "text": "Екатерине Ивановне восемнадцать лет.",
+          "evidence": [
+            [
+              "ekaterina_age"
+            ]
+          ]
+        },
+        {
+          "id": "pava_role",
+          "kind": "occupation",
+          "subject": "pava",
+          "text": "Пава — лакей в доме Туркиных.",
+          "evidence": [
+            [
+              "pava"
+            ]
+          ]
+        },
+        {
+          "id": "pava_age",
+          "kind": "age",
+          "subject": "pava",
+          "text": "Паве примерно четырнадцать лет.",
+          "evidence": [
+            [
+              "pava"
+            ]
+          ]
+        },
+        {
+          "id": "called_ionych",
+          "kind": "event",
+          "subject": "startsev",
+          "text": "В Дялиже и в городе Старцева теперь зовут Ионычем.",
+          "evidence": [
+            [
+              "ionych"
+            ]
+          ]
+        },
+        {
+          "id": "vera_is_mother",
+          "kind": "relation",
+          "subject": "vera",
+          "target": "ekaterina",
+          "predicate": "parent_of",
+          "text": "Вера Иосифовна — мать Екатерины Ивановны.",
+          "evidence": [
+            [
+              "vera",
+              "ekaterina",
+              "home_teachers",
+              "kotik_alias"
+            ]
+          ]
+        },
+        {
+          "id": "pava_turkin",
+          "kind": "relation",
+          "subject": "pava",
+          "target": "turkin",
+          "predicate": "works_for",
+          "text": "Пава — лакей в доме Ивана Петровича Туркина и его семьи.",
+          "evidence": [
+            [
+              "ivan",
+              "pava",
+              "pava_in_house"
+            ]
+          ]
+        },
+        {
+          "id": "panteleimon_coach",
+          "kind": "relation",
+          "subject": "ionych:2:4176",
+          "target": "startsev",
+          "predicate": "coach_of",
+          "text": "Пантелеймон — кучер Старцева.",
+          "evidence": [
+            [
+              "coach_startsev",
+              "coach_horses"
+            ]
+          ]
+        },
+        {
+          "id": "startsev_vera_patient",
+          "kind": "relation",
+          "subject": "startsev",
+          "target": "vera",
+          "predicate": "doctor_of",
+          "text": "Старцев лечил Веру Иосифовну от мигрени.",
+          "evidence": [
+            [
+              "doctor",
+              "vera_migraine",
+              "vera_requests_doctor"
+            ]
+          ]
+        },
+        {
+          "id": "startsev_proposes",
+          "kind": "relation",
+          "subject": "startsev",
+          "target": "ekaterina",
+          "predicate": "proposal_to",
+          "text": "Старцев делает предложение Екатерине Ивановне.",
+          "evidence": [
+            [
+              "ekaterina",
+              "startsev_proposal"
+            ]
+          ]
+        },
+        {
+          "id": "ekaterina_declines",
+          "kind": "relation",
+          "subject": "ekaterina",
+          "target": "startsev",
+          "predicate": "rejects_proposal_from",
+          "text": "Екатерина Ивановна отказывает Старцеву, чтобы посвятить себя музыке и сохранить свободу.",
+          "evidence": [
+            [
+              "startsev_proposal",
+              "ekaterina_refuses",
+              "ekaterina_wants_music",
+              "ekaterina_wants_freedom"
+            ]
+          ]
+        },
+        {
+          "id": "panteleimon_job",
+          "kind": "occupation",
+          "subject": "ionych:2:4176",
+          "text": "Пантелеймон — кучер Старцева.",
+          "evidence": [
+            [
+              "coach_startsev",
+              "coach_horses"
+            ]
+          ]
+        },
+        {
+          "id": "demetti_identity",
+          "kind": "identity",
+          "subject": "ionych:2:3493",
+          "text": "Деметти — умершая певица из приезжей итальянской оперы. В городе ей поставили памятник.",
+          "evidence": [
+            [
+              "demetti_singer"
+            ]
+          ]
+        },
+        {
+          "id": "ivan_waiter_identity",
+          "kind": "occupation",
+          "subject": "ionych:5:1753",
+          "text": "Иван — старый лакей в клубе, где ужинает Старцев.",
+          "evidence": [
+            [
+              "ionych",
+              "ivan_waiter_club",
+              "ivan_waiter"
+            ]
+          ]
+        },
+        {
+          "id": "kotik_music_education",
+          "kind": "event",
+          "subject": "ekaterina",
+          "text": "Екатерина Ивановна уехала в Москву поступать в консерваторию.",
+          "evidence": [
+            [
+              "kotik_at_conservatory"
+            ]
+          ],
+          "topics": [
+            "учёба",
+            "отъезд"
+          ]
+        },
+        {
+          "id": "kotik_practice",
+          "kind": "trait",
+          "subject": "ekaterina",
+          "text": "Котик играет на рояле каждый день, примерно по четыре часа.",
+          "evidence": [
+            [
+              "kotik_piano_hours"
+            ]
+          ],
+          "topics": [
+            "занятия",
+            "музыка"
+          ]
+        },
+        {
+          "id": "startsev_card_games",
+          "kind": "trait",
+          "subject": "startsev",
+          "text": "Старцев играет в винт по вечерам, примерно по три часа.",
+          "evidence": [
+            [
+              "startsev_cards"
+            ]
+          ],
+          "topics": [
+            "карты",
+            "досуг"
+          ]
+        },
+        {
+          "id": "startsev_city_income",
+          "kind": "trait",
+          "subject": "startsev",
+          "text": "Старцев по вечерам пересчитывает деньги, заработанные врачебной практикой.",
+          "evidence": [
+            [
+              "startsev_income"
+            ]
+          ],
+          "topics": [
+            "заработок",
+            "деньги"
+          ]
+        },
+        {
+          "id": "startsev_stays_at_zemstvo",
+          "kind": "occupation",
+          "facet": "keeps_job",
+          "subject": "startsev",
+          "text": "Старцев не бросил работу земского врача и продолжал принимать городских больных.",
+          "evidence": [
+            [
+              "startsev_keeps_job",
+              "startsev_clinic"
+            ]
+          ]
+        },
+        {
+          "id": "pava_grows_up",
+          "kind": "trait",
+          "facet": "appearance",
+          "subject": "pava",
+          "text": "Через четыре года Пава уже молодой человек с усами.",
+          "evidence": [
+            [
+              "pava_adult"
+            ]
+          ],
+          "topics": [
+            "внешность"
+          ]
+        },
+        {
+          "id": "turkin_charity_plays",
+          "kind": "trait",
+          "facet": "theatrical_role",
+          "subject": "turkin",
+          "text": "Туркин устраивает благотворительные спектакли и играет старых генералов.",
+          "evidence": [
+            [
+              "turkin_acting"
+            ]
+          ],
+          "topics": [
+            "роли",
+            "театр"
+          ]
+        },
+        {
+          "id": "vera_migraine",
+          "kind": "trait",
+          "facet": "health",
+          "subject": "vera",
+          "text": "Вера Иосифовна страдала мигренью.",
+          "evidence": [
+            [
+              "vera_migraine"
+            ]
+          ]
+        },
+        {
+          "id": "startsev_bank",
+          "kind": "trait",
+          "facet": "savings",
+          "subject": "startsev",
+          "text": "Старцев относил сбережения на текущий счёт в Обществе взаимного кредита.",
+          "evidence": [
+            [
+              "startsev_account"
+            ]
+          ]
+        }
+      ]
+    },
+    "crime": {
+      "title": "Преступление и наказание",
+      "edition_sha256": "5a78513f23e7c1d115678e6ac788083058d28cd53ffd43a0e3ff5c899cc0b740",
+      "chapters": [
+        16460,
+        35008,
+        27276,
+        25233,
+        20839,
+        25462,
+        23099,
+        34427,
+        21769,
+        27257,
+        21174,
+        22699,
+        38809,
+        36483,
+        26917,
+        23989,
+        26937,
+        22786,
+        39386,
+        22226,
+        26023,
+        24747,
+        16045,
+        31769,
+        41344,
+        14999,
+        36505,
+        29006,
+        30384,
+        33083,
+        26746,
+        19960,
+        28919,
+        20005,
+        23908,
+        29026,
+        29074,
+        18170,
+        20480,
+        18160,
+        17457
+      ],
+      "sources": {
+        "student": {
+          "chapter": 1,
+          "paragraph": 11,
+          "start": 8712,
+          "end": 8761,
+          "reveal_offset": 8852,
+          "quote": "Раскольников, студент, был у вас назад тому месяц"
+        },
+        "raskolnikov_room": {
+          "chapter": 1,
+          "paragraph": 1,
+          "start": 53,
+          "end": 139,
+          "reveal_offset": 208,
+          "quote": "один молодой человек вышел из своей каморки, которую нанимал от жильцов в С-м переулке"
+        },
+        "dunya_sister": {
+          "chapter": 3,
+          "paragraph": 40,
+          "start": 25746,
+          "end": 25774,
+          "reveal_offset": 26399,
+          "quote": "Люби Дуню, свою сестру, Родя"
+        },
+        "alyona": {
+          "chapter": 1,
+          "paragraph": 23,
+          "start": 11105,
+          "end": 11141,
+          "reveal_offset": 11141,
+          "quote": "Много ль за часы-то, Алена Ивановна?"
+        },
+        "pledge": {
+          "chapter": 1,
+          "paragraph": 32,
+          "start": 12506,
+          "end": 12619,
+          "reveal_offset": 12635,
+          "quote": "А всего, стало быть, тридцать пять. Приходится же вам теперь всего получить за часы ваши рубль пятнадцать копеек."
+        },
+        "marmeladov": {
+          "chapter": 2,
+          "paragraph": 4,
+          "start": 3445,
+          "end": 3493,
+          "reveal_offset": 3528,
+          "quote": "Мармеладов – такая фамилия; титулярный советник."
+        },
+        "katerina": {
+          "chapter": 2,
+          "paragraph": 19,
+          "start": 8671,
+          "end": 8701,
+          "reveal_offset": 9553,
+          "quote": "Катерина Ивановна, супруга моя"
+        },
+        "daughter": {
+          "chapter": 2,
+          "paragraph": 23,
+          "start": 13603,
+          "end": 13641,
+          "reveal_offset": 17020,
+          "quote": "возросла и дочка моя, от первого брака"
+        },
+        "sonya": {
+          "chapter": 2,
+          "paragraph": 23,
+          "start": 13873,
+          "end": 13928,
+          "reveal_offset": 17020,
+          "quote": "Воспитания, как и представить можете, Соня не получила."
+        },
+        "lessons": {
+          "chapter": 2,
+          "paragraph": 23,
+          "start": 13929,
+          "end": 14004,
+          "reveal_offset": 17020,
+          "quote": "Пробовал я с ней, года четыре тому, географию и всемирную историю проходить"
+        },
+        "sofia": {
+          "chapter": 2,
+          "paragraph": 25,
+          "start": 17394,
+          "end": 17419,
+          "reveal_offset": 19073,
+          "quote": "дочь моя, Софья Семеновна"
+        },
+        "katerina_age": {
+          "chapter": 2,
+          "paragraph": 48,
+          "start": 30167,
+          "end": 30208,
+          "reveal_offset": 31883,
+          "quote": "Раскольникову она показалась лет тридцати"
+        },
+        "sonya_meets_raskolnikov": {
+          "chapter": 18,
+          "paragraph": 1,
+          "start": 135,
+          "end": 247,
+          "reveal_offset": 842,
+          "quote": "Раскольников не узнал ее с первого взгляда. Это была Софья Семеновна Мармеладова. Вчера видел он ее в первый раз"
+        },
+        "raskolnikov_at_river": {
+          "chapter": 41,
+          "paragraph": 22,
+          "start": 12502,
+          "end": 12544,
+          "reveal_offset": 13129,
+          "quote": "Раскольников вышел из сарая на самый берег"
+        },
+        "sonya_at_river": {
+          "chapter": 41,
+          "paragraph": 23,
+          "start": 13131,
+          "end": 13163,
+          "reveal_offset": 13480,
+          "quote": "Вдруг подле него очутилась Соня."
+        },
+        "love": {
+          "chapter": 41,
+          "paragraph": 26,
+          "start": 14638,
+          "end": 14731,
+          "reveal_offset": 14731,
+          "quote": "Их воскресила любовь, сердце одного заключало бесконечные источники жизни для сердца другого."
+        },
+        "university_left": {
+          "chapter": 3,
+          "paragraph": 39,
+          "start": 5498,
+          "end": 5575,
+          "reveal_offset": 19256,
+          "quote": "ты уже несколько месяцев оставил университет, за неимением чем содержать себя"
+        },
+        "raskolnikov_taught_children": {
+          "chapter": 3,
+          "paragraph": 16,
+          "start": 3278,
+          "end": 3348,
+          "reveal_offset": 3348,
+          "quote": "Прежде, говоришь, детей учить ходил, а теперь пошто ничего не делаешь?"
+        },
+        "raskolnikov_tutoring_pay": {
+          "chapter": 3,
+          "paragraph": 26,
+          "start": 3813,
+          "end": 3860,
+          "reveal_offset": 3922,
+          "quote": "За детей медью платят. Что на копейки сделаешь!"
+        },
+        "mother_letter_revealed": {
+          "chapter": 3,
+          "paragraph": 40,
+          "start": 25695,
+          "end": 25774,
+          "reveal_offset": 26399,
+          "quote": "благословляю тебя материнским благословением моим. Люби Дуню, свою сестру, Родя"
+        },
+        "pulcheria_full": {
+          "chapter": 14,
+          "paragraph": 152,
+          "start": 36440,
+          "end": 36482,
+          "reveal_offset": 36483,
+          "quote": "сама Пульхерия Александровна Раскольникова"
+        },
+        "pulcheria_daughter": {
+          "chapter": 15,
+          "paragraph": 53,
+          "start": 14604,
+          "end": 14713,
+          "reveal_offset": 14713,
+          "quote": "– Боже мой, Дунечка, что это будет? – сказала Пульхерия Александровна, тревожно и пугливо обращаясь к дочери."
+        },
+        "pulcheria_son": {
+          "chapter": 17,
+          "paragraph": 5,
+          "start": 1865,
+          "end": 1967,
+          "reveal_offset": 2072,
+          "quote": "сказал Раскольников, приветливо целуя мать и сестру, отчего Пульхерия Александровна тотчас же просияла"
+        },
+        "lizaveta_sister": {
+          "chapter": 5,
+          "paragraph": 65,
+          "start": 18034,
+          "end": 18091,
+          "reveal_offset": 18788,
+          "quote": "Лизавета, младшая сестра той самой старухи Алены Ивановны"
+        },
+        "lizaveta_age_early": {
+          "chapter": 5,
+          "paragraph": 65,
+          "start": 18361,
+          "end": 18418,
+          "reveal_offset": 18788,
+          "quote": "тридцати пяти лет, бывшая в полном рабстве у сестры своей"
+        },
+        "lizaveta_work": {
+          "chapter": 6,
+          "paragraph": 7,
+          "start": 3496,
+          "end": 3561,
+          "reveal_offset": 4191,
+          "quote": "шила на продажу, даже полы мыть нанималась, и все сестре отдавала"
+        },
+        "stepmother": {
+          "chapter": 2,
+          "paragraph": 23,
+          "start": 13671,
+          "end": 13755,
+          "reveal_offset": 17020,
+          "quote": "дочка моя, от мачехи своей, возрастая, о том я умалчиваю. Ибо хотя Катерина Ивановна"
+        },
+        "razumikhin_classmate": {
+          "chapter": 4,
+          "paragraph": 52,
+          "start": 22775,
+          "end": 22911,
+          "reveal_offset": 23493,
+          "quote": "Разумихин был один из его прежних товарищей по университету. Замечательно, что Раскольников, быв в университете, почти не имел товарищей"
+        },
+        "razumikhin_friend_early": {
+          "chapter": 4,
+          "paragraph": 53,
+          "start": 25161,
+          "end": 25233,
+          "reveal_offset": 25233,
+          "quote": "А Разумихин хоть и заметил, но прошел мимо, не желая тревожить приятеля."
+        },
+        "razumikhin_reveals": {
+          "chapter": 10,
+          "paragraph": 10,
+          "start": 2548,
+          "end": 2642,
+          "reveal_offset": 2665,
+          "quote": "не Разумихин, как меня всё величают, а Вразумихин, студент, дворянский сын, а он мой приятель."
+        },
+        "luzhin_name": {
+          "chapter": 3,
+          "paragraph": 39,
+          "start": 15042,
+          "end": 15088,
+          "reveal_offset": 19256,
+          "quote": "Он уже надворный советник, Петр Петрович Лужин"
+        },
+        "dunya_diminutive": {
+          "chapter": 3,
+          "paragraph": 39,
+          "start": 17868,
+          "end": 17892,
+          "reveal_offset": 19256,
+          "quote": "Дунечка сама мне сказала"
+        },
+        "dunya_accepts_engagement": {
+          "chapter": 3,
+          "paragraph": 39,
+          "start": 14644,
+          "end": 14707,
+          "reveal_offset": 19256,
+          "quote": "к Дуне посватался жених и что она успела уже дать свое согласие"
+        },
+        "dunya_breaks_engagement": {
+          "chapter": 22,
+          "paragraph": 96,
+          "start": 21541,
+          "end": 21601,
+          "reveal_offset": 21646,
+          "quote": "– Стыдно, Родя, – сказала Дуня. – Петр Петрович, подите вон!"
+        },
+        "luzhin_leaves": {
+          "chapter": 22,
+          "paragraph": 97,
+          "start": 21648,
+          "end": 21702,
+          "reveal_offset": 21836,
+          "quote": "Петр Петрович, кажется, совсем не ожидал такого конца."
+        },
+        "dunya_razumikhin_wed": {
+          "chapter": 40,
+          "paragraph": 8,
+          "start": 11250,
+          "end": 11302,
+          "reveal_offset": 11824,
+          "quote": "Два месяца спустя Дунечка вышла замуж за Разумихина."
+        },
+        "marfa_redeems": {
+          "chapter": 21,
+          "paragraph": 37,
+          "start": 9097,
+          "end": 9192,
+          "reveal_offset": 9634,
+          "quote": "Тут и подвернулась Марфа Петровна, поторговалась и выкупила меня за тридцать тысяч сребреников."
+        },
+        "marfa_wedding": {
+          "chapter": 3,
+          "paragraph": 39,
+          "start": 8032,
+          "end": 8074,
+          "reveal_offset": 19256,
+          "quote": "Марфы Петровны, супруги г-на Свидригайлова"
+        },
+        "svidrigailov_speaker": {
+          "chapter": 35,
+          "paragraph": 1,
+          "start": 66,
+          "end": 84,
+          "reveal_offset": 3992,
+          "quote": "начал Свидригайлов"
+        },
+        "nastasia_cook": {
+          "chapter": 3,
+          "paragraph": 2,
+          "start": 1690,
+          "end": 1741,
+          "reveal_offset": 1919,
+          "quote": "Настасья, кухарка и единственная служанка хозяйкина"
+        },
+        "nastasia_tenant": {
+          "chapter": 3,
+          "paragraph": 2,
+          "start": 1788,
+          "end": 1827,
+          "reveal_offset": 1919,
+          "quote": "совсем перестала у него убирать и мести"
+        },
+        "host_praskovya": {
+          "chapter": 3,
+          "paragraph": 11,
+          "start": 2828,
+          "end": 2849,
+          "reveal_offset": 2897,
+          "quote": "Прасковья-то Павловна"
+        },
+        "landlady_claim": {
+          "chapter": 3,
+          "paragraph": 11,
+          "start": 2828,
+          "end": 2881,
+          "reveal_offset": 2897,
+          "quote": "Прасковья-то Павловна в полицу на тебя хочет жалиться"
+        },
+        "sonya_rents": {
+          "chapter": 24,
+          "paragraph": 26,
+          "start": 3940,
+          "end": 3973,
+          "reveal_offset": 3973,
+          "quote": "Это вы от Капернаумова нанимаете?"
+        },
+        "sonya_confirms_rental": {
+          "chapter": 24,
+          "paragraph": 27,
+          "start": 3975,
+          "end": 3982,
+          "reveal_offset": 3982,
+          "quote": "– Да-с…"
+        },
+        "kapern_name": {
+          "chapter": 24,
+          "paragraph": 1,
+          "start": 171,
+          "end": 200,
+          "reveal_offset": 518,
+          "quote": "где живет Капернаумов портной"
+        },
+        "sonya_dwells": {
+          "chapter": 24,
+          "paragraph": 1,
+          "start": 27,
+          "end": 58,
+          "reveal_offset": 518,
+          "quote": "к дому на канаве, где жила Соня"
+        },
+        "zosimov_physician": {
+          "chapter": 17,
+          "paragraph": 4,
+          "start": 1244,
+          "end": 1356,
+          "reveal_offset": 1818,
+          "quote": "Зосимов, наблюдавший и изучавший своего пациента со всем молодым жаром только что начинающего полечивать доктора"
+        },
+        "zosimov_patient": {
+          "chapter": 17,
+          "paragraph": 5,
+          "start": 1865,
+          "end": 1916,
+          "reveal_offset": 2072,
+          "quote": "сказал Раскольников, приветливо целуя мать и сестру"
+        },
+        "porfiry_office": {
+          "chapter": 11,
+          "paragraph": 18,
+          "start": 2557,
+          "end": 2615,
+          "reveal_offset": 2646,
+          "quote": "Порфирий Петрович придет: здешний пристав следственных дел"
+        },
+        "porfiry_discussion": {
+          "chapter": 19,
+          "paragraph": 18,
+          "start": 4818,
+          "end": 4868,
+          "reveal_offset": 5071,
+          "quote": "Порфирий Петрович тоже ни разу не свел с него глаз"
+        },
+        "porfiry_question": {
+          "chapter": 33,
+          "paragraph": 25,
+          "start": 18858,
+          "end": 18923,
+          "reveal_offset": 18923,
+          "quote": "если вы меня виновным считаете, зачем не берете вы меня в острог?"
+        },
+        "pola_name": {
+          "chapter": 14,
+          "paragraph": 15,
+          "start": 3504,
+          "end": 3552,
+          "reveal_offset": 4689,
+          "quote": "с своею старшей девочкой, десятилетнею Поленькой"
+        },
+        "lida_name": {
+          "chapter": 14,
+          "paragraph": 20,
+          "start": 6833,
+          "end": 6883,
+          "reveal_offset": 6915,
+          "quote": "Маленькая Лидочка вскрикнула, бросилась к Поленьке"
+        },
+        "pola_lida_family": {
+          "chapter": 14,
+          "paragraph": 105,
+          "start": 25203,
+          "end": 25235,
+          "reveal_offset": 25671,
+          "quote": "Он Лидочку больше всех нас любил"
+        },
+        "pola_sister_sonya": {
+          "chapter": 14,
+          "paragraph": 98,
+          "start": 24345,
+          "end": 24379,
+          "reveal_offset": 24438,
+          "quote": "Когда сестрица Соня стала посылать"
+        },
+        "pola_speaks": {
+          "chapter": 14,
+          "paragraph": 100,
+          "start": 24528,
+          "end": 24548,
+          "reveal_offset": 24584,
+          "quote": "проговорила Поленька"
+        },
+        "dunya_full_name": {
+          "chapter": 15,
+          "paragraph": 3,
+          "start": 433,
+          "end": 493,
+          "reveal_offset": 493,
+          "quote": "Авдотья Романовна была бледна; рука ее дрожала в руке брата."
+        },
+        "rodya_name": {
+          "chapter": 3,
+          "paragraph": 40,
+          "start": 25746,
+          "end": 25774,
+          "reveal_offset": 26399,
+          "quote": "Люби Дуню, свою сестру, Родя"
+        },
+        "rodion_full_name": {
+          "chapter": 12,
+          "paragraph": 2,
+          "start": 1201,
+          "end": 1266,
+          "reveal_offset": 1266,
+          "quote": "Родион Романыч Раскольников, господин студент или бывший студент?"
+        },
+        "polenka_age": {
+          "chapter": 14,
+          "paragraph": 15,
+          "start": 3504,
+          "end": 3552,
+          "reveal_offset": 4689,
+          "quote": "с своею старшей девочкой, десятилетнею Поленькой"
+        },
+        "polenka_father_lessons": {
+          "chapter": 14,
+          "paragraph": 105,
+          "start": 25410,
+          "end": 25464,
+          "reveal_offset": 25671,
+          "quote": "а нас он читать учил, а меня грамматике и закону божию"
+        },
+        "polenka_father_sorrow": {
+          "chapter": 14,
+          "paragraph": 103,
+          "start": 24898,
+          "end": 24932,
+          "reveal_offset": 25176,
+          "quote": "– Папочку жалко! – проговорила она"
+        },
+        "dunya_appearance": {
+          "chapter": 15,
+          "paragraph": 60,
+          "start": 16530,
+          "end": 16634,
+          "reveal_offset": 17900,
+          "quote": "Авдотья Романовна была замечательно хороша собою – высокая, удивительно стройная, сильная, самоуверенная"
+        },
+        "alyona_age": {
+          "chapter": 1,
+          "paragraph": 10,
+          "start": 8168,
+          "end": 8195,
+          "reveal_offset": 8708,
+          "quote": "старушонка, лет шестидесяти"
+        },
+        "porfiry_kin_question": {
+          "chapter": 18,
+          "paragraph": 63,
+          "start": 11122,
+          "end": 11174,
+          "reveal_offset": 11174,
+          "quote": "Ты ведь знаешь этого… Как его!.. Порфирия Петровича?"
+        },
+        "porfiry_kin_answer": {
+          "chapter": 18,
+          "paragraph": 64,
+          "start": 11176,
+          "end": 11198,
+          "reveal_offset": 11258,
+          "quote": "– Еще бы! Родственник."
+        },
+        "sonya_learns_truth": {
+          "chapter": 30,
+          "paragraph": 67,
+          "start": 10730,
+          "end": 10796,
+          "reveal_offset": 11186,
+          "quote": "Но надежды не было; сомнения не оставалось никакого; все было так!"
+        },
+        "raskolnikov_lizaveta_account": {
+          "chapter": 30,
+          "paragraph": 60,
+          "start": 8861,
+          "end": 8915,
+          "reveal_offset": 9011,
+          "quote": "он Лизавету эту… убить не хотел… Он ее… убил нечаянно…"
+        },
+        "raskolnikov_tells_sonya": {
+          "chapter": 30,
+          "paragraph": 69,
+          "start": 11257,
+          "end": 11313,
+          "reveal_offset": 11313,
+          "quote": "Он совсем, совсем не так думал открыть ей, но вышло так."
+        },
+        "sonya_will_stay": {
+          "chapter": 30,
+          "paragraph": 77,
+          "start": 12312,
+          "end": 12390,
+          "reveal_offset": 12502,
+          "quote": "– Нет, нет; никогда и нигде! – вскрикнула Соня, – за тобой пойду, всюду пойду!"
+        },
+        "sonya_asked_to_stay": {
+          "chapter": 30,
+          "paragraph": 76,
+          "start": 12233,
+          "end": 12262,
+          "reveal_offset": 12310,
+          "quote": "– Так не оставишь меня, Соня?"
+        },
+        "sonya_letters": {
+          "chapter": 40,
+          "paragraph": 10,
+          "start": 13961,
+          "end": 14109,
+          "reveal_offset": 15089,
+          "quote": "Устроилась она чрез Соню, которая аккуратно каждый месяц писала в Петербург на имя Разумихина и аккуратно каждый месяц получала из Петербурга ответ."
+        },
+        "raskolnikov_exile": {
+          "chapter": 40,
+          "paragraph": 10,
+          "start": 13873,
+          "end": 13959,
+          "reveal_offset": 15089,
+          "quote": "корреспонденция с Петербургом установилась еще с самого начала водворения его в Сибири"
+        },
+        "sonya_follows_raskolnikov": {
+          "chapter": 41,
+          "paragraph": 18,
+          "start": 7275,
+          "end": 7343,
+          "reveal_offset": 8387,
+          "quote": "А между тем все уже знали ее, знали и то, что она за ним последовала"
+        },
+        "sonya_visits_hospital": {
+          "chapter": 41,
+          "paragraph": 20,
+          "start": 10922,
+          "end": 10998,
+          "reveal_offset": 11739,
+          "quote": "Соня, во все время болезни его, могла только два раза его навестить в палате"
+        },
+        "sonya_waits_at_hospital": {
+          "chapter": 41,
+          "paragraph": 20,
+          "start": 11064,
+          "end": 11137,
+          "reveal_offset": 11739,
+          "quote": "Но она часто приходила на госпитальный двор, под окна, особенно под вечер"
+        }
+      },
+      "people": {
+        "raskolnikov": [
+          {
+            "text": "Раскольников",
+            "forms": [
+              "Раскольникова",
+              "Раскольникову"
+            ],
+            "source": "student"
+          },
+          {
+            "text": "Родя",
+            "source": "rodya_name",
+            "nickname": "household"
+          },
+          {
+            "text": "Родион Романыч Раскольников",
+            "source": "rodion_full_name"
+          }
+        ],
+        "alyona": [
+          {
+            "text": "Алёна Ивановна",
+            "forms": [
+              "Алёне Ивановне",
+              "Алёну Ивановну",
+              "Алёны Ивановны"
+            ],
+            "source": "alyona"
+          }
+        ],
+        "marmeladov": [
+          {
+            "text": "Мармеладов",
+            "forms": [
+              "Мармеладова",
+              "Мармеладову",
+              "Мармеладовым"
+            ],
+            "source": "marmeladov"
+          }
+        ],
+        "katerina": [
+          {
+            "text": "Катерина Ивановна",
+            "forms": [
+              "Катерины Ивановны",
+              "Катерину Ивановну",
+              "Катерине Ивановне"
+            ],
+            "source": "katerina"
+          }
+        ],
+        "crime:3:5413": [
+          {
+            "text": "Дуня",
+            "source": "dunya_sister",
+            "nickname": "household"
+          },
+          {
+            "text": "Дунечка",
+            "forms": [
+              "Дунечке",
+              "Дунечку",
+              "Дуне",
+              "Дуню"
+            ],
+            "source": "dunya_diminutive"
+          },
+          {
+            "text": "Авдотья Романовна",
+            "source": "dunya_full_name"
+          }
+        ],
+        "sonya": [
+          {
+            "text": "Соня",
+            "forms": [
+              "Соне",
+              "Сони",
+              "Соню",
+              "Соней"
+            ],
+            "source": "sonya"
+          },
+          {
+            "text": "Софья Семёновна",
+            "forms": [
+              "Софью Семёновну",
+              "Софьи Семёновны"
+            ],
+            "source": "sofia"
+          }
+        ],
+        "crime:5:17985": [
+          {
+            "text": "Лизавета Ивановна",
+            "forms": [
+              "Лизавета",
+              "Лизавету",
+              "Лизавете"
+            ],
+            "source": "lizaveta_sister"
+          }
+        ],
+        "crime:4:22595": [
+          {
+            "text": "Разумихин",
+            "forms": [
+              "Разумихину",
+              "Разумихиным",
+              "Разумихина"
+            ],
+            "source": "razumikhin_classmate"
+          },
+          {
+            "text": "Вразумихин",
+            "source": "razumikhin_reveals"
+          }
+        ],
+        "crime:14:36445": [
+          {
+            "text": "Пульхерия Александровна Раскольникова",
+            "forms": [
+              "Пульхерия Александровна",
+              "Пульхерии Александровне"
+            ],
+            "source": "pulcheria_full"
+          }
+        ],
+        "crime:3:15069": [
+          {
+            "text": "Пётр Петрович Лужин",
+            "forms": [
+              "Лужин",
+              "Лужина",
+              "Лужину",
+              "Пётр Петрович",
+              "Петру Петровичу"
+            ],
+            "source": "luzhin_name"
+          }
+        ],
+        "crime:3:6653": [
+          {
+            "text": "Свидригайлов",
+            "forms": [
+              "Свидригайлова",
+              "Свидригайлову"
+            ],
+            "source": "marfa_wedding"
+          }
+        ],
+        "crime:3:8032": [
+          {
+            "text": "Марфа Петровна",
+            "forms": [
+              "Марфы Петровны",
+              "Марфу Петровну"
+            ],
+            "source": "marfa_wedding"
+          }
+        ],
+        "crime:3:1690": [
+          {
+            "text": "Настасья",
+            "forms": [
+              "Настасье",
+              "Настасью"
+            ],
+            "source": "nastasia_cook"
+          }
+        ],
+        "crime:3:2828": [
+          {
+            "text": "Прасковья Павловна",
+            "forms": [
+              "Прасковьи Павловны",
+              "Прасковье Павловне"
+            ],
+            "source": "host_praskovya"
+          }
+        ],
+        "crime:2:18077": [
+          {
+            "text": "Капернаумов",
+            "forms": [
+              "Капернаумова",
+              "Капернаумову"
+            ],
+            "source": "kapern_name"
+          }
+        ],
+        "crime:10:3012": [
+          {
+            "text": "Зосимов",
+            "forms": [
+              "Зосимова",
+              "Зосимову"
+            ],
+            "source": "zosimov_physician"
+          }
+        ],
+        "crime:8:33840": [
+          {
+            "text": "Порфирий Петрович",
+            "forms": [
+              "Порфирий",
+              "Порфирия",
+              "Порфирию",
+              "Порфирия Петровича"
+            ],
+            "source": "porfiry_office"
+          }
+        ],
+        "crime:14:3543": [
+          {
+            "text": "Поленька",
+            "forms": [
+              "Полечка",
+              "Поля",
+              "Поленьке"
+            ],
+            "source": "pola_name"
+          }
+        ],
+        "crime:14:6843": [
+          {
+            "text": "Лидочка",
+            "forms": [
+              "Лидочку",
+              "Лидочке"
+            ],
+            "source": "lida_name"
+          }
+        ]
+      },
+      "facts": [
+        {
+          "id": "raskolnikov_student",
+          "kind": "occupation",
+          "subject": "raskolnikov",
+          "text": "Раскольников представляется студентом.",
+          "evidence": [
+            [
+              "student"
+            ]
+          ]
+        },
+        {
+          "id": "raskolnikov_rented_room",
+          "kind": "trait",
+          "facet": "address",
+          "subject": "raskolnikov",
+          "text": "В начале романа Раскольников снимает каморку в С-м переулке.",
+          "topics": [
+            "жильё",
+            "квартира",
+            "адрес"
+          ],
+          "evidence": [
+            [
+              "raskolnikov_room",
+              "student"
+            ]
+          ]
+        },
+        {
+          "id": "alyona_occupation",
+          "kind": "occupation",
+          "subject": "alyona",
+          "text": "Алёна Ивановна выдаёт деньги под залог.",
+          "evidence": [
+            [
+              "alyona",
+              "pledge"
+            ]
+          ]
+        },
+        {
+          "id": "pledge",
+          "kind": "relation",
+          "subject": "alyona",
+          "target": "raskolnikov",
+          "text": "Алёна Ивановна даёт Раскольникову деньги под залог часов.",
+          "evidence": [
+            [
+              "student",
+              "alyona",
+              "pledge"
+            ]
+          ],
+          "predicate": "lends_to"
+        },
+        {
+          "id": "marmeladov_rank",
+          "kind": "occupation",
+          "facet": "rank",
+          "subject": "marmeladov",
+          "text": "Мармеладов называет свой чин — титулярный советник.",
+          "evidence": [
+            [
+              "marmeladov"
+            ]
+          ]
+        },
+        {
+          "id": "marmeladov_marriage",
+          "kind": "relation",
+          "subject": "marmeladov",
+          "target": "katerina",
+          "text": "Катерина Ивановна — супруга Мармеладова.",
+          "evidence": [
+            [
+              "marmeladov",
+              "katerina"
+            ]
+          ],
+          "predicate": "spouse_of"
+        },
+        {
+          "id": "sonya_parent",
+          "kind": "relation",
+          "subject": "marmeladov",
+          "target": "sonya",
+          "text": "Мармеладов — отец Сони.",
+          "evidence": [
+            [
+              "marmeladov",
+              "daughter",
+              "sonya"
+            ],
+            [
+              "marmeladov",
+              "sofia"
+            ]
+          ],
+          "predicate": "parent_of"
+        },
+        {
+          "id": "sonya_lessons",
+          "kind": "relation",
+          "subject": "marmeladov",
+          "target": "sonya",
+          "text": "Мармеладов занимался с Соней географией и всемирной историей.",
+          "evidence": [
+            [
+              "marmeladov",
+              "sonya",
+              "lessons"
+            ]
+          ],
+          "predicate": "teacher_of"
+        },
+        {
+          "id": "katerina_age",
+          "kind": "age",
+          "subject": "katerina",
+          "text": "Раскольникову кажется, что Катерине Ивановне около тридцати лет.",
+          "evidence": [
+            [
+              "katerina",
+              "katerina_age"
+            ]
+          ]
+        },
+        {
+          "id": "dunya_is_sister",
+          "kind": "relation",
+          "subject": "crime:3:5413",
+          "target": "raskolnikov",
+          "text": "Дуня — сестра Раскольникова.",
+          "evidence": [
+            [
+              "student",
+              "dunya_sister"
+            ]
+          ],
+          "predicate": "sibling_of"
+        },
+        {
+          "id": "raskolnikov_sonya_acquaintance",
+          "kind": "relation",
+          "subject": "raskolnikov",
+          "target": "sonya",
+          "text": "Раскольников и Соня знакомы. Он впервые увидел её за день до того, как она пришла к нему.",
+          "evidence": [
+            [
+              "sonya_meets_raskolnikov"
+            ]
+          ],
+          "predicate": "knows"
+        },
+        {
+          "id": "raskolnikov_sonya_love",
+          "kind": "relation",
+          "subject": "raskolnikov",
+          "target": "sonya",
+          "text": "К финалу романа Раскольников и Соня любят друг друга.",
+          "evidence": [
+            [
+              "raskolnikov_at_river",
+              "sonya_at_river",
+              "love"
+            ]
+          ],
+          "predicate": "loves"
+        },
+        {
+          "id": "pulcheria_is_mother_of_rodion",
+          "kind": "relation",
+          "subject": "crime:14:36445",
+          "target": "raskolnikov",
+          "predicate": "parent_of",
+          "text": "Пульхерия Александровна — мать Раскольникова.",
+          "evidence": [
+            [
+              "pulcheria_full",
+              "pulcheria_son"
+            ]
+          ]
+        },
+        {
+          "id": "pulcheria_is_mother_of_dunya",
+          "kind": "relation",
+          "subject": "crime:14:36445",
+          "target": "crime:3:5413",
+          "predicate": "parent_of",
+          "text": "Пульхерия Александровна — мать Дуни.",
+          "evidence": [
+            [
+              "pulcheria_full",
+              "pulcheria_daughter"
+            ]
+          ]
+        },
+        {
+          "id": "lizaveta_is_sister",
+          "kind": "relation",
+          "subject": "crime:5:17985",
+          "target": "alyona",
+          "predicate": "sibling_of",
+          "text": "Лизавета — младшая сестра Алёны Ивановны.",
+          "evidence": [
+            [
+              "lizaveta_sister"
+            ]
+          ]
+        },
+        {
+          "id": "katerina_is_stepmother",
+          "kind": "relation",
+          "subject": "katerina",
+          "target": "sonya",
+          "predicate": "step_parent_of",
+          "text": "Катерина Ивановна — мачеха Сони, дочери Мармеладова от первого брака.",
+          "evidence": [
+            [
+              "katerina",
+              "daughter",
+              "stepmother",
+              "sonya"
+            ]
+          ]
+        },
+        {
+          "id": "razumikhin_university_friend",
+          "kind": "relation",
+          "subject": "crime:4:22595",
+          "target": "raskolnikov",
+          "predicate": "friend_of",
+          "text": "Разумихин и Раскольников — друзья и бывшие товарищи по университету.",
+          "evidence": [
+            [
+              "razumikhin_classmate",
+              "razumikhin_friend_early"
+            ]
+          ]
+        },
+        {
+          "id": "luzhin_dunya_engagement",
+          "kind": "relation",
+          "subject": "crime:3:15069",
+          "target": "crime:3:5413",
+          "predicate": "fiance_of",
+          "text": "По письму матери, Дуня приняла предложение Лужина, и он стал её женихом.",
+          "evidence": [
+            [
+              "luzhin_name",
+              "dunya_accepts_engagement"
+            ]
+          ]
+        },
+        {
+          "id": "dunya_ends_engagement",
+          "kind": "relation",
+          "subject": "crime:3:5413",
+          "target": "crime:3:15069",
+          "predicate": "ends_engagement_with",
+          "text": "Дуня разрывает помолвку с Лужиным и просит его уйти.",
+          "evidence": [
+            [
+              "luzhin_name",
+              "dunya_accepts_engagement",
+              "dunya_breaks_engagement",
+              "luzhin_leaves"
+            ]
+          ]
+        },
+        {
+          "id": "dunya_razumikhin_marriage",
+          "kind": "relation",
+          "subject": "crime:3:5413",
+          "target": "crime:4:22595",
+          "predicate": "spouse_of",
+          "text": "В эпилоге Дуня выходит замуж за Разумихина.",
+          "evidence": [
+            [
+              "dunya_razumikhin_wed"
+            ]
+          ]
+        },
+        {
+          "id": "marfa_svidrigailov_marriage",
+          "kind": "relation",
+          "subject": "crime:3:6653",
+          "target": "crime:3:8032",
+          "predicate": "spouse_of",
+          "text": "Марфа Петровна — жена Свидригайлова.",
+          "evidence": [
+            [
+              "marfa_wedding"
+            ]
+          ]
+        },
+        {
+          "id": "marfa_redeems_svidrigailov",
+          "kind": "relation",
+          "subject": "crime:3:8032",
+          "target": "crime:3:6653",
+          "predicate": "redeems_debt_of",
+          "text": "По рассказу Свидригайлова, Марфа Петровна выкупила его из долговой тюрьмы.",
+          "evidence": [
+            [
+              "svidrigailov_speaker",
+              "marfa_redeems"
+            ]
+          ]
+        },
+        {
+          "id": "praskovya_raskolnikov_landlady",
+          "kind": "relation",
+          "subject": "crime:3:2828",
+          "target": "raskolnikov",
+          "predicate": "landlord_of",
+          "text": "Прасковья Павловна — квартирная хозяйка Раскольникова.",
+          "evidence": [
+            [
+              "student",
+              "nastasia_cook",
+              "landlady_claim"
+            ]
+          ]
+        },
+        {
+          "id": "nastasia_helps_raskolnikov",
+          "kind": "relation",
+          "subject": "crime:3:1690",
+          "target": "raskolnikov",
+          "predicate": "attends_to",
+          "text": "Настасья прислуживала Раскольникову, жильцу своей хозяйки.",
+          "evidence": [
+            [
+              "student",
+              "nastasia_cook",
+              "nastasia_tenant"
+            ]
+          ]
+        },
+        {
+          "id": "nastasia_serves_praskovya",
+          "kind": "relation",
+          "subject": "crime:3:1690",
+          "target": "crime:3:2828",
+          "predicate": "works_for",
+          "text": "Настасья — кухарка и служанка Прасковьи Павловны.",
+          "evidence": [
+            [
+              "nastasia_cook",
+              "landlady_claim"
+            ]
+          ]
+        },
+        {
+          "id": "kapern_rents_to_sonya",
+          "kind": "relation",
+          "subject": "crime:2:18077",
+          "target": "sonya",
+          "predicate": "landlord_of",
+          "text": "Соня снимает комнату у портного Капернаумова.",
+          "evidence": [
+            [
+              "sonya_dwells",
+              "kapern_name",
+              "sonya_rents",
+              "sonya_confirms_rental"
+            ]
+          ]
+        },
+        {
+          "id": "zosimov_treats_raskolnikov",
+          "kind": "relation",
+          "subject": "crime:10:3012",
+          "target": "raskolnikov",
+          "predicate": "doctor_of",
+          "text": "Зосимов — лечащий врач Раскольникова.",
+          "evidence": [
+            [
+              "zosimov_physician",
+              "zosimov_patient"
+            ]
+          ]
+        },
+        {
+          "id": "porfiry_investigates",
+          "kind": "relation",
+          "subject": "crime:8:33840",
+          "target": "raskolnikov",
+          "predicate": "investigates_case_of",
+          "text": "Порфирий Петрович — следователь по делу, в котором он подозревает Раскольникова.",
+          "evidence": [
+            [
+              "porfiry_office",
+              "porfiry_discussion",
+              "porfiry_question"
+            ]
+          ]
+        },
+        {
+          "id": "polenka_lida_sisters",
+          "kind": "relation",
+          "subject": "crime:14:3543",
+          "target": "crime:14:6843",
+          "predicate": "sibling_of",
+          "text": "Поленька и Лидочка — сёстры, дочери Катерины Ивановны.",
+          "evidence": [
+            [
+              "pola_name",
+              "lida_name",
+              "pola_lida_family"
+            ]
+          ]
+        },
+        {
+          "id": "polenka_sonya_stepsisters",
+          "kind": "relation",
+          "subject": "crime:14:3543",
+          "target": "sonya",
+          "predicate": "step_sibling_of",
+          "text": "Поленька называет Соню сестрицей. У них нет общего родителя, их родители вступили в брак.",
+          "evidence": [
+            [
+              "katerina",
+              "daughter",
+              "stepmother",
+              "pola_sister_sonya",
+              "pola_speaks"
+            ]
+          ]
+        },
+        {
+          "id": "raskolnikov_former_student",
+          "kind": "occupation",
+          "subject": "raskolnikov",
+          "text": "Раскольников оставил университет из-за нехватки средств.",
+          "evidence": [
+            [
+              "student",
+              "mother_letter_revealed",
+              "university_left"
+            ]
+          ]
+        },
+        {
+          "id": "raskolnikov_tutoring",
+          "kind": "occupation",
+          "subject": "raskolnikov",
+          "text": "Раскольников давал платные уроки детям.",
+          "topics": [
+            "заработок",
+            "уроки",
+            "дети"
+          ],
+          "evidence": [
+            [
+              "student",
+              "raskolnikov_taught_children",
+              "raskolnikov_tutoring_pay"
+            ]
+          ]
+        },
+        {
+          "id": "lizaveta_age",
+          "kind": "age",
+          "subject": "crime:5:17985",
+          "text": "Лизавете тридцать пять лет.",
+          "evidence": [
+            [
+              "lizaveta_sister",
+              "lizaveta_age_early"
+            ]
+          ]
+        },
+        {
+          "id": "lizaveta_job",
+          "kind": "occupation",
+          "subject": "crime:5:17985",
+          "text": "Лизавета шьёт на продажу, нанимается мыть полы и отдаёт заработок сестре.",
+          "topics": [
+            "заработок"
+          ],
+          "evidence": [
+            [
+              "lizaveta_sister",
+              "lizaveta_work"
+            ]
+          ]
+        },
+        {
+          "id": "porfiry_job",
+          "kind": "occupation",
+          "subject": "crime:8:33840",
+          "text": "Порфирий Петрович — пристав следственных дел.",
+          "evidence": [
+            [
+              "porfiry_office"
+            ]
+          ]
+        },
+        {
+          "id": "polenka_ten",
+          "kind": "age",
+          "subject": "crime:14:3543",
+          "text": "Поленьке десять лет.",
+          "evidence": [
+            [
+              "polenka_age"
+            ]
+          ]
+        },
+        {
+          "id": "polenka_home_education",
+          "kind": "trait",
+          "facet": "education",
+          "subject": "crime:14:3543",
+          "text": "Поленька говорит, что её покойный отец научил её читать, грамматике и Закону Божию.",
+          "evidence": [
+            [
+              "polenka_father_sorrow",
+              "polenka_father_lessons"
+            ]
+          ],
+          "topics": [
+            "воспитание",
+            "обучение"
+          ]
+        },
+        {
+          "id": "dunya_portrait",
+          "kind": "trait",
+          "facet": "appearance",
+          "subject": "crime:3:5413",
+          "text": "Дуня высокая, стройная, сильная и самоуверенная.",
+          "evidence": [
+            [
+              "dunya_appearance"
+            ]
+          ],
+          "topics": [
+            "внешность",
+            "описание"
+          ]
+        },
+        {
+          "id": "kapern_tailor",
+          "kind": "occupation",
+          "subject": "crime:2:18077",
+          "text": "Капернаумов — портной.",
+          "evidence": [
+            [
+              "kapern_name"
+            ]
+          ]
+        },
+        {
+          "id": "razumikhin_origin",
+          "kind": "identity",
+          "facet": "origin",
+          "subject": "crime:4:22595",
+          "text": "Разумихин представляется Вразумихиным, студентом и дворянским сыном.",
+          "evidence": [
+            [
+              "razumikhin_reveals"
+            ]
+          ],
+          "topics": [
+            "сословие",
+            "происхождение"
+          ]
+        },
+        {
+          "id": "alyona_age",
+          "kind": "age",
+          "subject": "alyona",
+          "text": "Алёне Ивановне на вид около шестидесяти лет.",
+          "evidence": [
+            [
+              "alyona_age"
+            ]
+          ]
+        },
+        {
+          "id": "razumikhin_porfiry_kin",
+          "kind": "relation",
+          "subject": "crime:4:22595",
+          "target": "crime:8:33840",
+          "predicate": "relative_of",
+          "text": "Разумихин говорит, что Порфирий Петрович его родственник. Степень родства в этом разговоре он не уточняет.",
+          "evidence": [
+            [
+              "porfiry_kin_question",
+              "porfiry_kin_answer"
+            ]
+          ]
+        },
+        {
+          "id": "raskolnikov_confides_in_sonya",
+          "kind": "relation",
+          "subject": "raskolnikov",
+          "target": "sonya",
+          "predicate": "confides_in",
+          "text": "Раскольников доверяет Соне тайну своего преступления.",
+          "evidence": [
+            [
+              "raskolnikov_lizaveta_account",
+              "sonya_learns_truth",
+              "raskolnikov_tells_sonya"
+            ]
+          ]
+        },
+        {
+          "id": "sonya_promises_support",
+          "kind": "relation",
+          "subject": "sonya",
+          "target": "raskolnikov",
+          "predicate": "promises_support_to",
+          "text": "Соня обещает Раскольникову, что не оставит его после признания.",
+          "evidence": [
+            [
+              "sonya_asked_to_stay",
+              "sonya_will_stay"
+            ]
+          ]
+        },
+        {
+          "id": "sonya_razumikhin_correspondence",
+          "kind": "relation",
+          "subject": "sonya",
+          "target": "crime:4:22595",
+          "predicate": "corresponds_with",
+          "text": "Из Сибири Соня каждый месяц пишет Разумихину о Раскольникове и получает ответ.",
+          "evidence": [
+            [
+              "raskolnikov_exile",
+              "sonya_letters"
+            ]
+          ]
+        },
+        {
+          "id": "sonya_cares_in_siberia",
+          "kind": "relation",
+          "subject": "sonya",
+          "target": "raskolnikov",
+          "predicate": "supports",
+          "text": "Соня — близкий Раскольникову человек. Она последовала за ним в Сибирь и навещает его во время болезни.",
+          "evidence": [
+            [
+              "raskolnikov_exile",
+              "sonya_follows_raskolnikov",
+              "sonya_visits_hospital",
+              "sonya_waits_at_hospital"
+            ]
+          ]
+        }
+      ]
+    }
+  }
+}

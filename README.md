@@ -4,8 +4,8 @@
 [«Интуиция»](https://readintuition.ru). Фича помогает вспомнить, кто есть кто, разобраться
 в отношениях героев и задать вопрос в чате без спойлеров из непрочитанной части книги.
 
-Это учебный репозиторий курса ITMO ML System Design. Сейчас описаны решение и план пилота;
-реализация сервиса запланирована на следующие этапы.
+Это учебный репозиторий курса ITMO ML System Design. В нём есть решение, план пилота и локальный
+сервис инференса для двух книг.
 
 ## Задача
 
@@ -52,8 +52,8 @@
 данных, вопросы в чате, карточки, схема отношений и антиспойлер. Используем готовые модели
 без дообучения и существующую инфраструктуру «Интуиции».
 
-Качество сравниваем с ручной разметкой героев, связей и характеристик, ответы проверяем
-на выборке не менее 100 вопросов по двум книгам. Основные ориентиры пилота:
+Качество сравниваем с ручной разметкой героев, связей и характеристик. Для итоговой оценки ответов
+готовим 300 закрытых сценариев по двум книгам. Основные ориентиры пилота:
 
 | Показатель | Цель |
 | --- | --- |
@@ -70,47 +70,144 @@
 
 ## Документация и структура
 
-Исследовательский анализ данных: [EDA двух EPUB, источники, код и визуализации](reports/eda/README.md).
-
-Дизайн-документ и схемы находятся в [PR с ДЗ №1](https://github.com/karpaff/intuition-sys-dis/pull/1).
-До его слияния файлы разработки доступны в ветке `hw_1`; README размещён отдельно в `main`.
-
-Структура ветки с ДЗ:
+- [Дизайн-документ](docs/ml_system_design_doc.md) и [раздел «Внедрение»](docs/ml_system_design_doc.md#4-внедрение).
+- [EDA двух EPUB](reports/eda/README.md) и [эксперименты с извлечением](reports/models/README.md).
+- [Качество инференса на 300 сценариях](reports/inference/quality-eval.md) и
+  [замеры нагрузки](reports/inference/load-test-passages.json).
 
 ```text
-docs/
-  ml_system_design_doc.md   # Цели, требования, сценарии, метрики и план решения
-  img/                     # Схемы бейзлайна и MVP
-src/intuition/             # Заготовка для кода следующих этапов
-pyproject.toml             # Настройки проекта и Ruff
-requirements-dev.txt      # Инструменты разработки
-.pre-commit-config.yaml    # Проверки перед коммитом
+docs/                # Дизайн-документ и схемы
+src/intuition/       # HTTP API, фильтрация по позиции и инференс
+data/inference/      # Демонстрационные аннотации и собранный каталог
+reports/             # EDA, эксперименты и результаты нагрузки
 ```
 
-## Настройка окружения
+## Запуск инференса
 
-Нужны Git и Python 3.11 или новее. Пока ДЗ №1 открыто, для работы с его файлами переключитесь
-на `hw_1`:
+Нужен Python 3.11+. Каталог для «Ионыча» и «Преступления и наказания» уже в репозитории.
+Сервис собирает ответы из сведений, подтверждённых к позиции чтения.
 
 ```bash
-git clone https://github.com/karpaff/intuition-sys-dis.git
-cd intuition-sys-dis
-git switch hw_1
 python3 -m venv .venv
 source .venv/bin/activate
-python -m pip install -r requirements-dev.txt
-pre-commit install
+python -m pip install -r requirements-inference.txt
+python -m uvicorn intuition.api:app --app-dir src --host 127.0.0.1 --port 8000 --no-access-log
 ```
 
-Проверки из корня репозитория:
+В другом терминале:
 
 ```bash
+curl -fsS http://127.0.0.1:8000/readyz
+curl -fsS http://127.0.0.1:8000/v1/books
+curl -fsS http://127.0.0.1:8000/v1/ask --json '{
+  "book_id": "ionych",
+  "edition_sha256": "309cc3c14436b2b6c4ad6aeb7b7a8ea14373be32fdd56305ac631fae413d42d7",
+  "position": {"chapter": 1, "offset": 5400},
+  "question": "Кем Старцев приходится Туркину?"
+}'
+```
+
+В ответе будут статус `answered`, сведения о визите Старцева и цитаты с координатами.
+Карточки доступны через `POST /v1/characters/{character_id}`, граф через `POST /v1/graph`.
+Они принимают те же данные о книге и позиции. Схема OpenAPI открывается в Swagger UI
+на `http://127.0.0.1:8000/docs`.
+
+Запуск в контейнере:
+
+```bash
+docker build -t intuition-characters .
+docker run --rm -p 127.0.0.1:8000:8000 intuition-characters
+```
+
+Чтобы пересобрать каталог, выполните `python scripts/eda.py` для подготовки исходных глав,
+затем `python scripts/build_inference_catalog.py`. Сборщик проверяет хеши глав и связывает
+короткие цитаты из аннотаций с точными смещениями в EPUB.
+
+### Расширенный каталог
+
+Индекс для обеих книг содержит 2 528 автоматически отобранных цитатных записей
+в дополнение к примерам, сверенным с EPUB. Для расширенного варианта соберите
+цитаты и абзацы из той же редакции EPUB, затем перезапустите Uvicorn.
+
+```bash
+python scripts/eda.py
+python scripts/extract_inference_facts.py --from-index
+```
+
+Приложение само подхватит `data/raw/catalog.full.json.gz`. Сборка из индекса и ответы на
+вопросы работают локально. Самостоятельный повтор модельного извлечения без
+`--from-index` требует переменных `YANDEX_API_KEY` и `YANDEX_FOLDER_ID` от dev-проекта.
+
+«Кто такой Раскольников?» выдаёт короткую справку. «Что известно о Раскольникове?»
+показывает все доступные сведения в поле `facts`. Вопросы о возрасте, прозвище,
+занятиях и других свойствах персонажа сначала ищут проверенные факты соответствующего
+типа. Например, «Какой чин у Мармеладова?» возвращает «титулярный советник» с цитатой.
+Для вопросов о конкретной сцене
+сервис ищет по доступным абзацам EPUB с учётом слов вопроса, персонажей и позиции
+чтения. Цитаты с координатами приходят в поле `passages` со статусом
+`related_evidence`. Упоминание нескольких персонажей само по себе не требует
+уточнения.
+Вопрос «Раскольников и Соня друг другу кто?» можно задать на разных позициях.
+Для главы 18 подойдёт конец главы, `offset: 22786`. В главе 2 эта связь ещё
+скрыта. В граф входят 39 сверенных связей. У них есть тип и направление, где оно
+важно (например, `parent_of` направлено от родителя к ребёнку). Граф хранит историю
+отношений. Так, помолвка Дуни с Лужиным и её разрыв видны с разных мест романа.
+Автоматически найденные выдержки доступны в карточке и в результатах поиска.
+
+При запуске в контейнере расширенный снимок можно подключить из локальной сборки.
+
+```bash
+docker run --rm -p 127.0.0.1:8000:8000 \
+  -v "$PWD/data/raw/catalog.full.json.gz:/app/data/raw/catalog.full.json.gz:ro" intuition-characters
+```
+
+### Резервный поиск по смыслу
+
+Локальный ранжировщик сравнивает результат поиска по словам с четырьмя последними
+прочитанными абзацами. Он выбирает сцену, если её оценка уверенно выше. Когда поиск
+по словам не дал результата, ранжировщик проверяет до трёх близких отрывков.
+Для запуска скачайте веса и задайте путь к папке модели при запуске API.
+
+```bash
+python -m pip install -r requirements-reranker.txt
+python - <<'PY'
+from huggingface_hub import snapshot_download
+
+snapshot_download(
+    "ARGA100/ru-reranker-modernbert-small",
+    revision="8d4ea05",
+    local_dir="data/raw/reranker",
+    allow_patterns=["config.json", "model.safetensors", "tokenizer.json", "tokenizer_config.json"],
+)
+PY
+INTUITION_RERANKER=data/raw/reranker python -m uvicorn intuition.api:app --app-dir src
+```
+
+Книги и вопросы обрабатываются локально. Без `INTUITION_RERANKER` действует
+поиск по словам и контексту сцены. [Описание модели](https://huggingface.co/ARGA100/ru-reranker-modernbert-small).
+
+## Проверки
+
+```bash
+python -m pip install -r requirements-dev.txt
+PYTHONPATH=src:scripts python -m unittest discover -s tests
 ruff check .
 ruff format --check .
 pre-commit run --all-files
 ```
 
-Для автоматического форматирования: `ruff format .`.
+Проверки поиска фактов и графа на расширенном каталоге:
+
+```bash
+PYTHONPATH=src python scripts/eval_character_facts.py data/raw/catalog.full.json.gz
+PYTHONPATH=src python scripts/eval_character_graph.py data/raw/catalog.full.json.gz
+```
+
+Для повторного замера запустите один экземпляр сервиса и выполните:
+
+```bash
+python scripts/load_test_inference.py --concurrency 1 8 32 64 --requests 2400 --rounds 3
+```
 
 Каждое ДЗ оформляется отдельной веткой `hw_n` и pull request в `main`.
 Работу проверяют ментор и кросс-ревьюеры.
