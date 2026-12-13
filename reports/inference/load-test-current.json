@@ -1,0 +1,569 @@
+{
+  "started_at_utc": "2026-12-13T10:48:46+00:00",
+  "host": "macOS-26.5.2-arm64-arm-64bit",
+  "logical_cpus": 8,
+  "python": "3.11.5",
+  "client_environment": {
+    "fastapi": "0.135.3",
+    "uvicorn": "0.43.0",
+    "starlette": "1.0.0",
+    "pydantic": "2.12.5"
+  },
+  "requests_per_round": 240,
+  "warmup_requests": 64,
+  "workload": "expanded",
+  "levels": [
+    {
+      "concurrency": 1,
+      "requests": 720,
+      "successful": 720,
+      "errors": {},
+      "over_5s": 0,
+      "p50_ms": 2.639,
+      "p95_ms": 166.839,
+      "p99_ms": 247.721,
+      "requests_per_second": 27.31,
+      "runs": [
+        {
+          "seconds": 8.221,
+          "requests_per_second": 29.2,
+          "requests": 240,
+          "successful": 240,
+          "errors": {},
+          "over_5s": 0,
+          "p50_ms": 2.555,
+          "p95_ms": 164.38,
+          "p99_ms": 181.426
+        },
+        {
+          "seconds": 9.973,
+          "requests_per_second": 24.07,
+          "requests": 240,
+          "successful": 240,
+          "errors": {},
+          "over_5s": 0,
+          "p50_ms": 2.726,
+          "p95_ms": 206.057,
+          "p99_ms": 315.324
+        },
+        {
+          "seconds": 8.169,
+          "requests_per_second": 29.38,
+          "requests": 240,
+          "successful": 240,
+          "errors": {},
+          "over_5s": 0,
+          "p50_ms": 2.613,
+          "p95_ms": 160.799,
+          "p99_ms": 181.084
+        }
+      ],
+      "scenarios": {
+        "ask_person": {
+          "requests": 72,
+          "successful": 72,
+          "errors": {},
+          "over_5s": 0,
+          "p50_ms": 1.017,
+          "p95_ms": 1.353,
+          "p99_ms": 1.734
+        },
+        "ask_relation": {
+          "requests": 72,
+          "successful": 72,
+          "errors": {},
+          "over_5s": 0,
+          "p50_ms": 2.324,
+          "p95_ms": 3.244,
+          "p99_ms": 4.04
+        },
+        "ask_before_reveal": {
+          "requests": 72,
+          "successful": 72,
+          "errors": {},
+          "over_5s": 0,
+          "p50_ms": 0.74,
+          "p95_ms": 1.144,
+          "p99_ms": 1.52
+        },
+        "ask_followup": {
+          "requests": 72,
+          "successful": 72,
+          "errors": {},
+          "over_5s": 0,
+          "p50_ms": 0.935,
+          "p95_ms": 1.443,
+          "p99_ms": 1.859
+        },
+        "card_ionych": {
+          "requests": 72,
+          "successful": 72,
+          "errors": {},
+          "over_5s": 0,
+          "p50_ms": 2.847,
+          "p95_ms": 4.186,
+          "p99_ms": 4.805
+        },
+        "card_crime": {
+          "requests": 72,
+          "successful": 72,
+          "errors": {},
+          "over_5s": 0,
+          "p50_ms": 12.306,
+          "p95_ms": 17.51,
+          "p99_ms": 28.139
+        },
+        "graph_ionych": {
+          "requests": 72,
+          "successful": 72,
+          "errors": {},
+          "over_5s": 0,
+          "p50_ms": 1.378,
+          "p95_ms": 2.125,
+          "p99_ms": 2.641
+        },
+        "graph_crime": {
+          "requests": 72,
+          "successful": 72,
+          "errors": {},
+          "over_5s": 0,
+          "p50_ms": 6.906,
+          "p95_ms": 10.159,
+          "p99_ms": 11.098
+        },
+        "ask_scene_ionych": {
+          "requests": 72,
+          "successful": 72,
+          "errors": {},
+          "over_5s": 0,
+          "p50_ms": 140.954,
+          "p95_ms": 206.057,
+          "p99_ms": 348.624
+        },
+        "ask_scene_crime": {
+          "requests": 72,
+          "successful": 72,
+          "errors": {},
+          "over_5s": 0,
+          "p50_ms": 163.139,
+          "p95_ms": 260.424,
+          "p99_ms": 381.285
+        }
+      }
+    },
+    {
+      "concurrency": 8,
+      "requests": 720,
+      "successful": 720,
+      "errors": {},
+      "over_5s": 0,
+      "p50_ms": 310.449,
+      "p95_ms": 500.287,
+      "p99_ms": 584.725,
+      "requests_per_second": 28.67,
+      "runs": [
+        {
+          "seconds": 8.213,
+          "requests_per_second": 29.22,
+          "requests": 240,
+          "successful": 240,
+          "errors": {},
+          "over_5s": 0,
+          "p50_ms": 310.885,
+          "p95_ms": 473.356,
+          "p99_ms": 519.654
+        },
+        {
+          "seconds": 8.43,
+          "requests_per_second": 28.47,
+          "requests": 240,
+          "successful": 240,
+          "errors": {},
+          "over_5s": 0,
+          "p50_ms": 303.482,
+          "p95_ms": 477.628,
+          "p99_ms": 584.725
+        },
+        {
+          "seconds": 8.47,
+          "requests_per_second": 28.33,
+          "requests": 240,
+          "successful": 240,
+          "errors": {},
+          "over_5s": 0,
+          "p50_ms": 313.826,
+          "p95_ms": 518.701,
+          "p99_ms": 685.529
+        }
+      ],
+      "scenarios": {
+        "ask_person": {
+          "requests": 72,
+          "successful": 72,
+          "errors": {},
+          "over_5s": 0,
+          "p50_ms": 187.098,
+          "p95_ms": 460.848,
+          "p99_ms": 500.466
+        },
+        "ask_relation": {
+          "requests": 72,
+          "successful": 72,
+          "errors": {},
+          "over_5s": 0,
+          "p50_ms": 305.045,
+          "p95_ms": 502.034,
+          "p99_ms": 532.632
+        },
+        "ask_before_reveal": {
+          "requests": 72,
+          "successful": 72,
+          "errors": {},
+          "over_5s": 0,
+          "p50_ms": 294.914,
+          "p95_ms": 476.886,
+          "p99_ms": 685.219
+        },
+        "ask_followup": {
+          "requests": 72,
+          "successful": 72,
+          "errors": {},
+          "over_5s": 0,
+          "p50_ms": 295.305,
+          "p95_ms": 478.152,
+          "p99_ms": 719.518
+        },
+        "card_ionych": {
+          "requests": 72,
+          "successful": 72,
+          "errors": {},
+          "over_5s": 0,
+          "p50_ms": 303.302,
+          "p95_ms": 478.594,
+          "p99_ms": 539.565
+        },
+        "card_crime": {
+          "requests": 72,
+          "successful": 72,
+          "errors": {},
+          "over_5s": 0,
+          "p50_ms": 318.113,
+          "p95_ms": 505.318,
+          "p99_ms": 541.721
+        },
+        "graph_ionych": {
+          "requests": 72,
+          "successful": 72,
+          "errors": {},
+          "over_5s": 0,
+          "p50_ms": 307.64,
+          "p95_ms": 472.015,
+          "p99_ms": 479.963
+        },
+        "graph_crime": {
+          "requests": 72,
+          "successful": 72,
+          "errors": {},
+          "over_5s": 0,
+          "p50_ms": 188.958,
+          "p95_ms": 388.972,
+          "p99_ms": 477.23
+        },
+        "ask_scene_ionych": {
+          "requests": 72,
+          "successful": 72,
+          "errors": {},
+          "over_5s": 0,
+          "p50_ms": 318.182,
+          "p95_ms": 509.359,
+          "p99_ms": 685.529
+        },
+        "ask_scene_crime": {
+          "requests": 72,
+          "successful": 72,
+          "errors": {},
+          "over_5s": 0,
+          "p50_ms": 343.145,
+          "p95_ms": 599.089,
+          "p99_ms": 721.802
+        }
+      }
+    },
+    {
+      "concurrency": 32,
+      "requests": 720,
+      "successful": 720,
+      "errors": {},
+      "over_5s": 0,
+      "p50_ms": 1235.171,
+      "p95_ms": 2895.476,
+      "p99_ms": 3779.172,
+      "requests_per_second": 20.77,
+      "runs": [
+        {
+          "seconds": 15.448,
+          "requests_per_second": 15.54,
+          "requests": 240,
+          "successful": 240,
+          "errors": {},
+          "over_5s": 0,
+          "p50_ms": 1859.463,
+          "p95_ms": 3560.561,
+          "p99_ms": 4092.126
+        },
+        {
+          "seconds": 10.608,
+          "requests_per_second": 22.62,
+          "requests": 240,
+          "successful": 240,
+          "errors": {},
+          "over_5s": 0,
+          "p50_ms": 1248.162,
+          "p95_ms": 2248.922,
+          "p99_ms": 2531.999
+        },
+        {
+          "seconds": 8.616,
+          "requests_per_second": 27.85,
+          "requests": 240,
+          "successful": 240,
+          "errors": {},
+          "over_5s": 0,
+          "p50_ms": 1055.555,
+          "p95_ms": 1483.594,
+          "p99_ms": 1646.185
+        }
+      ],
+      "scenarios": {
+        "ask_person": {
+          "requests": 72,
+          "successful": 72,
+          "errors": {},
+          "over_5s": 0,
+          "p50_ms": 1209.853,
+          "p95_ms": 2746.316,
+          "p99_ms": 3410.577
+        },
+        "ask_relation": {
+          "requests": 72,
+          "successful": 72,
+          "errors": {},
+          "over_5s": 0,
+          "p50_ms": 1197.36,
+          "p95_ms": 2753.16,
+          "p99_ms": 4092.126
+        },
+        "ask_before_reveal": {
+          "requests": 72,
+          "successful": 72,
+          "errors": {},
+          "over_5s": 0,
+          "p50_ms": 1163.307,
+          "p95_ms": 2857.645,
+          "p99_ms": 3776.786
+        },
+        "ask_followup": {
+          "requests": 72,
+          "successful": 72,
+          "errors": {},
+          "over_5s": 0,
+          "p50_ms": 1292.609,
+          "p95_ms": 3195.322,
+          "p99_ms": 3779.172
+        },
+        "card_ionych": {
+          "requests": 72,
+          "successful": 72,
+          "errors": {},
+          "over_5s": 0,
+          "p50_ms": 1230.515,
+          "p95_ms": 3147.174,
+          "p99_ms": 4061.624
+        },
+        "card_crime": {
+          "requests": 72,
+          "successful": 72,
+          "errors": {},
+          "over_5s": 0,
+          "p50_ms": 1182.705,
+          "p95_ms": 3288.992,
+          "p99_ms": 3891.248
+        },
+        "graph_ionych": {
+          "requests": 72,
+          "successful": 72,
+          "errors": {},
+          "over_5s": 0,
+          "p50_ms": 1207.737,
+          "p95_ms": 2315.196,
+          "p99_ms": 3412.505
+        },
+        "graph_crime": {
+          "requests": 72,
+          "successful": 72,
+          "errors": {},
+          "over_5s": 0,
+          "p50_ms": 1243.19,
+          "p95_ms": 2873.665,
+          "p99_ms": 3569.734
+        },
+        "ask_scene_ionych": {
+          "requests": 72,
+          "successful": 72,
+          "errors": {},
+          "over_5s": 0,
+          "p50_ms": 1306.002,
+          "p95_ms": 3194.508,
+          "p99_ms": 4590.927
+        },
+        "ask_scene_crime": {
+          "requests": 72,
+          "successful": 72,
+          "errors": {},
+          "over_5s": 0,
+          "p50_ms": 1330.498,
+          "p95_ms": 3124.514,
+          "p99_ms": 3891.024
+        }
+      }
+    },
+    {
+      "concurrency": 64,
+      "requests": 720,
+      "successful": 720,
+      "errors": {},
+      "over_5s": 0,
+      "p50_ms": 2077.697,
+      "p95_ms": 2859.812,
+      "p99_ms": 3597.907,
+      "requests_per_second": 27.06,
+      "runs": [
+        {
+          "seconds": 8.846,
+          "requests_per_second": 27.13,
+          "requests": 240,
+          "successful": 240,
+          "errors": {},
+          "over_5s": 0,
+          "p50_ms": 2174.64,
+          "p95_ms": 2885.278,
+          "p99_ms": 3196.38
+        },
+        {
+          "seconds": 9.135,
+          "requests_per_second": 26.27,
+          "requests": 240,
+          "successful": 240,
+          "errors": {},
+          "over_5s": 0,
+          "p50_ms": 1894.503,
+          "p95_ms": 3018.103,
+          "p99_ms": 3605.648
+        },
+        {
+          "seconds": 8.621,
+          "requests_per_second": 27.84,
+          "requests": 240,
+          "successful": 240,
+          "errors": {},
+          "over_5s": 0,
+          "p50_ms": 2041.664,
+          "p95_ms": 2593.74,
+          "p99_ms": 2748.389
+        }
+      ],
+      "scenarios": {
+        "ask_person": {
+          "requests": 72,
+          "successful": 72,
+          "errors": {},
+          "over_5s": 0,
+          "p50_ms": 1949.908,
+          "p95_ms": 2735.227,
+          "p99_ms": 3605.648
+        },
+        "ask_relation": {
+          "requests": 72,
+          "successful": 72,
+          "errors": {},
+          "over_5s": 0,
+          "p50_ms": 2073.67,
+          "p95_ms": 2900.485,
+          "p99_ms": 3507.22
+        },
+        "ask_before_reveal": {
+          "requests": 72,
+          "successful": 72,
+          "errors": {},
+          "over_5s": 0,
+          "p50_ms": 2109.563,
+          "p95_ms": 3011.384,
+          "p99_ms": 3605.108
+        },
+        "ask_followup": {
+          "requests": 72,
+          "successful": 72,
+          "errors": {},
+          "over_5s": 0,
+          "p50_ms": 2086.794,
+          "p95_ms": 2859.812,
+          "p99_ms": 3601.766
+        },
+        "card_ionych": {
+          "requests": 72,
+          "successful": 72,
+          "errors": {},
+          "over_5s": 0,
+          "p50_ms": 1963.73,
+          "p95_ms": 2705.335,
+          "p99_ms": 3605.596
+        },
+        "card_crime": {
+          "requests": 72,
+          "successful": 72,
+          "errors": {},
+          "over_5s": 0,
+          "p50_ms": 2069.112,
+          "p95_ms": 2727.316,
+          "p99_ms": 2898.48
+        },
+        "graph_ionych": {
+          "requests": 72,
+          "successful": 72,
+          "errors": {},
+          "over_5s": 0,
+          "p50_ms": 1967.558,
+          "p95_ms": 2747.225,
+          "p99_ms": 3606.675
+        },
+        "graph_crime": {
+          "requests": 72,
+          "successful": 72,
+          "errors": {},
+          "over_5s": 0,
+          "p50_ms": 1963.273,
+          "p95_ms": 2737.319,
+          "p99_ms": 2907.191
+        },
+        "ask_scene_ionych": {
+          "requests": 72,
+          "successful": 72,
+          "errors": {},
+          "over_5s": 0,
+          "p50_ms": 2217.237,
+          "p95_ms": 3019.131,
+          "p99_ms": 3826.001
+        },
+        "ask_scene_crime": {
+          "requests": 72,
+          "successful": 72,
+          "errors": {},
+          "over_5s": 0,
+          "p50_ms": 2186.488,
+          "p95_ms": 2994.538,
+          "p99_ms": 3597.907
+        }
+      }
+    }
+  ]
+}

@@ -17,16 +17,21 @@ from time import perf_counter
 HEADERS = {"Content-Type": "application/json"}
 
 
-def workload(books):
-    def scope(book, chapter):
+def workload(books, *, expanded=False):
+    def scope(book, chapter, offset=None):
         return {
             "book_id": book,
             "edition_sha256": books[book]["edition_sha256"],
-            "position": {"chapter": chapter, "offset": books[book]["chapter_lengths"][chapter - 1]},
+            "position": {
+                "chapter": chapter,
+                "offset": books[book]["chapter_lengths"][chapter - 1] if offset is None else offset,
+            },
         }
 
     ionych = scope("ionych", 1)
     crime = scope("crime", 2)
+    ionych_profile = scope("ionych", 5) if expanded else ionych
+    crime_profile = scope("crime", 41) if expanded else crime
     specs = [
         (
             "ask_person",
@@ -56,11 +61,36 @@ def workload(books):
             },
             {"status": "answered"},
         ),
-        ("card_ionych", "/v1/characters/startsev", ionych, {"id": "startsev"}),
-        ("card_crime", "/v1/characters/sonya", crime, {"id": "sonya"}),
-        ("graph_ionych", "/v1/graph", ionych, {}),
-        ("graph_crime", "/v1/graph", crime, {}),
+        ("card_ionych", "/v1/characters/startsev", ionych_profile, {"id": "startsev"}),
+        ("card_crime", "/v1/characters/sonya", crime_profile, {"id": "sonya"}),
+        ("graph_ionych", "/v1/graph", ionych_profile, {}),
+        ("graph_crime", "/v1/graph", crime_profile, {}),
     ]
+    if expanded:
+        specs.extend(
+            (
+                key,
+                "/v1/ask",
+                {**scope(book, chapter, offset), "question": question},
+                {"status": "related_evidence"},
+            )
+            for key, book, chapter, offset, question in [
+                (
+                    "ask_scene_ionych",
+                    "ionych",
+                    3,
+                    2641,
+                    "Как Екатерина Ивановна отреагировала на поцелуй Старцева?",
+                ),
+                (
+                    "ask_scene_crime",
+                    "crime",
+                    25,
+                    39399,
+                    "Как Порфирий ведёт себя во время разговора с Раскольниковым?",
+                ),
+            ]
+        )
     return [(key, path, json.dumps(body).encode(), expected) for key, path, body, expected in specs]
 
 
@@ -84,16 +114,23 @@ def request(connection, case):
         return key, perf_counter() - start, "transport_or_json_error"
 
 
-def round_trip(port, scenarios, concurrency, count):
+def round_trip(port, scenarios, concurrency, count, *, rotate=False):
     start_barrier = Barrier(concurrency + 1)
+
+    def scenario_for(index, batch):
+        start = batch * concurrency
+        width = min(concurrency, count - start)
+        # Rotate between batches while keeping the same aggregate number of each scenario.
+        offset = (index + batch) % width if rotate else index
+        return scenarios[(start + offset) % len(scenarios)]
 
     def worker(index):
         connection = HTTPConnection("127.0.0.1", port, timeout=5)
         try:
             start_barrier.wait()
             return [
-                request(connection, scenarios[i % len(scenarios)])
-                for i in range(index, count, concurrency)
+                request(connection, scenario_for(index, batch))
+                for batch in range(ceil((count - index) / concurrency))
             ]
         finally:
             connection.close()
@@ -122,8 +159,10 @@ def summary(samples):
     }
 
 
-def measure(port, scenarios, concurrency, count, repeats):
-    trials = [round_trip(port, scenarios, concurrency, count) for _ in range(repeats)]
+def measure(port, scenarios, concurrency, count, repeats, *, rotate=False):
+    trials = [
+        round_trip(port, scenarios, concurrency, count, rotate=rotate) for _ in range(repeats)
+    ]
     samples = [sample for _, rows in trials for sample in rows]
     return {
         "concurrency": concurrency,
@@ -157,9 +196,15 @@ def main():
     parser.add_argument("--concurrency", type=int, nargs="+", default=[1, 8, 32])
     parser.add_argument("--requests", type=int, default=1600, help="Requests per run")
     parser.add_argument("--rounds", type=int, default=3)
+    parser.add_argument("--expanded-workload", action="store_true")
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
-    if min(args.concurrency) < 1 or args.requests < max(8, *args.concurrency) or args.rounds < 1:
+    scenario_count = 10 if args.expanded_workload else 8
+    if (
+        min(args.concurrency) < 1
+        or args.requests < max(scenario_count, *args.concurrency)
+        or args.rounds < 1
+    ):
         parser.error("use positive concurrency and rounds and enough requests for all scenarios")
 
     connection = HTTPConnection("127.0.0.1", args.port, timeout=5)
@@ -171,8 +216,8 @@ def main():
         books = {entry["id"]: entry for entry in json.loads(response.read())["books"]}
     finally:
         connection.close()
-    scenarios = workload(books)
-    _, warmup = round_trip(args.port, scenarios, 4, 64)
+    scenarios = workload(books, expanded=args.expanded_workload)
+    _, warmup = round_trip(args.port, scenarios, 4, 64, rotate=args.expanded_workload)
     if any(status != "ok" for _, _, status in warmup):
         raise ValueError(f"Invalid warmup results: {summary(warmup)}")
     report = {
@@ -185,8 +230,16 @@ def main():
         },
         "requests_per_round": args.requests,
         "warmup_requests": len(warmup),
+        "workload": "expanded" if args.expanded_workload else "initial",
         "levels": [
-            measure(args.port, scenarios, value, args.requests, args.rounds)
+            measure(
+                args.port,
+                scenarios,
+                value,
+                args.requests,
+                args.rounds,
+                rotate=args.expanded_workload,
+            )
             for value in args.concurrency
         ],
     }
