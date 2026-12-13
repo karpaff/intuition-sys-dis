@@ -11,7 +11,7 @@ from intuition.api import app
 from intuition.inference import match_names
 
 CHALLENGE = Path(__file__).resolve().parents[1] / "data/eval/pilot/pack/relation_challenge.jsonl"
-SYMMETRIC = {"spouse_of", "sibling_of"}
+SYMMETRIC = {"spouse_of", "sibling_of", "step_sibling_of", "relative_of", "corresponds_with"}
 LEGACY_PREDICATES = {
     "marriage": "spouse_of",
     "turkin_daughter": "parent_of",

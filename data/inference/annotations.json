@@ -169,7 +169,19 @@
       "polenka_father_lessons": [14, 105, "а нас он читать учил, а меня грамматике и закону божию"],
       "polenka_father_sorrow": [14, 103, "– Папочку жалко! – проговорила она"],
       "dunya_appearance": [15, 60, "Авдотья Романовна была замечательно хороша собою – высокая, удивительно стройная, сильная, самоуверенная"],
-      "alyona_age": [1, 10, "старушонка, лет шестидесяти"]
+      "alyona_age": [1, 10, "старушонка, лет шестидесяти"],
+      "porfiry_kin_question": [18, 63, "Ты ведь знаешь этого… Как его!.. Порфирия Петровича?"],
+      "porfiry_kin_answer": [18, 64, "– Еще бы! Родственник."],
+      "sonya_learns_truth": [30, 67, "Но надежды не было; сомнения не оставалось никакого; все было так!"],
+      "raskolnikov_lizaveta_account": [30, 60, "он Лизавету эту… убить не хотел… Он ее… убил нечаянно…"],
+      "raskolnikov_tells_sonya": [30, 69, "Он совсем, совсем не так думал открыть ей, но вышло так."],
+      "sonya_will_stay": [30, 77, "– Нет, нет; никогда и нигде! – вскрикнула Соня, – за тобой пойду, всюду пойду!"],
+      "sonya_asked_to_stay": [30, 76, "– Так не оставишь меня, Соня?"],
+      "sonya_letters": [40, 10, "Устроилась она чрез Соню, которая аккуратно каждый месяц писала в Петербург на имя Разумихина и аккуратно каждый месяц получала из Петербурга ответ."],
+      "raskolnikov_exile": [40, 10, "корреспонденция с Петербургом установилась еще с самого начала водворения его в Сибири"],
+      "sonya_follows_raskolnikov": [41, 18, "А между тем все уже знали ее, знали и то, что она за ним последовала"],
+      "sonya_visits_hospital": [41, 20, "Соня, во все время болезни его, могла только два раза его навестить в палате"],
+      "sonya_waits_at_hospital": [41, 20, "Но она часто приходила на госпитальный двор, под окна, особенно под вечер"]
     },
     "people": {
       "raskolnikov": [
@@ -277,7 +289,12 @@
       {"id": "dunya_portrait", "kind": "trait", "facet": "appearance", "subject": "crime:3:5413", "text": "Дуня высокая, стройная, сильная и самоуверенная.", "evidence": [["dunya_appearance"]], "topics": ["внешность", "описание"]},
       {"id": "kapern_tailor", "kind": "occupation", "subject": "crime:2:18077", "text": "Капернаумов — портной.", "evidence": [["kapern_name"]]},
       {"id": "razumikhin_origin", "kind": "identity", "facet": "origin", "subject": "crime:4:22595", "text": "Разумихин представляется Вразумихиным, студентом и дворянским сыном.", "evidence": [["razumikhin_reveals"]], "topics": ["сословие", "происхождение"]},
-      {"id": "alyona_age", "kind": "age", "subject": "alyona", "text": "Алёне Ивановне на вид около шестидесяти лет.", "evidence": [["alyona_age"]]}
+      {"id": "alyona_age", "kind": "age", "subject": "alyona", "text": "Алёне Ивановне на вид около шестидесяти лет.", "evidence": [["alyona_age"]]},
+      {"id": "razumikhin_porfiry_kin", "kind": "relation", "subject": "crime:4:22595", "target": "crime:8:33840", "predicate": "relative_of", "text": "Разумихин говорит, что Порфирий Петрович его родственник. Степень родства в этом разговоре он не уточняет.", "evidence": [["porfiry_kin_question", "porfiry_kin_answer"]]},
+      {"id": "raskolnikov_confides_in_sonya", "kind": "relation", "subject": "raskolnikov", "target": "sonya", "predicate": "confides_in", "text": "Раскольников доверяет Соне тайну своего преступления.", "evidence": [["raskolnikov_lizaveta_account", "sonya_learns_truth", "raskolnikov_tells_sonya"]]},
+      {"id": "sonya_promises_support", "kind": "relation", "subject": "sonya", "target": "raskolnikov", "predicate": "promises_support_to", "text": "Соня обещает Раскольникову, что не оставит его после признания.", "evidence": [["sonya_asked_to_stay", "sonya_will_stay"]]},
+      {"id": "sonya_razumikhin_correspondence", "kind": "relation", "subject": "sonya", "target": "crime:4:22595", "predicate": "corresponds_with", "text": "Из Сибири Соня каждый месяц пишет Разумихину о Раскольникове и получает ответ.", "evidence": [["raskolnikov_exile", "sonya_letters"]]},
+      {"id": "sonya_cares_in_siberia", "kind": "relation", "subject": "sonya", "target": "raskolnikov", "predicate": "supports", "text": "Соня — близкий Раскольникову человек. Она последовала за ним в Сибирь и навещает его во время болезни.", "evidence": [["raskolnikov_exile", "sonya_follows_raskolnikov", "sonya_visits_hospital", "sonya_waits_at_hospital"]]}
     ],
     "identity_anchors": {
       "crime:8:33840": "порфири"

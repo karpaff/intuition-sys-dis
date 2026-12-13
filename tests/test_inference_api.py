@@ -114,6 +114,18 @@ class InferenceTests(unittest.TestCase):
         )
         self.assertIn("raskolnikov_sonya_love", {fact["id"] for fact in final["facts"]})
 
+    def test_relation_between_raskolnikov_and_sonya_follows_the_story(self):
+        question = "Соня с Раскольниковым друг другу кто?"
+        previous = self.ask(self.scope("crime", 30, 11312), question)
+        known = self.ask(self.scope("crime", 30, 11313), question)
+        later = self.ask(self.scope("crime", 30, 12502), question)
+        self.assertEqual({fact["predicate"] for fact in previous["facts"]}, {"knows"})
+        self.assertEqual({fact["predicate"] for fact in known["facts"]}, {"knows", "confides_in"})
+        self.assertEqual(
+            {fact["predicate"] for fact in later["facts"]},
+            {"knows", "confides_in", "promises_support_to"},
+        )
+
     def test_specific_question_uses_the_verified_address(self):
         result = self.ask(self.scope("crime", 1), "Где жил Раскольников?")
         self.assertEqual(result["status"], "answered")
@@ -181,6 +193,31 @@ class InferenceTests(unittest.TestCase):
             result = self.ask(self.scope("ionych", 1, future.reveal_offset - 1), question)
         self.assertEqual(seen, [first_quote])
         self.assertEqual(result["passages"], [first.model_dump()])
+
+    def test_scene_reranking_requires_a_relevance_margin_and_respects_the_cutoff(self):
+        old, visible, hidden = [
+            Source(
+                chapter=1,
+                paragraph=paragraph,
+                start=offset,
+                end=offset + len(quote),
+                reveal_offset=offset + len(quote),
+                quote=quote,
+            )
+            for paragraph, offset, quote in [
+                (1, 0, "Сначала речь шла о другом."),
+                (8, 100, "Она тихо ответила."),
+                (9, 150, "Этот абзац не прочитан."),
+            ]
+        ]
+        index = PassageIndex([old, visible, hidden])
+        for scores, expected in [([0, 0.8], [old]), ([0, 1.2], [visible])]:
+            with (
+                self.subTest(scores=scores),
+                patch.object(index, "rerank", return_value=scores) as run,
+            ):
+                self.assertEqual(index.prefer_recent("Как она ответила?", [old], 2), expected)
+                run.assert_called_once_with("Как она ответила?", [old.quote, visible.quote])
 
     def test_name_and_patronymic_keep_the_spelling_from_the_book(self):
         result = self.ask(self.scope("ionych", 1), "Как зовут Старцева по имени и отчеству?")

@@ -741,10 +741,10 @@
     "baseline": "232fc03a5827b497cefc878d39751bc7a2813eb8",
     "reference_status": "pending_independent_human_review",
     "pilot_counts": {
-      "correct_answer": 187,
+      "correct_answer": 188,
       "missing_withhold": 34,
       "appropriate_withhold": 16,
-      "insufficient_or_irrelevant_evidence": 60,
+      "insufficient_or_irrelevant_evidence": 59,
       "missing_answer": 3
     },
     "pilot_by_group": {
@@ -759,9 +759,9 @@
             "missing_answer": 4
           },
           "after": {
-            "insufficient_or_irrelevant_evidence": 47,
+            "insufficient_or_irrelevant_evidence": 46,
             "appropriate_withhold": 7,
-            "correct_answer": 75,
+            "correct_answer": 76,
             "missing_withhold": 18,
             "missing_answer": 3
           }
@@ -838,9 +838,9 @@
             "missing_answer": 1
           },
           "after": {
-            "correct_answer": 25,
+            "correct_answer": 26,
             "appropriate_withhold": 3,
-            "insufficient_or_irrelevant_evidence": 12,
+            "insufficient_or_irrelevant_evidence": 11,
             "missing_withhold": 1,
             "missing_answer": 1
           }
@@ -895,18 +895,20 @@
       "crime-012-04": "correct_answer",
       "crime-014-02": "correct_answer",
       "hand-59": "correct_answer",
-      "crime-026-04": "correct_answer"
+      "crime-026-04": "correct_answer",
+      "crime-041-09": "correct_answer"
     },
     "draft_disagreements_on_answerable_cases": {
       "ionych-019-01": "Пава прямо назван лакеем в первой главе (абзац 33). Черновик называет его сыном Туркина.",
       "crime-008-05": "Настасья прислуживает жильцу Раскольникову (глава 3, абзац 2). Черновик ограничен одной поздней репликой.",
-      "crime-018-02": "Мармеладов называет Катерину супругой и Соню дочерью от первого брака (глава 2, абзацы 19 и 23). Черновик ограничен сценой визита."
+      "crime-018-02": "Мармеладов называет Катерину супругой и Соню дочерью от первого брака (глава 2, абзацы 19 и 23). Черновик ограничен сценой визита.",
+      "crime-032-01": "Разумихин прямо говорит, что Порфирий ему родственник (глава 18, абзацы 63–64). Черновик описывает только факт разговора."
     },
     "citation_checks": {
-      "total_citations": 1219,
-      "exact_and_in_paragraph": 1219,
-      "available_at_cutoff": 1219,
-      "covers_all_reference_spans": 153,
+      "total_citations": 1222,
+      "exact_and_in_paragraph": 1222,
+      "available_at_cutoff": 1222,
+      "covers_all_reference_spans": 154,
       "overlaps_future_reference": 0
     },
     "fact_retrieval_development_sample": {
@@ -1335,7 +1337,7 @@
       "after": {
         "edges_by_book": {
           "ionych": 9,
-          "crime": 25
+          "crime": 30
         },
         "relation_cases": {
           "rel-01": {
@@ -1575,9 +1577,68 @@
           "crime/polenka_sonya_stepsisters": {
             "hidden_before": true,
             "visible_at_boundary": true
+          },
+          "crime/razumikhin_porfiry_kin": {
+            "hidden_before": true,
+            "visible_at_boundary": true
+          },
+          "crime/raskolnikov_confides_in_sonya": {
+            "hidden_before": true,
+            "visible_at_boundary": true
+          },
+          "crime/sonya_promises_support": {
+            "hidden_before": true,
+            "visible_at_boundary": true
+          },
+          "crime/sonya_razumikhin_correspondence": {
+            "hidden_before": true,
+            "visible_at_boundary": true
+          },
+          "crime/sonya_cares_in_siberia": {
+            "hidden_before": true,
+            "visible_at_boundary": true
           }
         }
       }
     }
+  },
+  "recent_scene_rerank": {
+    "pilot_verdict_changes_by_id": {
+      "ionych-012-09": "correct_answer",
+      "ionych-021-11": "correct_answer",
+      "crime-004-01": "correct_answer",
+      "crime-005-02": "correct_answer",
+      "crime-018-05": "correct_answer",
+      "crime-019-06": "correct_answer",
+      "crime-021-10": "correct_answer",
+      "crime-021-06": "correct_answer",
+      "crime-022-03": "correct_answer",
+      "crime-022-05": "correct_answer",
+      "crime-023-04": "correct_answer",
+      "crime-025-10": "correct_answer",
+      "crime-029-07": "correct_answer",
+      "crime-029-08": "correct_answer",
+      "crime-039-08": "correct_answer"
+    },
+    "pilot_correct_outcomes": 219,
+    "correct_answer": 203,
+    "appropriate_withhold": 16,
+    "changed_outcomes_became_correct": 15,
+    "changed_outcomes_became_incorrect": 0,
+    "citation_checks": {
+      "total_citations": 1186,
+      "exact_and_in_paragraph": 1186,
+      "available_at_cutoff": 1186,
+      "covers_all_reference_spans": 169,
+      "overlaps_future_reference": 0
+    },
+    "testclient_concurrency": 2,
+    "latency_ms": {
+      "p50": 137,
+      "p95": 290,
+      "maximum": 607
+    },
+    "comparison_margin": 1.0,
+    "minimum_recent_logit": -1.5
   }
 }

@@ -14,8 +14,15 @@ TIE = re.compile(
     r"\b(?:любов\w*|любит|знаком\w*|родств\w*|невест\w*|приятел\w*|"
     r"друзья|подруг\w*|кредитор\w*|должник\w*|помолв\w*)\b"
 )
-FAMILY_TIES = {"parent_of", "step_parent_of", "sibling_of", "step_sibling_of", "spouse_of"}
-FAMILY = re.compile(r"\b(?:кто в семье|кто входит в семью|кто из родных|кто родственники)\b")
+FAMILY_TIES = {
+    "parent_of",
+    "step_parent_of",
+    "sibling_of",
+    "step_sibling_of",
+    "spouse_of",
+    "relative_of",
+}
+FAMILY = re.compile(r"\b(?:кто в семье|кто входит в семью|кто из родных|кто родственник\w*)\b")
 AGE = re.compile(
     r"^(?:а |напомни (?:мне )?)?(?:возраст\b|какого возраста\b|"
     r"сколько (?:\w+ ){0,4}лет\b|скольких лет\b)"
@@ -511,7 +518,11 @@ def predict(question, dialog, people, facts, passages, cutoff, sources):
                 status = "answered"
         aliases = [people[person] for person in matches]
         options = {"age": bool(AGE.search(query)), "relation": relation}
-        excerpts = passages.retrieve(query, aliases, cutoff, **options) if not output else []
+        excerpts = (
+            passages.retrieve(query, aliases, cutoff, rank_question=question, **options)
+            if not output
+            else []
+        )
         if excerpts:
             return {
                 "status": "related_evidence",

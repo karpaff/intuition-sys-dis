@@ -45,6 +45,7 @@ RELATION_ROLES = concepts(
     }
 )
 MIN_RECENT_RELEVANCE = -1.5
+RECENT_REPLACEMENT_MARGIN = 1.0
 
 
 def passage_text(excerpts):
@@ -65,7 +66,7 @@ class PassageIndex:
             for word, frequency in counts.items()
         }
 
-    def retrieve(self, query, people, cutoff, *, age=False, relation=False):
+    def retrieve(self, query, people, cutoff, *, age=False, relation=False, rank_question=None):
         end = len(self.passages) if cutoff is None else bisect_right(self.positions, cutoff)
         if not end:
             return []
@@ -137,7 +138,28 @@ class PassageIndex:
             return self.search_recent(query, end, chapter)
         else:
             return []
-        return self.passages[first:last]
+        excerpts = self.passages[first:last]
+        if self.rerank and cutoff is not None and not age:
+            return self.prefer_recent(rank_question or query, excerpts, end)
+        return excerpts
+
+    def prefer_recent(self, question, excerpts, end):
+        latest = self.passages[end - 1]
+        first = end - 1
+        while first > max(0, end - 12):
+            previous = self.passages[first - 1]
+            if previous.chapter != latest.chapter or latest.paragraph - previous.paragraph >= 4:
+                break
+            first -= 1
+        recent = self.passages[first:end]
+        if recent == excerpts:
+            return excerpts
+        old_score, recent_score = self.rerank(
+            question, [passage_text(excerpts), passage_text(recent)]
+        )
+        if recent_score >= max(MIN_RECENT_RELEVANCE, old_score + RECENT_REPLACEMENT_MARGIN):
+            return recent
+        return excerpts
 
     def search_recent(self, query, end, chapter):
         windows = list(
