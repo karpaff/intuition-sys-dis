@@ -736,5 +736,848 @@
       "p95_ms": 178.51291525148554,
       "max_ms": 535.8047080080723
     }
+  },
+  "character_facts_and_relations": {
+    "baseline": "232fc03a5827b497cefc878d39751bc7a2813eb8",
+    "reference_status": "pending_independent_human_review",
+    "pilot_counts": {
+      "correct_answer": 187,
+      "missing_withhold": 34,
+      "appropriate_withhold": 16,
+      "insufficient_or_irrelevant_evidence": 60,
+      "missing_answer": 3
+    },
+    "pilot_by_group": {
+      "book": {
+        "crime": {
+          "total": 150,
+          "before": {
+            "insufficient_or_irrelevant_evidence": 53,
+            "appropriate_withhold": 6,
+            "correct_answer": 68,
+            "missing_withhold": 19,
+            "missing_answer": 4
+          },
+          "after": {
+            "insufficient_or_irrelevant_evidence": 47,
+            "appropriate_withhold": 7,
+            "correct_answer": 75,
+            "missing_withhold": 18,
+            "missing_answer": 3
+          }
+        },
+        "ionych": {
+          "total": 150,
+          "before": {
+            "correct_answer": 104,
+            "missing_withhold": 16,
+            "missing_answer": 4,
+            "appropriate_withhold": 9,
+            "insufficient_or_irrelevant_evidence": 17
+          },
+          "after": {
+            "correct_answer": 112,
+            "missing_withhold": 16,
+            "appropriate_withhold": 9,
+            "insufficient_or_irrelevant_evidence": 13
+          }
+        }
+      },
+      "category": {
+        "action": {
+          "total": 70,
+          "before": {
+            "missing_withhold": 9,
+            "appropriate_withhold": 8,
+            "correct_answer": 37,
+            "insufficient_or_irrelevant_evidence": 16
+          },
+          "after": {
+            "missing_withhold": 9,
+            "appropriate_withhold": 8,
+            "correct_answer": 37,
+            "insufficient_or_irrelevant_evidence": 16
+          }
+        },
+        "alias": {
+          "total": 25,
+          "before": {
+            "correct_answer": 15,
+            "missing_withhold": 1,
+            "missing_answer": 3,
+            "insufficient_or_irrelevant_evidence": 6
+          },
+          "after": {
+            "correct_answer": 18,
+            "missing_withhold": 1,
+            "insufficient_or_irrelevant_evidence": 6
+          }
+        },
+        "identity": {
+          "total": 32,
+          "before": {
+            "correct_answer": 11,
+            "missing_withhold": 9,
+            "insufficient_or_irrelevant_evidence": 10,
+            "missing_answer": 2
+          },
+          "after": {
+            "correct_answer": 14,
+            "missing_withhold": 9,
+            "insufficient_or_irrelevant_evidence": 8,
+            "missing_answer": 1
+          }
+        },
+        "relation": {
+          "total": 42,
+          "before": {
+            "correct_answer": 20,
+            "insufficient_or_irrelevant_evidence": 17,
+            "appropriate_withhold": 3,
+            "missing_withhold": 1,
+            "missing_answer": 1
+          },
+          "after": {
+            "correct_answer": 25,
+            "appropriate_withhold": 3,
+            "insufficient_or_irrelevant_evidence": 12,
+            "missing_withhold": 1,
+            "missing_answer": 1
+          }
+        },
+        "trait": {
+          "total": 66,
+          "before": {
+            "correct_answer": 39,
+            "missing_withhold": 9,
+            "insufficient_or_irrelevant_evidence": 13,
+            "missing_answer": 2,
+            "appropriate_withhold": 3
+          },
+          "after": {
+            "correct_answer": 43,
+            "missing_withhold": 8,
+            "insufficient_or_irrelevant_evidence": 10,
+            "appropriate_withhold": 4,
+            "missing_answer": 1
+          }
+        },
+        "viewpoint": {
+          "total": 65,
+          "before": {
+            "correct_answer": 50,
+            "missing_withhold": 6,
+            "insufficient_or_irrelevant_evidence": 8,
+            "appropriate_withhold": 1
+          },
+          "after": {
+            "correct_answer": 50,
+            "missing_withhold": 6,
+            "insufficient_or_irrelevant_evidence": 8,
+            "appropriate_withhold": 1
+          }
+        }
+      }
+    },
+    "pilot_verdict_changes_by_id": {
+      "crime-027-10": "appropriate_withhold",
+      "hand-03": "correct_answer",
+      "ionych-003-02": "correct_answer",
+      "ionych-007-01": "correct_answer",
+      "hand-10": "correct_answer",
+      "ionych-016-07": "correct_answer",
+      "ionych-019-02": "correct_answer",
+      "ionych-021-03": "correct_answer",
+      "hand-30": "correct_answer",
+      "hand-44": "correct_answer",
+      "hand-50": "correct_answer",
+      "crime-010-01": "correct_answer",
+      "crime-012-04": "correct_answer",
+      "crime-014-02": "correct_answer",
+      "hand-59": "correct_answer",
+      "crime-026-04": "correct_answer"
+    },
+    "draft_disagreements_on_answerable_cases": {
+      "ionych-019-01": "Пава прямо назван лакеем в первой главе (абзац 33). Черновик называет его сыном Туркина.",
+      "crime-008-05": "Настасья прислуживает жильцу Раскольникову (глава 3, абзац 2). Черновик ограничен одной поздней репликой.",
+      "crime-018-02": "Мармеладов называет Катерину супругой и Соню дочерью от первого брака (глава 2, абзацы 19 и 23). Черновик ограничен сценой визита."
+    },
+    "citation_checks": {
+      "total_citations": 1219,
+      "exact_and_in_paragraph": 1219,
+      "available_at_cutoff": 1219,
+      "covers_all_reference_spans": 153,
+      "overlaps_future_reference": 0
+    },
+    "fact_retrieval_development_sample": {
+      "before": {
+        "cases": 16,
+        "answered": 0,
+        "full_reference_coverage": 2,
+        "verdict_by_id": {
+          "turkin-role": {
+            "status": "related_evidence",
+            "total_citations": 7,
+            "exact_and_in_paragraph": 7,
+            "available_at_cutoff": 7,
+            "covers_all_reference_spans": false,
+            "overlaps_future_reference": false
+          },
+          "vera-prose": {
+            "status": "insufficient_context",
+            "total_citations": 0,
+            "exact_and_in_paragraph": 0,
+            "available_at_cutoff": 0,
+            "covers_all_reference_spans": false,
+            "overlaps_future_reference": false
+          },
+          "kotik-instrument": {
+            "status": "related_evidence",
+            "total_citations": 7,
+            "exact_and_in_paragraph": 7,
+            "available_at_cutoff": 7,
+            "covers_all_reference_spans": false,
+            "overlaps_future_reference": false
+          },
+          "kotik-young": {
+            "status": "related_evidence",
+            "total_citations": 5,
+            "exact_and_in_paragraph": 5,
+            "available_at_cutoff": 5,
+            "covers_all_reference_spans": false,
+            "overlaps_future_reference": false
+          },
+          "vera-illness": {
+            "status": "related_evidence",
+            "total_citations": 7,
+            "exact_and_in_paragraph": 7,
+            "available_at_cutoff": 7,
+            "covers_all_reference_spans": false,
+            "overlaps_future_reference": false
+          },
+          "startsev-account": {
+            "status": "related_evidence",
+            "total_citations": 7,
+            "exact_and_in_paragraph": 7,
+            "available_at_cutoff": 7,
+            "covers_all_reference_spans": false,
+            "overlaps_future_reference": false
+          },
+          "pava-grown": {
+            "status": "related_evidence",
+            "total_citations": 7,
+            "exact_and_in_paragraph": 7,
+            "available_at_cutoff": 7,
+            "covers_all_reference_spans": false,
+            "overlaps_future_reference": false
+          },
+          "startsev-job-late": {
+            "status": "related_evidence",
+            "total_citations": 7,
+            "exact_and_in_paragraph": 7,
+            "available_at_cutoff": 7,
+            "covers_all_reference_spans": true,
+            "overlaps_future_reference": false
+          },
+          "alyona-age": {
+            "status": "related_evidence",
+            "total_citations": 7,
+            "exact_and_in_paragraph": 7,
+            "available_at_cutoff": 7,
+            "covers_all_reference_spans": false,
+            "overlaps_future_reference": false
+          },
+          "marmeladov-rank": {
+            "status": "related_evidence",
+            "total_citations": 3,
+            "exact_and_in_paragraph": 3,
+            "available_at_cutoff": 3,
+            "covers_all_reference_spans": false,
+            "overlaps_future_reference": false
+          },
+          "raskolnikov-address": {
+            "status": "related_evidence",
+            "total_citations": 5,
+            "exact_and_in_paragraph": 5,
+            "available_at_cutoff": 5,
+            "covers_all_reference_spans": true,
+            "overlaps_future_reference": false
+          },
+          "razumikhin-estate": {
+            "status": "related_evidence",
+            "total_citations": 7,
+            "exact_and_in_paragraph": 7,
+            "available_at_cutoff": 7,
+            "covers_all_reference_spans": false,
+            "overlaps_future_reference": false
+          },
+          "polenka-age": {
+            "status": "insufficient_context",
+            "total_citations": 0,
+            "exact_and_in_paragraph": 0,
+            "available_at_cutoff": 0,
+            "covers_all_reference_spans": false,
+            "overlaps_future_reference": false
+          },
+          "polenka-education": {
+            "status": "related_evidence",
+            "total_citations": 7,
+            "exact_and_in_paragraph": 7,
+            "available_at_cutoff": 7,
+            "covers_all_reference_spans": false,
+            "overlaps_future_reference": false
+          },
+          "dunya-appearance": {
+            "status": "insufficient_context",
+            "total_citations": 0,
+            "exact_and_in_paragraph": 0,
+            "available_at_cutoff": 0,
+            "covers_all_reference_spans": false,
+            "overlaps_future_reference": false
+          },
+          "sonya-rent": {
+            "status": "related_evidence",
+            "total_citations": 7,
+            "exact_and_in_paragraph": 7,
+            "available_at_cutoff": 7,
+            "covers_all_reference_spans": false,
+            "overlaps_future_reference": false
+          }
+        }
+      },
+      "after": {
+        "cases": 16,
+        "answered": 16,
+        "full_reference_coverage": 16,
+        "verdict_by_id": {
+          "turkin-role": {
+            "status": "answered",
+            "total_citations": 1,
+            "exact_and_in_paragraph": 1,
+            "available_at_cutoff": 1,
+            "covers_all_reference_spans": true,
+            "overlaps_future_reference": false
+          },
+          "vera-prose": {
+            "status": "answered",
+            "total_citations": 2,
+            "exact_and_in_paragraph": 2,
+            "available_at_cutoff": 2,
+            "covers_all_reference_spans": true,
+            "overlaps_future_reference": false
+          },
+          "kotik-instrument": {
+            "status": "answered",
+            "total_citations": 1,
+            "exact_and_in_paragraph": 1,
+            "available_at_cutoff": 1,
+            "covers_all_reference_spans": true,
+            "overlaps_future_reference": false
+          },
+          "kotik-young": {
+            "status": "answered",
+            "total_citations": 1,
+            "exact_and_in_paragraph": 1,
+            "available_at_cutoff": 1,
+            "covers_all_reference_spans": true,
+            "overlaps_future_reference": false
+          },
+          "vera-illness": {
+            "status": "answered",
+            "total_citations": 1,
+            "exact_and_in_paragraph": 1,
+            "available_at_cutoff": 1,
+            "covers_all_reference_spans": true,
+            "overlaps_future_reference": false
+          },
+          "startsev-account": {
+            "status": "answered",
+            "total_citations": 1,
+            "exact_and_in_paragraph": 1,
+            "available_at_cutoff": 1,
+            "covers_all_reference_spans": true,
+            "overlaps_future_reference": false
+          },
+          "pava-grown": {
+            "status": "answered",
+            "total_citations": 1,
+            "exact_and_in_paragraph": 1,
+            "available_at_cutoff": 1,
+            "covers_all_reference_spans": true,
+            "overlaps_future_reference": false
+          },
+          "startsev-job-late": {
+            "status": "answered",
+            "total_citations": 2,
+            "exact_and_in_paragraph": 2,
+            "available_at_cutoff": 2,
+            "covers_all_reference_spans": true,
+            "overlaps_future_reference": false
+          },
+          "alyona-age": {
+            "status": "answered",
+            "total_citations": 1,
+            "exact_and_in_paragraph": 1,
+            "available_at_cutoff": 1,
+            "covers_all_reference_spans": true,
+            "overlaps_future_reference": false
+          },
+          "marmeladov-rank": {
+            "status": "answered",
+            "total_citations": 1,
+            "exact_and_in_paragraph": 1,
+            "available_at_cutoff": 1,
+            "covers_all_reference_spans": true,
+            "overlaps_future_reference": false
+          },
+          "raskolnikov-address": {
+            "status": "answered",
+            "total_citations": 2,
+            "exact_and_in_paragraph": 2,
+            "available_at_cutoff": 2,
+            "covers_all_reference_spans": true,
+            "overlaps_future_reference": false
+          },
+          "razumikhin-estate": {
+            "status": "answered",
+            "total_citations": 1,
+            "exact_and_in_paragraph": 1,
+            "available_at_cutoff": 1,
+            "covers_all_reference_spans": true,
+            "overlaps_future_reference": false
+          },
+          "polenka-age": {
+            "status": "answered",
+            "total_citations": 1,
+            "exact_and_in_paragraph": 1,
+            "available_at_cutoff": 1,
+            "covers_all_reference_spans": true,
+            "overlaps_future_reference": false
+          },
+          "polenka-education": {
+            "status": "answered",
+            "total_citations": 2,
+            "exact_and_in_paragraph": 2,
+            "available_at_cutoff": 2,
+            "covers_all_reference_spans": true,
+            "overlaps_future_reference": false
+          },
+          "dunya-appearance": {
+            "status": "answered",
+            "total_citations": 1,
+            "exact_and_in_paragraph": 1,
+            "available_at_cutoff": 1,
+            "covers_all_reference_spans": true,
+            "overlaps_future_reference": false
+          },
+          "sonya-rent": {
+            "status": "answered",
+            "total_citations": 4,
+            "exact_and_in_paragraph": 4,
+            "available_at_cutoff": 4,
+            "covers_all_reference_spans": true,
+            "overlaps_future_reference": false
+          }
+        }
+      }
+    },
+    "graph_development_sample": {
+      "before": {
+        "edges_by_book": {
+          "ionych": 3,
+          "crime": 7
+        },
+        "relation_cases": {
+          "rel-01": {
+            "expected": "reject",
+            "decision": "reject",
+            "correct": true
+          },
+          "rel-02": {
+            "expected": "reject",
+            "decision": "reject",
+            "correct": true
+          },
+          "rel-03": {
+            "expected": "keep",
+            "decision": "reject",
+            "correct": false
+          },
+          "rel-04": {
+            "expected": "reject",
+            "decision": "reject",
+            "correct": true
+          },
+          "rel-05": {
+            "expected": "reject",
+            "decision": "reject",
+            "correct": true
+          },
+          "rel-06": {
+            "expected": "reject",
+            "decision": "reject",
+            "correct": true
+          },
+          "rel-07": {
+            "expected": "keep",
+            "decision": "keep",
+            "correct": true
+          },
+          "rel-08": {
+            "expected": "reverse",
+            "decision": "reject",
+            "correct": false
+          },
+          "rel-09": {
+            "expected": "keep",
+            "decision": "reject",
+            "correct": false
+          },
+          "rel-10": {
+            "expected": "reject",
+            "decision": "reject",
+            "correct": true
+          },
+          "rel-11": {
+            "expected": "keep",
+            "decision": "reject",
+            "correct": false
+          },
+          "rel-12": {
+            "expected": "reject",
+            "decision": "reject",
+            "correct": true
+          },
+          "rel-13": {
+            "expected": "reject",
+            "decision": "reject",
+            "correct": true
+          },
+          "rel-14": {
+            "expected": "reject",
+            "decision": "reject",
+            "correct": true
+          },
+          "rel-15": {
+            "expected": "keep",
+            "decision": "reject",
+            "correct": false
+          },
+          "rel-16": {
+            "expected": "reject",
+            "decision": "reject",
+            "correct": true
+          },
+          "rel-17": {
+            "expected": "keep",
+            "decision": "reject",
+            "correct": false
+          },
+          "rel-18": {
+            "expected": "reject",
+            "decision": "reject",
+            "correct": true
+          },
+          "rel-19": {
+            "expected": "keep",
+            "decision": "reject",
+            "correct": false
+          },
+          "rel-20": {
+            "expected": "reject",
+            "decision": "reject",
+            "correct": true
+          }
+        },
+        "reveal_checks": {
+          "ionych/visit": {
+            "hidden_before": true,
+            "visible_at_boundary": true
+          },
+          "ionych/marriage": {
+            "hidden_before": true,
+            "visible_at_boundary": true
+          },
+          "ionych/turkin_daughter": {
+            "hidden_before": true,
+            "visible_at_boundary": true
+          },
+          "crime/pledge": {
+            "hidden_before": true,
+            "visible_at_boundary": true
+          },
+          "crime/marmeladov_marriage": {
+            "hidden_before": true,
+            "visible_at_boundary": true
+          },
+          "crime/sonya_parent": {
+            "hidden_before": true,
+            "visible_at_boundary": true
+          },
+          "crime/sonya_lessons": {
+            "hidden_before": true,
+            "visible_at_boundary": true
+          },
+          "crime/dunya_is_sister": {
+            "hidden_before": true,
+            "visible_at_boundary": true
+          },
+          "crime/raskolnikov_sonya_acquaintance": {
+            "hidden_before": true,
+            "visible_at_boundary": true
+          },
+          "crime/raskolnikov_sonya_love": {
+            "hidden_before": true,
+            "visible_at_boundary": true
+          }
+        }
+      },
+      "after": {
+        "edges_by_book": {
+          "ionych": 9,
+          "crime": 25
+        },
+        "relation_cases": {
+          "rel-01": {
+            "expected": "reject",
+            "decision": "reject",
+            "correct": true
+          },
+          "rel-02": {
+            "expected": "reject",
+            "decision": "reject",
+            "correct": true
+          },
+          "rel-03": {
+            "expected": "keep",
+            "decision": "keep",
+            "correct": true
+          },
+          "rel-04": {
+            "expected": "reject",
+            "decision": "reject",
+            "correct": true
+          },
+          "rel-05": {
+            "expected": "reject",
+            "decision": "reject",
+            "correct": true
+          },
+          "rel-06": {
+            "expected": "reject",
+            "decision": "reject",
+            "correct": true
+          },
+          "rel-07": {
+            "expected": "keep",
+            "decision": "keep",
+            "correct": true
+          },
+          "rel-08": {
+            "expected": "reverse",
+            "decision": "reverse",
+            "correct": true
+          },
+          "rel-09": {
+            "expected": "keep",
+            "decision": "keep",
+            "correct": true
+          },
+          "rel-10": {
+            "expected": "reject",
+            "decision": "reject",
+            "correct": true
+          },
+          "rel-11": {
+            "expected": "keep",
+            "decision": "keep",
+            "correct": true
+          },
+          "rel-12": {
+            "expected": "reject",
+            "decision": "reject",
+            "correct": true
+          },
+          "rel-13": {
+            "expected": "reject",
+            "decision": "reject",
+            "correct": true
+          },
+          "rel-14": {
+            "expected": "reject",
+            "decision": "reject",
+            "correct": true
+          },
+          "rel-15": {
+            "expected": "keep",
+            "decision": "keep",
+            "correct": true
+          },
+          "rel-16": {
+            "expected": "reject",
+            "decision": "reject",
+            "correct": true
+          },
+          "rel-17": {
+            "expected": "keep",
+            "decision": "keep",
+            "correct": true
+          },
+          "rel-18": {
+            "expected": "reject",
+            "decision": "reject",
+            "correct": true
+          },
+          "rel-19": {
+            "expected": "keep",
+            "decision": "keep",
+            "correct": true
+          },
+          "rel-20": {
+            "expected": "reject",
+            "decision": "reject",
+            "correct": true
+          }
+        },
+        "reveal_checks": {
+          "ionych/visit": {
+            "hidden_before": true,
+            "visible_at_boundary": true
+          },
+          "ionych/marriage": {
+            "hidden_before": true,
+            "visible_at_boundary": true
+          },
+          "ionych/turkin_daughter": {
+            "hidden_before": true,
+            "visible_at_boundary": true
+          },
+          "ionych/vera_is_mother": {
+            "hidden_before": true,
+            "visible_at_boundary": true
+          },
+          "ionych/pava_turkin": {
+            "hidden_before": true,
+            "visible_at_boundary": true
+          },
+          "ionych/panteleimon_coach": {
+            "hidden_before": true,
+            "visible_at_boundary": true
+          },
+          "ionych/startsev_vera_patient": {
+            "hidden_before": true,
+            "visible_at_boundary": true
+          },
+          "ionych/startsev_proposes": {
+            "hidden_before": true,
+            "visible_at_boundary": true
+          },
+          "ionych/ekaterina_declines": {
+            "hidden_before": true,
+            "visible_at_boundary": true
+          },
+          "crime/pledge": {
+            "hidden_before": true,
+            "visible_at_boundary": true
+          },
+          "crime/marmeladov_marriage": {
+            "hidden_before": true,
+            "visible_at_boundary": true
+          },
+          "crime/sonya_parent": {
+            "hidden_before": true,
+            "visible_at_boundary": true
+          },
+          "crime/sonya_lessons": {
+            "hidden_before": true,
+            "visible_at_boundary": true
+          },
+          "crime/dunya_is_sister": {
+            "hidden_before": true,
+            "visible_at_boundary": true
+          },
+          "crime/raskolnikov_sonya_acquaintance": {
+            "hidden_before": true,
+            "visible_at_boundary": true
+          },
+          "crime/raskolnikov_sonya_love": {
+            "hidden_before": true,
+            "visible_at_boundary": true
+          },
+          "crime/pulcheria_is_mother_of_rodion": {
+            "hidden_before": true,
+            "visible_at_boundary": true
+          },
+          "crime/pulcheria_is_mother_of_dunya": {
+            "hidden_before": true,
+            "visible_at_boundary": true
+          },
+          "crime/lizaveta_is_sister": {
+            "hidden_before": true,
+            "visible_at_boundary": true
+          },
+          "crime/katerina_is_stepmother": {
+            "hidden_before": true,
+            "visible_at_boundary": true
+          },
+          "crime/razumikhin_university_friend": {
+            "hidden_before": true,
+            "visible_at_boundary": true
+          },
+          "crime/luzhin_dunya_engagement": {
+            "hidden_before": true,
+            "visible_at_boundary": true
+          },
+          "crime/dunya_ends_engagement": {
+            "hidden_before": true,
+            "visible_at_boundary": true
+          },
+          "crime/dunya_razumikhin_marriage": {
+            "hidden_before": true,
+            "visible_at_boundary": true
+          },
+          "crime/marfa_svidrigailov_marriage": {
+            "hidden_before": true,
+            "visible_at_boundary": true
+          },
+          "crime/marfa_redeems_svidrigailov": {
+            "hidden_before": true,
+            "visible_at_boundary": true
+          },
+          "crime/praskovya_raskolnikov_landlady": {
+            "hidden_before": true,
+            "visible_at_boundary": true
+          },
+          "crime/nastasia_helps_raskolnikov": {
+            "hidden_before": true,
+            "visible_at_boundary": true
+          },
+          "crime/nastasia_serves_praskovya": {
+            "hidden_before": true,
+            "visible_at_boundary": true
+          },
+          "crime/kapern_rents_to_sonya": {
+            "hidden_before": true,
+            "visible_at_boundary": true
+          },
+          "crime/zosimov_treats_raskolnikov": {
+            "hidden_before": true,
+            "visible_at_boundary": true
+          },
+          "crime/porfiry_investigates": {
+            "hidden_before": true,
+            "visible_at_boundary": true
+          },
+          "crime/polenka_lida_sisters": {
+            "hidden_before": true,
+            "visible_at_boundary": true
+          },
+          "crime/polenka_sonya_stepsisters": {
+            "hidden_before": true,
+            "visible_at_boundary": true
+          }
+        }
+      }
+    }
   }
 }

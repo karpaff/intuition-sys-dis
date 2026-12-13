@@ -114,9 +114,9 @@ class InferenceTests(unittest.TestCase):
         )
         self.assertIn("raskolnikov_sonya_love", {fact["id"] for fact in final["facts"]})
 
-    def test_specific_question_uses_related_evidence(self):
+    def test_specific_question_uses_the_verified_address(self):
         result = self.ask(self.scope("crime", 1), "Где жил Раскольников?")
-        self.assertEqual(result["status"], "related_evidence")
+        self.assertEqual(result["status"], "answered")
         self.assertEqual([fact["id"] for fact in result["facts"]], ["raskolnikov_rented_room"])
 
     def test_question_about_two_people_can_use_recent_passages(self):
@@ -186,6 +186,58 @@ class InferenceTests(unittest.TestCase):
         result = self.ask(self.scope("ionych", 1), "Как зовут Старцева по имени и отчеству?")
         self.assertEqual(result["answer"], "Дмитрий Ионыч.")
         self.assertTrue(result["passages"])
+
+    def test_two_ivans_are_distinguishable_only_after_the_waiter_appears(self):
+        early = self.ask(self.scope("ionych", 1), "А Иван кто?")
+        self.assertEqual(early["status"], "answered")
+        self.assertEqual([person["id"] for person in early["characters"]], ["turkin"])
+        late = self.ask(self.scope("ionych", 5), "А Иван кто?")
+        self.assertEqual(late["status"], "clarify")
+        self.assertEqual(
+            {person["id"] for person in late["characters"]}, {"turkin", "ionych:5:1753"}
+        )
+
+    def test_family_roles_are_directional(self):
+        scope = self.scope("crime", 17)
+        answer = self.ask(scope, "Кто мать Раскольникова?")
+        (fact,) = answer["facts"]
+        self.assertEqual(fact["predicate"], "parent_of")
+        self.assertEqual(fact["subject"], "crime:14:36445")
+        self.assertEqual(fact["target"], "raskolnikov")
+        self.assertIn("Пульхерия", answer["answer"])
+
+    def test_engagement_and_marriage_have_distinct_reveal_boundaries(self):
+        graph = self.client.post("/v1/graph", json=self.scope("crime", 22)).json()
+        before = {edge["id"]: edge for edge in graph["edges"]}
+        self.assertEqual(before["luzhin_dunya_engagement"]["predicate"], "fiance_of")
+        self.assertIn("dunya_ends_engagement", before)
+        self.assertNotIn("dunya_razumikhin_marriage", before)
+
+        answer = self.ask(self.scope("crime", 40), "Кем Дуня приходится Разумихину?")
+        (fact,) = answer["facts"]
+        self.assertEqual(fact["predicate"], "spouse_of")
+        self.assertIn("выходит замуж за Разумихина", answer["answer"])
+
+    def test_nickname_uses_first_explicit_address_and_obeys_cutoff(self):
+        question = "Как дома называют Екатерину Ивановну?"
+        early = self.ask(self.scope("ionych", 1, 5232), question)
+        self.assertEqual(early["status"], "insufficient_context")
+        known = self.ask(self.scope("ionych", 1, 5233), question)
+        self.assertEqual(known["answer"], "Котик.")
+        self.assertEqual([source["paragraph"] for source in known["passages"]], [20])
+
+    def test_alias_questions_distinguish_same_and_different_people(self):
+        question = "Пава и Павлуша — это один и тот же человек?"
+        early = self.ask(self.scope("ionych", 1, 7918), question)
+        self.assertEqual(early["status"], "insufficient_context")
+        same = self.ask(self.scope("ionych", 1, 7919), question)
+        self.assertTrue(same["answer"].startswith("Да."))
+        self.assertEqual([person["id"] for person in same["characters"]], ["pava"])
+        different = self.ask(
+            self.scope("crime", 3), "Настасья и Прасковья Павловна — это один человек?"
+        )
+        self.assertTrue(different["answer"].startswith("Нет,"))
+        self.assertEqual(different["facts"][0]["predicate"], "works_for")
 
     def test_revision_position_and_payload_are_checked(self):
         valid = self.scope("crime", 1)

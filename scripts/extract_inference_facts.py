@@ -9,6 +9,7 @@ from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
+from build_inference_catalog import build as build_curated_catalog
 from character_extract import (
     EDA,
     MODEL,
@@ -312,9 +313,53 @@ def book_passages(chapters):
                 start = end
 
 
+def merge_curated(book, curated, identity_anchors):
+    for key, source in curated["sources"].items():
+        if key in book["sources"] and book["sources"][key] != source:
+            raise ValueError(f"Curated source coordinates changed: {key}")
+    book["sources"].update(curated["sources"])
+
+    for person, aliases in curated["people"].items():
+        known = {name_key(alias["text"]) for alias in aliases}
+        additions = book["people"].get(person, [])
+        if anchor := identity_anchors.get(person):
+            additions = [alias for alias in additions if anchor in name_key(alias["text"])]
+        book["people"][person] = [
+            *aliases,
+            *(alias for alias in additions if name_key(alias["text"]) not in known),
+        ]
+
+    curated_ids = {row["id"] for row in curated["facts"]}
+    facts = [*curated["facts"]]
+    for fact in book["facts"]:
+        if fact["id"] in curated_ids:
+            continue
+        anchors = {
+            identity_anchors[person]
+            for person in (fact["subject"], fact.get("target"))
+            if person in identity_anchors
+        }
+        if anchors:
+            evidence = []
+            for bundle in fact["evidence"]:
+                quote = name_key(" ".join(book["sources"][ref]["quote"] for ref in bundle))
+                if all(anchor in quote for anchor in anchors):
+                    evidence.append(bundle)
+            if not evidence:
+                continue
+            fact = {**fact, "evidence": evidence}
+        if fact.get("extractive"):
+            quotes = dict.fromkeys(book["sources"][ref]["quote"] for ref in fact["evidence"][0])
+            fact = {**fact, "text": " … ".join(f"«{quote}»" for quote in quotes)}
+        facts.append(fact)
+    book["facts"] = facts
+
+
 def from_index():
     catalog = json.loads(gzip.decompress(INDEX.read_bytes()))
     editions = {row["book"]: row["sha256_epub"] for row in read_json(EDA / "sources.json")}
+    annotations = read_json(DATA / "annotations.json")
+    curated = build_curated_catalog()["books"]
     for key, book in catalog["books"].items():
         if book["edition_sha256"] != editions[key]:
             raise ValueError(f"Index refers to a different EPUB revision: {key}")
@@ -329,10 +374,7 @@ def from_index():
             source["quote"] = block.text[
                 source["start"] - block.start : source["end"] - block.start
             ]
-        for fact in book["facts"]:
-            if fact.get("extractive"):
-                quotes = dict.fromkeys(book["sources"][ref]["quote"] for ref in fact["evidence"][0])
-                fact["text"] = " … ".join(f"«{quote}»" for quote in quotes)
+        merge_curated(book, curated[key], annotations[key].get("identity_anchors", {}))
     return catalog
 
 
@@ -354,8 +396,11 @@ def main():
     usage = {
         key: extract_book(client, key, book, args.workers) for key, book in catalog["books"].items()
     }
+    annotations = read_json(DATA / "annotations.json")
+    curated = build_curated_catalog()["books"]
     for key, book in catalog["books"].items():
         chapters = chapter_blocks(key, range(1, len(book["chapters"]) + 1))
+        merge_curated(book, curated[key], annotations[key].get("identity_anchors", {}))
         book["passages"] = list(book_passages(chapters))
     save(args.output, catalog)
     save_index(catalog)

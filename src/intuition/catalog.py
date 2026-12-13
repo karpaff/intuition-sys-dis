@@ -27,6 +27,7 @@ class Name(BaseModel):
     text: str = Field(min_length=1)
     forms: list[str] = Field(default_factory=list)
     source: str
+    nickname: Literal["household", "general"] | None = None
 
 
 class Fact(BaseModel):
@@ -34,9 +35,11 @@ class Fact(BaseModel):
     kind: Kind
     subject: str
     target: str | None = None
+    predicate: str | None = Field(default=None, pattern=r"^[a-z][a-z_]+$")
     text: str = Field(min_length=1)
     evidence: list[list[str]] = Field(min_length=1)
     topics: list[str] = Field(default_factory=list)
+    facet: str | None = Field(default=None, pattern=r"^[a-z][a-z_]+$")
     extractive: bool = False
 
 
@@ -73,6 +76,7 @@ class Book(BaseModel):
             if (
                 fact.subject not in self.people
                 or is_relation != (fact.target is not None)
+                or (fact.predicate is not None and not is_relation)
                 or (is_relation and (fact.target not in self.people or fact.target == fact.subject))
                 or any(
                     not bundle or not set(bundle) <= self.sources.keys() for bundle in fact.evidence
