@@ -1,10 +1,13 @@
 import unittest
+from concurrent.futures import ThreadPoolExecutor
+from threading import Event
 from unittest.mock import patch
 
 from fastapi.testclient import TestClient
 
 from intuition.api import DEFAULT_CATALOG, app
 from intuition.catalog import Source
+from intuition.inference import predict
 from intuition.retrieval import PassageIndex
 
 
@@ -35,6 +38,28 @@ class InferenceTests(unittest.TestCase):
         )
         self.assertEqual(result.status_code, 200, result.text)
         return result.json()
+
+    def test_graph_and_card_respond_while_predict_is_running(self):
+        started, release = Event(), Event()
+
+        def paused_predict(*args):
+            started.set()
+            if not release.wait(3):
+                raise AssertionError("Graph or card was blocked by predict")
+            return predict(*args)
+
+        scope = self.scope("ionych", 1)
+        with patch("intuition.api.predict", paused_predict), ThreadPoolExecutor() as pool:
+            answer = pool.submit(self.ask, scope, "Кто такой Старцев?")
+            try:
+                self.assertTrue(started.wait(3))
+                self.assertEqual(self.client.post("/v1/graph", json=scope).status_code, 200)
+                card = self.client.post("/v1/characters/startsev", json=scope)
+                self.assertEqual(card.status_code, 200)
+                self.assertFalse(answer.done())
+            finally:
+                release.set()
+            self.assertEqual(answer.result()["status"], "answered")
 
     def test_chat_card_and_graph_use_the_same_reveal_boundary(self):
         full = self.scope("ionych", 1)

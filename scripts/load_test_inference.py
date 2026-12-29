@@ -4,17 +4,44 @@ import argparse
 import json
 import os
 import platform
+from asyncio import sleep
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from datetime import UTC, datetime
 from http.client import HTTPConnection, HTTPException
 from importlib.metadata import PackageNotFoundError, version
-from math import ceil
+from math import ceil, isfinite
 from pathlib import Path
 from threading import Barrier
 from time import perf_counter
 
 HEADERS = {"Content-Type": "application/json"}
+STUB_HEADER = "X-Generation-Stub-Ms"
+
+
+def create_stub_app():
+    """Uvicorn factory for a local benchmark with simulated generation."""
+    from starlette.middleware.base import BaseHTTPMiddleware
+
+    from intuition.api import app
+
+    delay_ms = int(os.environ["INTUITION_GENERATION_STUB_MS"])
+    if delay_ms <= 0:
+        raise ValueError("INTUITION_GENERATION_STUB_MS must be positive")
+
+    async def generation_stub(request, call_next):
+        response = await call_next(request)
+        if (
+            request.method == "POST"
+            and request.url.path == "/v1/ask"
+            and response.status_code == 200
+        ):
+            await sleep(delay_ms / 1000)
+        if request.url.path == "/v1/books":
+            response.headers[STUB_HEADER] = str(delay_ms)
+        return response
+
+    return BaseHTTPMiddleware(app, dispatch=generation_stub)
 
 
 def workload(books, *, expanded=False):
@@ -114,7 +141,7 @@ def request(connection, case):
         return key, perf_counter() - start, "transport_or_json_error"
 
 
-def round_trip(port, scenarios, concurrency, count, *, rotate=False):
+def round_trip(port, scenarios, concurrency, count, *, rotate=False, timeout=5):
     start_barrier = Barrier(concurrency + 1)
 
     def scenario_for(index, batch):
@@ -125,7 +152,7 @@ def round_trip(port, scenarios, concurrency, count, *, rotate=False):
         return scenarios[(start + offset) % len(scenarios)]
 
     def worker(index):
-        connection = HTTPConnection("127.0.0.1", port, timeout=5)
+        connection = HTTPConnection("127.0.0.1", port, timeout=timeout)
         try:
             start_barrier.wait()
             return [
@@ -159,9 +186,10 @@ def summary(samples):
     }
 
 
-def measure(port, scenarios, concurrency, count, repeats, *, rotate=False):
+def measure(port, scenarios, concurrency, count, repeats, *, rotate=False, timeout=5):
     trials = [
-        round_trip(port, scenarios, concurrency, count, rotate=rotate) for _ in range(repeats)
+        round_trip(port, scenarios, concurrency, count, rotate=rotate, timeout=timeout)
+        for _ in range(repeats)
     ]
     samples = [sample for _, rows in trials for sample in rows]
     return {
@@ -180,6 +208,10 @@ def measure(port, scenarios, concurrency, count, repeats, *, rotate=False):
             key: summary([sample for sample in samples if sample[0] == key])
             for key, *_ in scenarios
         },
+        "endpoints": {
+            key: summary([sample for sample in samples if sample[0].startswith(f"{key}_")])
+            for key in ("ask", "card", "graph")
+        },
     }
 
 
@@ -197,8 +229,11 @@ def main():
     parser.add_argument("--requests", type=int, default=1600, help="Requests per run")
     parser.add_argument("--rounds", type=int, default=3)
     parser.add_argument("--expanded-workload", action="store_true")
+    parser.add_argument("--timeout", type=float, help="Socket timeout in seconds")
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
+    if args.timeout is not None and (not isfinite(args.timeout) or args.timeout <= 0):
+        parser.error("--timeout must be a positive finite number")
     scenario_count = 10 if args.expanded_workload else 8
     if (
         min(args.concurrency) < 1
@@ -213,11 +248,15 @@ def main():
         response = connection.getresponse()
         if response.status != 200:
             raise ValueError(f"Catalog unavailable: HTTP {response.status}")
+        generation_stub_ms = int(response.getheader(STUB_HEADER, "0"))
         books = {entry["id"]: entry for entry in json.loads(response.read())["books"]}
     finally:
         connection.close()
     scenarios = workload(books, expanded=args.expanded_workload)
-    _, warmup = round_trip(args.port, scenarios, 4, 64, rotate=args.expanded_workload)
+    timeout = args.timeout if args.timeout is not None else 5 + generation_stub_ms / 1000
+    _, warmup = round_trip(
+        args.port, scenarios, 4, 64, rotate=args.expanded_workload, timeout=timeout
+    )
     if any(status != "ok" for _, _, status in warmup):
         raise ValueError(f"Invalid warmup results: {summary(warmup)}")
     report = {
@@ -230,6 +269,8 @@ def main():
         },
         "requests_per_round": args.requests,
         "warmup_requests": len(warmup),
+        "generation_stub_ms": generation_stub_ms,
+        "socket_timeout_s": timeout,
         "workload": "expanded" if args.expanded_workload else "initial",
         "levels": [
             measure(
@@ -239,6 +280,7 @@ def main():
                 args.requests,
                 args.rounds,
                 rotate=args.expanded_workload,
+                timeout=timeout,
             )
             for value in args.concurrency
         ],

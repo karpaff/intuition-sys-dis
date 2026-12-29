@@ -203,11 +203,14 @@ PYTHONPATH=src python scripts/eval_character_facts.py data/raw/catalog.full.json
 PYTHONPATH=src python scripts/eval_character_graph.py data/raw/catalog.full.json.gz
 ```
 
-Для повторного замера запустите один экземпляр сервиса и выполните:
+Для замера стартового каталога запустите один экземпляр сервиса и выполните:
 
 ```bash
 python scripts/load_test_inference.py --concurrency 1 8 32 64 --requests 2400 --rounds 3
 ```
+
+Команды для расширенного каталога с ранжировщиком, сценария с имитацией
+генерации и построения графиков приведены в [разделе 4.6 дизайн-дока](docs/ml_system_design_doc.md#46-нагрузочное-тестирование).
 
 Каждое ДЗ оформляется отдельной веткой `hw_n` и pull request в `main`.
 Работу проверяют ментор и кросс-ревьюеры.

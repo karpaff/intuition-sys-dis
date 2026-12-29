@@ -6,6 +6,7 @@ from os import environ
 from pathlib import Path
 from typing import Literal
 
+from anyio import CapacityLimiter, to_thread
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
@@ -55,6 +56,8 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     app.state.passage_indexes = {
         key: PassageIndex(book.passages, rerank) for key, book in app.state.catalog.books.items()
     }
+    # Each process has one shared model and tokenizer.
+    app.state.predict_limiter = CapacityLimiter(1)
     yield
 
 
@@ -116,7 +119,8 @@ async def books(request: Request):
 @app.post("/v1/ask")
 async def ask(request: Request, query: Ask):
     book, people, facts = visible_book(request, query)
-    return predict(
+    return await to_thread.run_sync(
+        predict,
         query.question,
         query.dialog,
         people,
@@ -124,6 +128,7 @@ async def ask(request: Request, query: Ask):
         request.app.state.passage_indexes[query.book_id],
         reveal_cutoff(query),
         book.sources,
+        limiter=request.app.state.predict_limiter,
     )
 
 

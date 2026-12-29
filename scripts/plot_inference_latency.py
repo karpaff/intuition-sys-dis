@@ -1,4 +1,4 @@
-"""Plot aggregate and scene-question latency from an expanded HTTP load report."""
+"""Plot latency from expanded HTTP load reports."""
 
 import argparse
 import json
@@ -56,13 +56,81 @@ def plot(report, output):
     plt.close(fig)
 
 
+def plot_comparison(before, after, stub, output):
+    fig, axes = plt.subplots(2, 2, figsize=(11, 7), layout="constrained")
+    fig.suptitle("Нагрузка на сервис «Персонажи»", fontsize=16, fontweight="bold")
+    labels = ["До правки", "После правки", "С имитацией генерации"]
+    colors = ["#a84b39", "#205ca3", "#467459"]
+    stub_delay_ms = stub["generation_stub_ms"]
+    for axis, title, select, reports in [
+        (
+            axes[0, 0],
+            "p95 графа · Преступление и наказание",
+            lambda row: row["scenarios"]["graph_crime"]["p95_ms"],
+            (before, after),
+        ),
+        (
+            axes[0, 1],
+            "p95 карточки Сони",
+            lambda row: row["scenarios"]["card_crime"]["p95_ms"],
+            (before, after),
+        ),
+        (
+            axes[1, 0],
+            "Запросов в секунду",
+            lambda row: row["requests_per_second"],
+            (before, after, stub),
+        ),
+        (
+            axes[1, 1],
+            "p95 чата с имитацией генерации",
+            lambda row: row["endpoints"]["ask"]["p95_ms"],
+            (None, None, stub),
+        ),
+    ]:
+        for report, label, color in zip(reports, labels, colors, strict=False):
+            if report is None:
+                continue
+            levels = sorted(report["levels"], key=lambda row: row["concurrency"])
+            axis.plot(
+                [row["concurrency"] for row in levels],
+                [select(row) for row in levels],
+                label=label,
+                color=color,
+                marker="o",
+                linewidth=2,
+            )
+        axis.set(title=title, xlabel="Параллельные клиенты", xscale="log")
+        axis.set_xticks([1, 8, 32, 64], labels=["1", "8", "32", "64"])
+        axis.grid(axis="y", color="#dce2e8")
+        axis.spines[["right", "top"]].set_visible(False)
+    for axis in axes[0]:
+        axis.set(yscale="log", ylabel="мс (лог. шкала)")
+        axis.legend(frameon=False)
+    axes[1, 0].set(ylabel="запросов/с")
+    axes[1, 0].legend(frameon=False)
+    axes[1, 1].set(ylabel="мс")
+    axes[1, 1].axhline(5000, color="#a84b39", linestyle="--", label="Цель · 5 с")
+    axes[1, 1].axhline(
+        stub_delay_ms, color="#586575", linestyle=":", label=f"Имитация · {stub_delay_ms} мс"
+    )
+    axes[1, 1].legend(frameon=False)
+    fig.savefig(output, dpi=160, facecolor="white")
+    plt.close(fig)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("report", type=Path)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--compare", type=Path, nargs=2, metavar=("BEFORE", "STUB"))
     args = parser.parse_args()
     report = json.loads(args.report.read_text(encoding="utf-8"))
-    plot(report, args.output)
+    if args.compare:
+        before, stub = (json.loads(path.read_text(encoding="utf-8")) for path in args.compare)
+        plot_comparison(before, report, stub, args.output)
+    else:
+        plot(report, args.output)
 
 
 if __name__ == "__main__":
