@@ -1,0 +1,8 @@
+*
+!requirements-inference.txt
+!src/
+!src/intuition/
+!src/intuition/*.py
+!data/
+!data/inference/
+!data/inference/catalog.json
